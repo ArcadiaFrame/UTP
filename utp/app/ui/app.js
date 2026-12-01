@@ -4,6 +4,10 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&
 const md = text => DOMPurify.sanitize(marked.parse(text || "", {gfm: true, breaks: false}));
 
 const S = {langs: [], lang: "", mode: "assistant", history: [], attached: [], tabs: [{id: "chat", title: "Chat"}], active: "chat", files: {}};
+// a shared server (UTP_MODE=server) says who is signed in; the standalone app has one person, who may do anything.
+// Only a convenience: the server checks every request against the role.
+const WHO = window.UTP_SESSION || null;
+const CAN_GROW = !WHO || WHO.role !== "user";
 
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
@@ -37,10 +41,10 @@ async function loadLanguages() {
     if (p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}">Lab</a>`);
     if (p.lab && p.lab !== p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.lab)}">${l.id === "vulcan" ? "Vuhlkansu Lab" : "Lab (own)"}</a>`);
     if (p.course) acts.push(`<a href="#" data-open="${esc(p.course)}">Course</a>`);
-    if (l.expandable && p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}" data-hash="grow">Grow</a>`);
-    acts.push(`<a href="#" data-workshop="${esc(l.id)}" title="Sources, attested words, design decisions, sound laws">Workshop</a>`);
+    if (CAN_GROW && l.expandable && p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}" data-hash="grow">Grow</a>`);
+    if (CAN_GROW) acts.push(`<a href="#" data-workshop="${esc(l.id)}" title="Sources, attested words, design decisions, sound laws">Workshop</a>`);
     acts.push(`<a href="#" data-folder="${esc(l.home)}">Folder</a>`);
-    if (l.expandable) acts.push(`<a href="#" data-rebuild="${esc(l.id)}">Rebuild</a>`);
+    if (CAN_GROW && l.expandable) acts.push(`<a href="#" data-rebuild="${esc(l.id)}">Rebuild</a>`);
     return `<li class="lang ${S.lang === l.id ? "active" : ""}" data-lang="${esc(l.id)}">
       <div class="name"><span>${esc(l.language || l.id)}</span><span class="count">${(l.entries || 0).toLocaleString()}</span></div>
       <div class="acts">${acts.join("")}</div></li>`;
@@ -208,13 +212,42 @@ async function sendChat(text) {
   addMsg("user", esc(text)); S.history.push({role: "user", content: text});
   const d = addMsg("assistant", '<div class="md cursor"></div>'), box = d.querySelector(".md"); let reply = "";
   try {
-    await stream("/api/chat", {messages: S.history, language: S.lang || null, mode: S.mode, files: S.attached, connection: S.connection || null}, ev => {
+    const body = {messages: S.history, language: S.lang || null, mode: S.mode, files: S.attached, connection: S.connection || null};
+    if (WHO) body.chat = S.chatId || "new";              // a shared server keeps the conversation for you
+    await stream("/api/chat", body, ev => {
       if (ev.text) { reply += ev.text; box.innerHTML = md(reply); box.classList.add("cursor"); $("#messages").scrollTop = 1e9; }
+      if (ev.chat) { const first = !S.chatId; S.chatId = ev.chat; if (first) loadHistory(); }
     });
   } catch (e) { box.innerHTML = `<p class="note">The model did not answer: ${esc(e.message)}. Check <b>Model</b> at the bottom left.</p>`; }
   box.classList.remove("cursor");
   if (reply) S.history.push({role: "assistant", content: reply});
 }
+
+/* ---------- a shared server: your earlier conversations ---------- */
+async function loadHistory() {
+  if (!WHO) return;
+  try {
+    const {chats} = await api("/api/history");
+    $("#hist-wrap").hidden = !chats.length;
+    $("#chat-hist").innerHTML = '<option value="">Earlier conversations…</option>' + chats.map(c =>
+      `<option value="${c.id}" ${c.id === S.chatId ? "selected" : ""}>${esc(c.title)} · ${new Date(c.updated * 1000).toLocaleDateString()}</option>`).join("");
+  } catch (e) { }
+}
+async function openChat(id) {
+  const {chat} = await api(`/api/history?id=${id}`);
+  S.chatId = chat.id; S.history = chat.messages; $("#messages").innerHTML = "";
+  if (chat.language && S.langs.some(l => l.id === chat.language)) selectLanguage(chat.language);
+  for (const m of chat.messages) addMsg(m.role, m.role === "user" ? esc(m.content) : `<div class="md">${md(m.content)}</div>`);
+  activate("chat");
+}
+if (WHO) {
+  $("#chat-hist").onchange = e => { if (e.target.value) openChat(+e.target.value); };
+  const out = document.createElement("button");
+  out.className = "ghost"; out.id = "signout"; out.title = `Signed in as ${WHO.username} (${WHO.role}). Click to sign out.`;
+  out.textContent = `Sign out ${WHO.username}`; out.onclick = () => window.UTP_SIGN_OUT();
+  $(".side-foot").prepend(out);
+}
+if (!CAN_GROW) { $("#new-lang").hidden = true; document.querySelector('[data-cmd="/new"]')?.remove(); }
 const HELP = `**Commands** (the language defaults to the one selected):
 
 | Type | Does |
@@ -274,7 +307,7 @@ const autosize = () => { const t = $("#input"); t.style.height = "auto"; t.style
 $("#input").addEventListener("input", autosize);
 $("#input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-cmd]"); if (b) runCommand(b.dataset.cmd); });
-$("#new-chat").onclick = () => { S.history = []; $("#messages").innerHTML = ""; activate("chat"); $("#input").focus(); };
+$("#new-chat").onclick = () => { S.history = []; S.chatId = null; $("#messages").innerHTML = ""; if (WHO) $("#chat-hist").value = ""; activate("chat"); $("#input").focus(); };
 
 /* ---------- model status (the Settings page itself is in settings.js) ---------- */
 async function refreshModel() {
@@ -332,6 +365,7 @@ $("#newlang-go").onclick = async () => {
   drawTabs();
   await Promise.all([loadLanguages(), loadTree("", $("#tree"))]);
   refreshModel();
+  loadHistory();
   const m = location.hash.match(/lang=([\w-]+)/);
   if (m) {
     selectLanguage(m[1]); const l = S.langs.find(x => x.id === m[1]); if (l) revealFolder(l.home);

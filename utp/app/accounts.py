@@ -261,7 +261,6 @@ class Store:
             raise AuthError("Your account is waiting for an administrator's approval.")
         with self.lock:
             self.db.execute("DELETE FROM failures WHERE key = ?", (keys[0],))
-            self.db.execute("UPDATE users SET last_login = ? WHERE id = ?", (now, row["id"]))
             self.db.execute("DELETE FROM sessions WHERE expires < ?", (now,))
         token, csrf = self.new_session(row["id"])
         return self.user(row["id"]), token, csrf
@@ -270,6 +269,7 @@ class Store:
         token, csrf, now = secrets.token_urlsafe(32), secrets.token_urlsafe(24), time.time()
         with self.lock:
             self.db.execute("INSERT INTO sessions VALUES (?, ?, ?, ?, ?)", (_token_hash(token), uid, csrf, now, now + SESSION_SECONDS))
+            self.db.execute("UPDATE users SET last_login = ? WHERE id = ?", (now, uid))
         return token, csrf
 
     def session(self, token):

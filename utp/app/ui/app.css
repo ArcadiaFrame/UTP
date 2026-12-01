@@ -351,3 +351,8 @@ pre.log { max-height: 220px; overflow: auto; background: var(--sunk); border-rad
 [data-layout="padd"] .form .grid2, [data-layout="padd"] .form .grid3 { grid-template-columns: 1fr; }
 [data-layout="padd"] .workshop, [data-layout="padd"] .settings { padding: 14px 12px 60px; }
 [data-layout="padd"] .station .prog-sub, [data-layout="padd"] .station .readout { display: none; }
+
+/* Settings > People (a shared server only) */
+.users { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.users th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.users th, .users td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
