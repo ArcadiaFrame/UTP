@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+**/*.pyc
+.DS_Store
+desktop/node_modules
+desktop/dist
+.claude
+# private sources libraries never go into an image
+**/sources/library.sqlite*
+**/sources/files

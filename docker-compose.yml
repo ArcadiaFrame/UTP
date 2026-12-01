@@ -1,0 +1,34 @@
+# UTP as a shared server. Read docs/SERVER.md first; in short:
+#   1. set UTP_ALLOWED_HOSTS below (or in a .env file next to this one) to the name people use, e.g. utp.example.org
+#   2. docker compose up -d --build
+#   3. point your reverse proxy at 127.0.0.1:8765, open the site, and create the first admin
+services:
+  utp:
+    build: .
+    image: utp:latest
+    restart: unless-stopped
+    # the checkout below must be writable by this user (linguists' work is saved there)
+    user: "${UTP_UID:-1000}:${UTP_GID:-1000}"
+    environment:
+      UTP_MODE: server
+      UTP_HOST: 0.0.0.0
+      UTP_PORT: "8765"
+      # the names the site is reached by, comma-separated; any other Host header is refused
+      UTP_ALLOWED_HOSTS: ${UTP_ALLOWED_HOSTS:-localhost}
+      # only the reverse proxy reaches this port, so its X-Forwarded-For / CF-Connecting-IP can be trusted
+      UTP_TRUST_PROXY: "1"
+      # 1 when the site is served over https (it should be): cookies are then sent only over https
+      UTP_COOKIE_SECURE: ${UTP_COOKIE_SECURE:-1}
+    volumes:
+      - utp-data:/data          # accounts (users.db), settings and model keys (config.json): back this up
+      - ./:/repo                # the repository checkout: languages, dictionaries, batches
+    ports:
+      # one port, on this machine only: the reverse proxy on this host connects to it.
+      # If the proxy is another container on the same Docker network, remove "ports" and use "expose: ['8765']".
+      - "127.0.0.1:${UTP_PUBLISH_PORT:-8765}:8765"
+    extra_hosts:
+      # a model server on the Docker host itself is http://host.docker.internal:11434/v1
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  utp-data:

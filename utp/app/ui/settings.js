@@ -7,9 +7,22 @@ function openSettings() {
   activate("settings");
 }
 
+const SESSION = window.UTP_SESSION || null;          // set only on a shared server (UTP_MODE=server)
+const IS_ADMIN = !SESSION || SESSION.role === "admin";
+
 async function renderSettings() {
   const v = $("#settings-view");
-  try { [SET, ABOUT] = await Promise.all([api("/api/settings"), api("/api/about")]); }
+  if (!IS_ADMIN) {                                     // a shared server: everyone else sees only their own things
+    v.innerHTML = `<div class="settings"><div><h1>Settings</h1><p class="lead">Signed in as <b>${esc(SESSION.username)}</b>
+      (${esc(SESSION.role)}). The server's models and folders are set by its administrator.</p></div>
+      ${appearanceHTML()}${accountHTML()}</div>`;
+    bindAppearance(); bindAccount();
+    return;
+  }
+  try {
+    [SET, ABOUT] = await Promise.all([api("/api/settings"), api("/api/about")]);
+    if (SESSION && !USERS) USERS = await api("/api/users");
+  }
   catch (e) { v.innerHTML = `<div class="settings"><p class="note">${esc(e.message)}</p></div>`; return; }
   const P = SET.providers, roleOf = id => Object.entries(SET.roles).filter(([, v]) => v === id).map(([r]) => r);
   const conns = SET.connections.map(c => EDIT === c.id ? connForm(c) : `
@@ -29,7 +42,7 @@ async function renderSettings() {
   const opts = sel => SET.connections.map(c => `<option value="${esc(c.id)}" ${c.id === sel ? "selected" : ""}>${esc(c.name)}</option>`).join("");
   const env = SET.env_overrides.length ? `<p class="warn">These are set in the environment and override the page: <span class="mono">${esc(SET.env_overrides.join(", "))}</span>.</p>` : "";
   v.innerHTML = `<div class="settings">
-    <div><h1>Settings</h1><p class="lead">Saved only on this computer, in <span class="mono">${esc(SET.config_path)}</span>. API keys never leave it except to the service they belong to.</p></div>
+    <div><h1>Settings</h1><p class="lead">${SESSION ? "Saved on this server, in" : "Saved only on this computer, in"} <span class="mono">${esc(SET.config_path)}</span>. API keys never leave it except to the service they belong to${SESSION ? "; no page ever receives them" : ""}.</p></div>
     ${env}
     <section>
       <div><h2>Models</h2><p class="lead">Add as many connections as you like: Ollama or LM Studio on this or another machine, OpenAI, or Anthropic's Claude. Pick which one chats and which one builds (expand, sentences, topics); they can differ, for example a local model to chat and Claude to build.</p></div>
@@ -38,20 +51,7 @@ async function renderSettings() {
       <div class="row"><label class="row">Chat uses <select id="role-chat">${opts(SET.roles.chat)}</select></label>
         <label class="row">Building uses <select id="role-build">${opts(SET.roles.build)}</select></label></div>
     </section>
-    <section>
-      <div><h2>Appearance</h2><p class="lead">For this app and every Lab and course it opens. Pages opened on their own have the same theme switch at the top.</p></div>
-      <div class="form"><div class="grid2">
-        <label>Theme <select id="ap-theme">${Object.entries(THEMES).map(([k, t]) => `<option value="${k}" ${theme() === k ? "selected" : ""}>${k === "system" ? "Follow the system" : k === "terminal" ? "Terminal (Federation-style station console)" : t}</option>`).join("")}</select></label>
-        <label>Layout <select id="ap-layout">${[["auto", "Automatic (PADD on narrow screens)"], ["desktop", "Desktop"], ["padd", "PADD (handheld, for tablets at the table)"]].map(([k, t]) => `<option value="${k}" ${LOOK.layout === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-        <label>Terminal colours <select id="ap-palette">${Object.entries(PALETTES).map(([k, t]) => `<option value="${k}" ${LOOK.palette === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-        <label>Terminal control shape <select id="ap-shape">${Object.entries(SHAPES).map(([k, t]) => `<option value="${k}" ${LOOK.shape === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-        <label>In-universe year, for the stardate <input id="ap-year" type="number" min="2151" max="3300" value="${esc(LOOK.year)}"></label>
-        <label class="row" style="align-self:end"><input type="checkbox" id="ap-sounds" ${LOOK.sounds ? "checked" : ""}> Interface sounds</label>
-      </div><p class="lead">In the Terminal theme each colour has one job: <b style="color:var(--accent)">act</b> (main buttons, your
-      choices), <b style="color:var(--go, var(--accent))">go</b> (tabs, steps, links), <b style="color:var(--label, var(--ink))">labels</b>,
-      red to remove, green when done. A square box means "any of these", a diamond "one of these". The station header shows the
-      program, the stardate (${stardate()} for the year above) and the model link.</p></div>
-    </section>
+    ${appearanceHTML()}
     <section>
       <div><h2>Web search</h2><p class="lead">Your SearXNG, for finding sources in each language's Workshop. Searches go
       only to it; pages you tick are fetched into that language's private library. SearXNG must allow JSON: in its
@@ -89,7 +89,8 @@ async function renderSettings() {
         <div class="row"><button class="primary" data-ws-add>Add folder</button><span class="result" id="ws-result"></span></div>
       </div>
     </section>
-    <section>
+    ${SESSION ? accountHTML() + usersHTML() : ""}
+    <section ${SESSION ? "hidden" : ""}>
       <div><h2>Startup</h2><p class="lead">What double-clicking <b>Start UTP</b> (or a language's <b>Open …</b> file, or the shortcut) opens.</p></div>
       <div class="form"><div class="grid2">
         <label>Open in <select id="ap-open">
@@ -141,6 +142,23 @@ function draftConn() {
 }
 function say(el, ok, text) { el.className = "result " + (ok ? "ok" : "bad"); el.textContent = text; }
 
+function appearanceHTML() {
+  return `<section>
+      <div><h2>Appearance</h2><p class="lead">For this app and every Lab and course it opens. Pages opened on their own have the same theme switch at the top.</p></div>
+      <div class="form"><div class="grid2">
+        <label>Theme <select id="ap-theme">${Object.entries(THEMES).map(([k, t]) => `<option value="${k}" ${theme() === k ? "selected" : ""}>${k === "system" ? "Follow the system" : k === "terminal" ? "Terminal (Federation-style station console)" : t}</option>`).join("")}</select></label>
+        <label>Layout <select id="ap-layout">${[["auto", "Automatic (PADD on narrow screens)"], ["desktop", "Desktop"], ["padd", "PADD (handheld, for tablets at the table)"]].map(([k, t]) => `<option value="${k}" ${LOOK.layout === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label>Terminal colours <select id="ap-palette">${Object.entries(PALETTES).map(([k, t]) => `<option value="${k}" ${LOOK.palette === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label>Terminal control shape <select id="ap-shape">${Object.entries(SHAPES).map(([k, t]) => `<option value="${k}" ${LOOK.shape === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label>In-universe year, for the stardate <input id="ap-year" type="number" min="2151" max="3300" value="${esc(LOOK.year)}"></label>
+        <label class="row" style="align-self:end"><input type="checkbox" id="ap-sounds" ${LOOK.sounds ? "checked" : ""}> Interface sounds</label>
+      </div><p class="lead">In the Terminal theme each colour has one job: <b style="color:var(--accent)">act</b> (main buttons, your
+      choices), <b style="color:var(--go, var(--accent))">go</b> (tabs, steps, links), <b style="color:var(--label, var(--ink))">labels</b>,
+      red to remove, green when done. A square box means "any of these", a diamond "one of these". The station header shows the
+      program, the stardate (${stardate()} for the year above) and the model link.</p></div>
+    </section>`;
+}
+
 function bindSettings() {
   const v = $("#settings-view");
   const form = $("#conn-form");
@@ -180,12 +198,8 @@ function bindSettings() {
       await api("/api/connections/delete", {id}); renderSettings(); refreshModel();
     });
   });
-  $("#ap-theme").onchange = e => applyTheme(e.target.value);
-  $("#ap-layout").onchange = e => setLook({layout: e.target.value});
-  $("#ap-palette").onchange = e => setLook({palette: e.target.value});
-  $("#ap-shape").onchange = e => setLook({shape: e.target.value});
-  $("#ap-year").onchange = e => { const y = Math.round(+e.target.value); if (y >= 2151 && y <= 3300) { setLook({year: y}); renderSettings(); } };
-  $("#ap-sounds").onchange = e => { setLook({sounds: e.target.checked}); tone("done"); };
+  bindAppearance();
+  if (SESSION) { bindAccount(); bindUsers(); }
   $("#role-chat").onchange = async e => { await api("/api/settings", {roles: {chat: e.target.value}}); renderSettings(); refreshModel(); };
   $("#role-build").onchange = async e => { await api("/api/settings", {roles: {build: e.target.value}}); renderSettings(); };
 
@@ -233,12 +247,107 @@ function bindSettings() {
     await api("/api/settings", {paths: {workspaces: ws}}); renderSettings(); loadTree("", $("#tree"));
   });
 
-  v.querySelector("[data-ap-save]").onclick = async () => {
+  v.querySelector("[data-ap-save]")?.addEventListener("click", async () => {
     await api("/api/settings", {app: {open: $("#ap-open").value, port: +$("#ap-port").value || 8765}, desktop: {python: $("#ap-python").value.trim()}});
     say($("#ap-result"), true, "Saved. A new port takes effect the next time the app starts.");
-  };
-  v.querySelector("[data-shortcut]").onclick = async () => {
+  });
+  v.querySelector("[data-shortcut]")?.addEventListener("click", async () => {
     const r = await api("/api/shortcut", {}); say($("#ap-result"), true, r.made.join(" · "));
+  });
+}
+
+function bindAppearance() {
+  $("#ap-theme").onchange = e => applyTheme(e.target.value);
+  $("#ap-layout").onchange = e => setLook({layout: e.target.value});
+  $("#ap-palette").onchange = e => setLook({palette: e.target.value});
+  $("#ap-shape").onchange = e => setLook({shape: e.target.value});
+  $("#ap-year").onchange = e => { const y = Math.round(+e.target.value); if (y >= 2151 && y <= 3300) { setLook({year: y}); renderSettings(); } };
+  $("#ap-sounds").onchange = e => { setLook({sounds: e.target.checked}); tone("done"); };
+}
+
+/* ---------- a shared server (UTP_MODE=server): your account; for admins, the people and the server ---------- */
+function accountHTML() {
+  if (!SESSION) return "";
+  return `<section>
+    <div><h2>Your account</h2><p class="lead">Signed in as <b>${esc(SESSION.username)}</b> (${esc(SESSION.role)}). Your appearance,
+    course progress and conversations are kept for you on this server.</p></div>
+    <div class="form"><div class="grid2">
+      <label>Current password or PIN <input id="ac-current" type="password" autocomplete="current-password"></label>
+      <label>New one is <select id="ac-kind"><option value="password">a password</option><option value="pin">a PIN (digits)</option></select></label>
+      <label>New password or PIN <input id="ac-secret" type="password" autocomplete="new-password"></label>
+      <label>The same again <input id="ac-again" type="password" autocomplete="new-password"></label></div>
+      <div class="row"><button class="primary" data-ac-save>Change it</button><button data-signout>Sign out</button><span class="result" id="ac-result"></span></div></div>
+  </section>`;
+}
+function bindAccount() {
+  const v = $("#settings-view");
+  v.querySelector("[data-signout]").onclick = () => window.UTP_SIGN_OUT();
+  v.querySelector("[data-ac-save]").onclick = async () => {
+    if ($("#ac-secret").value !== $("#ac-again").value) return say($("#ac-result"), false, "The two entries differ.");
+    try {
+      await api("/api/account", {current: $("#ac-current").value, secret: $("#ac-secret").value, kind: $("#ac-kind").value});
+      ["#ac-current", "#ac-secret", "#ac-again"].forEach(s => { $(s).value = ""; });
+      say($("#ac-result"), true, "Changed.");
+    } catch (e) { say($("#ac-result"), false, e.message); }
+  };
+}
+
+let USERS = null;
+const ROLE_HELP = {user: "reads languages and docs; uses Labs, courses, tutor and chat",
+  linguist: "also creates and grows languages: expand, apply, sentences, sources, the workshop, rebuild",
+  admin: "everything, plus people, roles, models and keys, speech, search, folders and this server"};
+function usersHTML() {
+  if (!SESSION || !USERS) return "";
+  const st = USERS.settings, roleSel = (u) => `<select data-u-role="${u.id}">${USERS.roles.map(r => `<option ${r === u.role ? "selected" : ""}>${r}</option>`).join("")}</select>`;
+  return `<section>
+    <div><h2>People</h2><p class="lead">Roles: ${Object.entries(ROLE_HELP).map(([r, t]) => `<b>${r}</b> ${esc(t)}`).join("; ")}.
+    The server checks every request against the role; the page only hides what a role cannot use.</p></div>
+    <table class="users"><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Signs in with</th><th>Last sign-in</th><th></th></tr></thead><tbody>
+    ${USERS.users.map(u => `<tr data-u="${u.id}"><td>${esc(u.username)}${u.id === SESSION.id ? " (you)" : ""}</td><td>${roleSel(u)}</td>
+      <td>${u.status === "pending" ? `<button class="primary small" data-u-approve>Approve</button>` : `<select data-u-status><option ${u.status === "active" ? "selected" : ""}>active</option><option ${u.status === "disabled" ? "selected" : ""}>disabled</option></select>`}</td>
+      <td>${esc(u.kind)}</td><td>${u.last_login ? new Date(u.last_login * 1000).toLocaleString() : "never"}</td>
+      <td><button class="small" data-u-reset>New secret</button>${u.id === SESSION.id ? "" : ` <button class="small" data-u-delete>Delete</button>`}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="form"><b style="font-size:14px">Add someone</b><div class="grid2">
+      <label>Username <input id="nu-name" autocomplete="off"></label>
+      <label>Role <select id="nu-role">${USERS.roles.map(r => `<option>${r}</option>`).join("")}</select></label>
+      <label>Signs in with <select id="nu-kind"><option value="password">a password (${8}+ characters)</option><option value="pin">a PIN (${st.pin_min}+ digits)</option></select></label>
+      <label>First password or PIN <input id="nu-secret" type="password" autocomplete="new-password"></label></div>
+      <div class="row"><button class="primary" data-nu-add>Add</button><span class="result" id="nu-result"></span></div></div>
+    <div class="form"><b style="font-size:14px">This server</b><div class="grid2">
+      <label>Shortest PIN, in digits <input id="sv-pin" type="number" min="4" max="32" value="${esc(st.pin_min)}"></label>
+      <label>People may ask for an account <select id="sv-signup"><option value="off" ${st.signup === "off" ? "selected" : ""}>No (admins add everyone)</option>
+        <option value="approval" ${st.signup === "approval" ? "selected" : ""}>Yes, after an admin approves</option></select></label></div>
+      <div class="row"><button class="primary" data-sv-save>Save</button><span class="result" id="sv-result"></span></div></div>
+  </section>`;
+}
+function bindUsers() {
+  const v = $("#settings-view");
+  if (!v.querySelector(".users")) return;
+  const save = async (body, out) => { try { USERS.users = (await api("/api/users/save", body)).users; renderSettings(); } catch (e) { alert(e.message); } };
+  v.querySelectorAll("tr[data-u]").forEach(tr => {
+    const id = +tr.dataset.u, u = USERS.users.find(x => x.id === id);
+    tr.querySelector("[data-u-role]").onchange = e => save({id, role: e.target.value});
+    tr.querySelector("[data-u-status]")?.addEventListener("change", e => save({id, status: e.target.value}));
+    tr.querySelector("[data-u-approve]")?.addEventListener("click", () => save({id, status: "active"}));
+    tr.querySelector("[data-u-reset]").onclick = () => {
+      const s = prompt(`A new ${u.kind === "pin" ? "PIN" : "password"} for ${u.username} (tell them; they can change it in Settings):`);
+      if (s) save({id, secret: s, kind: u.kind});
+    };
+    tr.querySelector("[data-u-delete]")?.addEventListener("click", async () => {
+      if (!confirm(`Delete ${u.username}'s account, progress and conversations? This cannot be undone.`)) return;
+      try { USERS.users = (await api("/api/users/delete", {id})).users; renderSettings(); } catch (e) { alert(e.message); }
+    });
+  });
+  v.querySelector("[data-nu-add]").onclick = async () => {
+    try {
+      await api("/api/users/save", {username: $("#nu-name").value.trim(), role: $("#nu-role").value, kind: $("#nu-kind").value, secret: $("#nu-secret").value});
+      USERS = null; renderSettings();
+    } catch (e) { say($("#nu-result"), false, e.message); }
+  };
+  v.querySelector("[data-sv-save]").onclick = async () => {
+    try { USERS.settings = (await api("/api/server/settings", {pin_min: +$("#sv-pin").value, signup: $("#sv-signup").value})).settings; say($("#sv-result"), true, "Saved."); }
+    catch (e) { say($("#sv-result"), false, e.message); }
   };
 }
 let ABOUT = null;
