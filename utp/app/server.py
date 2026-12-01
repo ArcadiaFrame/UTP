@@ -199,7 +199,8 @@ def theme_tag(prefs=None):
             'if(UTP_THEME!=="system")d.dataset.theme=UTP_THEME;</script>').encode()
 
 
-ASSISTANT_TAG = '<script>window.UTP_LANGUAGE={lang};</script><script src="/ui/assistant.js" defer></script>'
+ASSISTANT_TAG = ('<script>window.UTP_LANGUAGE={lang};</script><script src="/ui/assistant.js" defer></script>'
+                 '<script src="/ui/speak.js" defer></script>')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -258,6 +259,7 @@ class Handler(BaseHTTPRequestHandler):
         "/api/languages": ("list_languages", "user"), "/api/settings": ("get_settings", "user"),
         "/api/about": ("about", "user"), "/api/tree": ("tree", "user"), "/api/file": ("read_file", "user"),
         "/api/models": ("list_models", "user"), "/api/history": ("history", "user"), "/api/progress": ("get_progress", "user"),
+        "/api/say": ("say", "user"),
         "/api/config": ("get_config", "admin"), "/api/users": ("list_users", "admin"),
         "/api/batches": ("batches", "linguist"), "/api/batch": ("batch", "linguist"),
         "/api/sources": ("sources", "linguist"), "/api/sources/search": ("sources_search", "linguist"),
@@ -623,6 +625,33 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"ok": True, "models": names, "model_found": m.model in names})
         except Exception as e:
             self._json({"ok": False, "problem": str(e)})
+
+    def say(self, q):
+        """A word or sentence in a language, as WAV: the language's own reading (its IPA), voiced by Kokoro.
+        Kept in $UTP_HOME/audio-cache, so a word heard once plays again with Kokoro off."""
+        import hashlib
+        from utp.core.speech import Kokoro, phonemes
+        text = (q.get("text") or "").strip()[:400]
+        pack = Pack(q["language"])
+        ph, _ = phonemes(pack, text)
+        if not ph.strip():
+            return self._error("nothing to say")
+        voice = C.load()["speech"].get("voice") or pack.meta.get("speech", {}).get("voice", "am_michael")
+        cache = C.home() / "audio-cache"
+        f = cache / (hashlib.sha256(f"{voice}\n{ph}".encode("utf-8")).hexdigest()[:32] + ".wav")
+        if not f.exists():
+            k = Kokoro(timeout=30)
+            try:
+                wav = k.say_phonemes(ph, voice)
+            except Exception as e:
+                where = "" if self.server_mode and not self._role_ok("admin") else f" at {k.url}"
+                return self._error(f"Kokoro is not answering{where} (Settings > Speech): {e}", 502)
+            cache.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(wav)
+            old = sorted(cache.glob("*.wav"), key=lambda p: p.stat().st_mtime)
+            for p in old[:-500]:                       # keep the last 500
+                p.unlink(missing_ok=True)
+        self._send(200, f.read_bytes(), "audio/wav")
 
     def test_speech(self, b):
         from utp.core.speech import Kokoro
