@@ -51,6 +51,8 @@ The app also runs in its own window (Electron): `cd desktop && npm install && np
 
 **Windows app (UTP.exe):** `powershell -ExecutionPolicy Bypass -File desktop\build-windows.ps1` builds and installs it, working in this checkout, with **File → Update from GitHub** to pull new versions. Details: `desktop/README.md`.
 
+**A shared server (Docker):** `docker compose up -d --build` runs UTP for several people, with accounts and roles (user, linguist, admin), behind your reverse proxy. It turns on only with `UTP_MODE=server`; the app above is unchanged. Details: `docs/SERVER.md`.
+
 **Settings** (bottom left in the app, or Ctrl/Cmd+, in the window) is one page for everything:
 
 - **Models:** as many connections as you like, local or hosted: Ollama, any OpenAI-compatible server (LM Studio, llama.cpp, vLLM, Open WebUI, OpenAI) or Anthropic's Claude. Add, edit, test, delete. One connection chats, another can build (for example, a local model to chat and Claude to grow the dictionary). The chat bar can switch connections for one conversation.

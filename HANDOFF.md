@@ -14,6 +14,11 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
 - **Sources:** `vulcan-conlang/sources/public/` holds the reference pages (species bible, history and culture, the
   canon telepathy catalogue, the 18 Nov decisions). `utp.py expand vulcan` cites them.
 - **Andorian:** seven design questions drafted, waiting for Arcadia's decisions.
+- **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\build-windows.ps1`, File > Update from
+  GitHub). Python 3.12 is installed per user there.
+- **Server mode:** done on the `server-mode` branch (accounts, roles, CSRF, lockout, per-person progress and chats,
+  Docker, `docs/SERVER.md`, `utp/tests/test_server_mode.py`). Not yet merged into `main`; the Docker image has not
+  been built yet (no Docker on the Surface).
 
 ## How work moves
 
@@ -68,7 +73,8 @@ Give each form a syllable count. The ritual count by sevens may set the sacred f
 
 ## Next work, in order
 
-1. **Server mode** (prompt below), on its own branch if vocabulary batches run at the same time.
+1. **Server mode** (prompt below): built on the `server-mode` branch. Left: merge it into `main`, then the first
+   `docker compose up -d --build` on the server machine.
 2. **Vocabulary to 12,000** (prompt below), about 20 batches of about 400 entries.
 
 ### Vocabulary prompt

@@ -20,10 +20,14 @@ import os
 import re
 import secrets
 import sqlite3
+import sys
 import threading
 import time
 
-from utp.core import config as C
+if __name__ == "__main__":                       # run as a script: make the utp package importable
+    import pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent.parent))
+from utp.core import config as C  # noqa: E402
 
 COOKIE = "utp_session"
 ROLES = ("user", "linguist", "admin")
@@ -337,3 +341,48 @@ class Store:
     def close(self):
         with self.lock:
             self.db.close()
+
+
+def main(argv=None):
+    """For the server's operator, from a shell on the server (docker compose exec utp python utp/app/accounts.py ...):
+    list the accounts, set a new password or PIN (a forgotten admin's, say), or lift a lockout."""
+    import argparse
+    import getpass
+    ap = argparse.ArgumentParser(description=main.__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list", help="the accounts and their roles")
+    r = sub.add_parser("reset", help="set a new password or PIN; asks for it, and signs the account out everywhere")
+    r.add_argument("username")
+    r.add_argument("--pin", action="store_true", help="a PIN instead of a password")
+    r.add_argument("--role", choices=ROLES, help="also give this role")
+    sub.add_parser("unlock", help="lift every sign-in lockout")
+    a = ap.parse_args(argv)
+    store = Store()
+    if a.cmd == "list":
+        for u in store.users():
+            print(f"{u['username']:<24} {u['role']:<9} {u['status']:<9} {u['kind']}")
+        return 0
+    if a.cmd == "unlock":
+        with store.lock:
+            store.db.execute("DELETE FROM failures")
+        print("lockouts lifted")
+        return 0
+    row = store._one("SELECT id FROM users WHERE username = ?", (a.username,))
+    if not row:
+        print(f"no account named {a.username}")
+        return 1
+    secret = getpass.getpass("New PIN: " if a.pin else "New password: ")
+    if secret != getpass.getpass("Again: "):
+        print("the two entries differ")
+        return 1
+    try:
+        store.update_user(row["id"], role=a.role, status="active", secret=secret, kind="pin" if a.pin else "password")
+    except AuthError as e:
+        print(e)
+        return 1
+    print(f"{a.username}: new {'PIN' if a.pin else 'password'} set; signed out everywhere")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
