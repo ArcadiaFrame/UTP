@@ -23,7 +23,10 @@ import re
 import shutil
 import sqlite3
 import struct
+import threading
 import zipfile
+
+_SYNC = threading.Lock()
 
 TIERS = {
     "author": {"label": "Your decisions and notes", "rank": 5},
@@ -164,7 +167,8 @@ class Library:
         self.prefix = prefix
         self.files = pathlib.Path(files) if files else self.path.parent / "files"
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(str(self.path), check_same_thread=False)
+        # the app opens a library from several requests at once: wait for another writer rather than fail "locked"
+        self.db = sqlite3.connect(str(self.path), check_same_thread=False, timeout=60)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
 
@@ -183,18 +187,28 @@ class Library:
         if not text:
             raise ValueError("no text in this source")
         sha = hashlib.sha256(text.encode()).hexdigest()
-        old = self.db.execute("SELECT id FROM docs WHERE sha = ?", (sha,)).fetchone()
-        if old:
-            return old["id"], 0
-        cur = self.db.execute("INSERT INTO docs (title, tier, kind, file, url, note, added, chars, sha) "
-                              "VALUES (?,?,?,?,?,?,?,?,?)",
-                              (title, tier, kind, file, url, note, datetime.date.today().isoformat(), len(text), sha))
-        doc = cur.lastrowid
         parts = split(text)
-        for n, p in enumerate(parts, 1):
-            self.db.execute("INSERT INTO passages VALUES (?,?,?)", (doc, n, p))
-            self.db.execute("INSERT INTO passages_fts (text, title, doc, n) VALUES (?,?,?,?)", (p, title, doc, n))
-        self.db.commit()
+        # check and insert in one write transaction, so two connections adding the same text at once
+        # cannot both find it missing (the second waits, then finds the first one's copy)
+        if self.db.in_transaction:
+            self.db.commit()
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            old = self.db.execute("SELECT id FROM docs WHERE sha = ?", (sha,)).fetchone()
+            if old:
+                self.db.rollback()
+                return old["id"], 0
+            cur = self.db.execute("INSERT INTO docs (title, tier, kind, file, url, note, added, chars, sha) "
+                                  "VALUES (?,?,?,?,?,?,?,?,?)",
+                                  (title, tier, kind, file, url, note, datetime.date.today().isoformat(), len(text), sha))
+            doc = cur.lastrowid
+            for n, p in enumerate(parts, 1):
+                self.db.execute("INSERT INTO passages VALUES (?,?,?)", (doc, n, p))
+                self.db.execute("INSERT INTO passages_fts (text, title, doc, n) VALUES (?,?,?,?)", (p, title, doc, n))
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            raise
         return doc, len(parts)
 
     def add_file(self, path, tier="canon", title=None, url="", note="", copy=True):
@@ -321,6 +335,10 @@ class Sources:
         pub = self.dir / "public"
         if not pub.is_dir():
             return 0
+        with _SYNC:                          # one sync at a time: the app's pages open a library from several requests
+            return self._sync_public(pub)
+
+    def _sync_public(self, pub):
         added = 0
         known = {r["file"] for r in self.own.docs() if r["kind"] == "public"}
         for f in sorted(pub.iterdir()):

@@ -166,8 +166,31 @@ def main():
     check(tutor_calls and any("Dictionary entries" in x["content"] for x in tutor_calls[-1][2]["messages"])
           and any("target: Ushal." in line for line in out),
           "talk: tutor prompt + dictionary context sent each turn, TARGET line parsed and spoken")
+
+    # a language's library opened by several requests at once (the Workshop page does this) indexes its public
+    # files once, without "UNIQUE constraint failed" or "database is locked"
+    import sqlite3
+    from utp.core.library import Sources
+    lang = tmp / "parallel"
+    (lang / "sources" / "public").mkdir(parents=True)
+    for i in range(4):
+        (lang / "sources" / "public" / f"canon-note-{i}.md").write_text(f"# Note {i}\n\n" + f"Passage {i}. " * 400, encoding="utf-8")
+    errors = []
+
+    def open_library():
+        try:
+            Sources(lang, include_shared=False).close()
+        except Exception as e:
+            errors.append(f"{type(e).__name__}: {e}")
+    threads = [threading.Thread(target=open_library) for _ in range(8)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    db = sqlite3.connect(str(lang / "sources" / "library.sqlite"))
+    docs = db.execute("SELECT COUNT(*) FROM docs").fetchone()[0]
+    db.close()
+    check(not errors and docs == 4, f"sources: 8 requests opening one library at once index its public files once {errors[:2]}")
     srv.shutdown()
-    shutil.rmtree(tmp)
+    shutil.rmtree(tmp, ignore_errors=True)
     print("\n".join(report))
     print("ALL PASS" if not fails else f"{fails} FAILURES")
     return 1 if fails else 0
