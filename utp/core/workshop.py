@@ -151,7 +151,7 @@ def audit(pack, model, query=None, tiers=("canon", "licensed", "fan"), max_passa
         for i in range(0, len(group_from), per_call):
             group = group_from[i:i + per_call]
             ids = {g["id"]: g for g in group}
-            ans = model.chat_json(audit_prompt(pack, group), schema="words")
+            ans = model.chat_json(audit_prompt(pack, group), schema="words", log=log)
             new = []
             for w in (ans.get("words", []) if isinstance(ans, dict) else []):
                 if not isinstance(w, dict) or not str(w.get("form", "")).strip():
@@ -252,7 +252,7 @@ def draft(pack, model, ids=None, n=3, log=print):
         lang = pack.meta.get("language", pack.name)
         for q in todo:
             hits = src.search(f"{lang} {q['question']}", k=8)
-            ans = model.chat_json(draft_prompt(pack, q, hits, attested), schema="options")
+            ans = model.chat_json(draft_prompt(pack, q, hits, attested), schema="options", log=log)
             opts = []
             for i, o in enumerate((ans.get("options", []) if isinstance(ans, dict) else [])[:4]):
                 if not isinstance(o, dict) or not o.get("label"):
@@ -426,12 +426,12 @@ def _laws_file(pack):
     return pack.dir / pack.meta.get("files", {}).get("sound_laws", "sound_laws.json")
 
 
-def propose_sounds(pack, model):
+def propose_sounds(pack, model, log=None):
     """Ask for proto-forms and laws, run them, and save the proposal with its fit. Returns the proposal."""
     current = json.loads(_laws_file(pack).read_text(encoding="utf-8"))
     rows = [r for r in read_attested(pack) if r["status"] == "attested" and r["kind"] != "phrase"]
     decisions = [q for q in read_decisions(pack)["questions"] if q["status"] == "decided"]
-    ans = model.chat_json(sounds_prompt(pack, current, rows, decisions))
+    ans = model.chat_json(sounds_prompt(pack, current, rows, decisions), log=log)
     ans = ans if isinstance(ans, dict) else {}
     laws = json.loads(json.dumps(current))
     if isinstance(ans.get("proto"), dict):

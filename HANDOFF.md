@@ -77,7 +77,22 @@ Give each form a syllable count. The ritual count by sevens may set the sacred f
 
 1. **Server mode** (prompt below): done and merged. Left: the first `docker compose up -d --build` on the server
    machine (`docs/SERVER.md`).
-2. **Vocabulary to 12,000** (prompt below), about 20 batches of about 400 entries.
+2. **One standard protocol for every language** (decided 1 Dec; Arcadia: "all of these, in order"). Every language,
+   Vulcan included, follows the same steps, files and checks, and nothing leaves the user in the dark:
+   1. *Live progress and a safety net* (**done 1 Dec**; METHOD.md "How every action runs"): every model and build
+      action streams what it is doing; snapshots in `$UTP_HOME/snapshots/`; Undo in History; apply and
+      sounds_accept roll back by themselves when the checks get worse. Code: server.py `_logged`, `_job`,
+      `_guard`, `undo`; `utp/core/snapshots.py`; `structured.ask(log=)`.
+   2. *Check-in and audit:* a Status page per language (and `utp.py status`): the seven METHOD.md steps, what is
+      done and open, and one next step. Beyond E1-E11: near-homophones, meanings duplicated under other names,
+      synonyms and antonyms recorded as intended pairs.
+   3. *The same set-up as Vulcan for every language:* one folder layout, and an etymology Lab like the Vuhlkansu
+      Lab generated from each language's data; Vulcan keeps its tools but produces the same standard files.
+   4. *Canon-language intake* (Klingon is the test case): sources with tiers, an attested word list with citations,
+      attested forms locked, sounds inferred, sound laws tested against the attested words, growth only in gaps.
+      Copyrighted material stays in the private library; only derived work is published (NOTICE).
+   Keep it light for people and models: small batches, only the entries a prompt needs, one decision at a time.
+3. **Vocabulary to 12,000** (prompt below), about 20 batches of about 400 entries.
 
 ### Vocabulary prompt
 

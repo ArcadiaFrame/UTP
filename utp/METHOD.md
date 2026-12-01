@@ -98,6 +98,22 @@ and the sources it rests on, by passage id. Nothing joins the dictionary until y
 - No meaning twice, no spelling twice in a branch, no two words that sound the same.
 - A course sentence must be rendered by the grammar and read back to the same meaning.
 
+## How every action runs (so nobody is left wondering)
+
+Every step above runs the same way, for every language, from the app or the Lab:
+
+- **It shows what it is doing, live:** asking the model and how (JSON schema, JSON mode, or plain text for a
+  model without them), the answer arriving, the checks, what was kept and what was rejected and why, the files
+  written. A slow model says "still working" rather than going quiet.
+- **It is recorded** in the language's `history.jsonl` (the Lab's History tab): running, then done with the words
+  and sentences, failed with the reason, or stopped if the app closed. Model answers are kept before anyone looks
+  at them: words in `batches/`, sentences in `drafts/`. Nothing joins the language unreviewed.
+- **It can be undone.** Before an action changes a language's files they are copied to
+  `$UTP_HOME/snapshots/<language>/`; its History entry has Undo, which puts them back and rebuilds (and can itself
+  be undone). An action that fails half-way puts its files back by itself.
+- **It cannot make the language worse quietly.** Adding words or accepting sound laws compares the dictionary
+  check before and after; if the errors go up, or a build step fails, the change rolls itself back and says why.
+
 ## For models
 
 You are helping build a constructed language by the UTP method. Follow these rules in every answer.

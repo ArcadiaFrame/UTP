@@ -411,6 +411,45 @@ def main():
           and log[1]["passed"] == 2 and log[1]["draft"] == sr["draft"] and "rain-house (" in " ".join(log[2]["words"])
           and log[0]["sentences"][0].startswith(sr["ok"][0]["v"]),
           f"history: a sentences draft kept on the server and marked when added; grow, apply and sentences logged newest first {acts[:5]}")
+    # every model action can stream what it is doing
+    ev = events(post("/api/sentences", {"language": "testlang", "topic": "basics", "n": 3, "stream": True}))
+    lines = [e["line"] for e in ev if "line" in e]
+    check(ev[-1].get("done") and ev[-1].get("draft") and any(l.startswith("asking ") for l in lines)
+          and any("answer received" in l for l in lines) and any(l.startswith("grammar check") for l in lines)
+          and any(l.startswith("saved as draft") for l in lines),
+          f"progress: Write sentences streams each step (asking, answer received, grammar check, draft saved) {lines[:3]}")
+
+    # the safety net: Undo from History, and a change that makes the checks worse rolls itself back
+    from utp.core import snapshots as SN
+    applied = next(e for e in json.loads(get("/api/log?language=testlang"))["entries"] if e["action"] == "apply")
+    assert applied.get("undo"), applied
+    un = events(post("/api/undo", {"language": "testlang", "snapshot": applied["undo"], "of": "Words added"}))
+    gone = "rain-house" not in {r["key"] for r in Pack("testlang").rows()}
+    redo_sid = json.loads(get("/api/log?language=testlang"))["entries"][0]["undo"]
+    events(post("/api/undo", {"language": "testlang", "snapshot": redo_sid, "of": "Undone"}))
+    back = "rain-house" in {r["key"] for r in Pack("testlang").rows()}
+    check(un[-1].get("done") and un[-1]["restored"] >= 1 and gone and back,
+          "undo: History's Undo takes the added word out and rebuilds; undoing the undo puts it back")
+    import csv as _csv                                                   # a batch with one sound new word
+    row = {**next(r for r in X.read_batch(TMP / b["path"]) if r["key"] == "rain-house"),
+           "key": "rain-hall", "gloss": "hall of rain", "status": "proposed", "approve": "", "why": ""}
+    bpath = TMP / "languages" / "testlang" / "batches" / "rollback-test.csv"
+    with open(bpath, "w", newline="", encoding="utf-8") as f:
+        w = _csv.DictWriter(f, fieldnames=X.FIELDS, extrasaction="ignore")
+        w.writeheader()
+        w.writerow(row)
+    b2, keys2 = {"path": "languages/testlang/batches/rollback-test.csv"}, ["rain-hall"]
+    real_count, counts = SN.error_count, iter([0, 3, 0])                  # before, after (worse), after the rollback
+    SN.error_count = lambda pack: next(counts, 0)
+    try:
+        rb = events(post("/api/apply", {"language": "testlang", "path": b2["path"], "keys": keys2}))
+    finally:
+        SN.error_count = real_count
+    last = json.loads(get("/api/log?language=testlang"))["entries"][0]
+    check(keys2 and rb[-1].get("rolled_back") and "0 to 3" in rb[-1]["reason"] and rb[-1]["added"] == 0
+          and keys2[0] not in {r["key"] for r in Pack("testlang").rows()} and last["status"] == "rolled_back",
+          f"rollback: an apply that makes the checks worse puts the files back by itself and says why {rb[-1:]}")
+
     from utp.core import history as H
     hid = H.start(Pack("testlang"), "sentences", topic="interrupted")
     old_at = (H.datetime.datetime.now().astimezone() - H.datetime.timedelta(hours=5)).isoformat(timespec="seconds")

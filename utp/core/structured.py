@@ -16,6 +16,7 @@ each tool still checks the meaning of what comes back (a sentence must render an
 """
 import json
 import re
+import time
 
 MODES = ("json_schema", "json_object", "plain")
 _REFUSED = {}            # (provider, url, model) -> set of modes the server refused
@@ -138,9 +139,25 @@ def _refusal(e):
     return status in (400, 415, 422, 500, 501) and bool(REFUSAL.search(str(e)))
 
 
-def ask(model, messages, schema=None, temperature=0.2, retries=1):
-    """A dict from the model that fits schema (any JSON object when schema is None). Raises ModelError."""
+def _call(model, convo, mode, schema, temperature, log):
+    """One request. In plain mode with someone watching, stream it and say how much has arrived, so a slow local
+    model visibly works (a reasoning model's thinking is hidden, so the count starts when it starts answering)."""
+    if log and mode == "plain":
+        parts, last, start = [], time.time(), time.time()
+        for piece in model.stream(convo, temperature=temperature):
+            parts.append(piece)
+            if time.time() - last >= 3:
+                log(f"the model is writing: {sum(map(len, parts)):,} characters so far ({time.time() - start:.0f} s)")
+                last = time.time()
+        return "".join(parts)
+    return model.chat(convo, temperature=temperature, response_format=_format(mode, schema))
+
+
+def ask(model, messages, schema=None, temperature=0.2, retries=1, log=None):
+    """A dict from the model that fits schema (any JSON object when schema is None). Raises ModelError.
+    log(line), if given, hears each step: asking, the answer arriving, checking, asking again."""
     from .models import ModelError
+    say = log or (lambda line: None)
     if isinstance(schema, str):
         schema = SCHEMAS[schema]
     want = list if schema and schema.get("type") == "array" else dict
@@ -154,7 +171,11 @@ def ask(model, messages, schema=None, temperature=0.2, retries=1):
         convo = list(msgs)
         try:
             for attempt in range(retries + 1):
-                text = model.chat(convo, temperature=temperature, response_format=_format(mode, schema))
+                how = {"json_schema": "with a JSON schema", "json_object": "in JSON mode", "plain": "in plain text"}[mode]
+                say(f"asking {model.model} ({model.provider}) {how}" + (" again" if attempt else ""))
+                t0 = time.time()
+                text = _call(model, convo, mode, schema, temperature, log)
+                say(f"answer received: {len(text):,} characters in {time.time() - t0:.0f} s; checking it")
                 try:
                     value = extract(text, want)
                     wrong = problems(value, schema) if schema else []
@@ -162,6 +183,7 @@ def ask(model, messages, schema=None, temperature=0.2, retries=1):
                     value, wrong = None, [str(e)]
                 if not wrong:
                     return value
+                say("the answer did not fit: " + "; ".join(wrong[:3]))
                 if attempt == retries:
                     raise ModelError(f"{model.provider} ({model.model}) did not give the JSON asked for: {'; '.join(wrong[:4])}")
                 convo = convo + [{"role": "assistant", "content": text[:4000]},
@@ -170,6 +192,7 @@ def ask(model, messages, schema=None, temperature=0.2, retries=1):
         except ModelError as e:
             if mode != "plain" and _refusal(e):
                 _REFUSED.setdefault(_key(model), set()).add(mode)      # remember, and try the next mode
+                say(f"{model.model} cannot answer {how} ({str(e)[:120]}); trying another way")
                 continue
             raise
     raise ModelError(f"{model.provider} ({model.model}) refused every way of answering in JSON ({', '.join(tried)})")

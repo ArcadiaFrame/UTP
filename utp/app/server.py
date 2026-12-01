@@ -306,7 +306,7 @@ class Handler(BaseHTTPRequestHandler):
         "/api/settings": ("set_settings", "user"),          # appearance for anyone (their own); the rest admin
         "/api/account": ("account", "user"), "/api/progress": ("set_progress", "user"),
         "/api/history/delete": ("history_delete", "user"),
-        "/api/file": ("write_file", "linguist"), "/api/expand": ("expand", "linguist"), "/api/apply": ("apply", "linguist"),
+        "/api/file": ("write_file", "linguist"), "/api/undo": ("undo", "linguist"), "/api/expand": ("expand", "linguist"), "/api/apply": ("apply", "linguist"),
         "/api/sentences": ("sentences", "linguist"), "/api/sentences/add": ("sentences_add", "linguist"),
         "/api/topics": ("topics", "linguist"), "/api/new": ("new", "linguist"), "/api/rebuild": ("rebuild", "linguist"),
         "/api/sources/add": ("sources_add", "linguist"), "/api/sources/remove": ("sources_remove", "linguist"),
@@ -558,7 +558,12 @@ class Handler(BaseHTTPRequestHandler):
         p = self._path(b["path"], write=True)
         if p.suffix not in EDITABLE:
             raise PermissionError(f"only {', '.join(sorted(EDITABLE))} files can be edited here")
-        p.write_text(b["text"], encoding="utf-8")
+        lang = language_of(p)
+        if lang:                                           # a language's file: snapshotted and in its history
+            with self._logged(Pack(lang), "edit", snapshot=True, file=b["path"]):
+                p.write_text(b["text"], encoding="utf-8")
+        else:
+            p.write_text(b["text"], encoding="utf-8")
         self._json({"saved": b["path"]})
 
     # ---------- model ----------
@@ -795,17 +800,16 @@ class Handler(BaseHTTPRequestHandler):
     def audit(self, b):
         from utp.core import workshop as W
         pack = Pack(b["language"])
-        self._sse_start()
-        try:
-            with self._logged(pack, "audit", query=b.get("query") or "") as res:
+
+        def work(log):
+            with self._logged(pack, "audit", snapshot=True, query=b.get("query") or "") as res:
                 added, rejected = W.audit(pack, M.Model(role="build"), query=b.get("query") or None,
-                                          max_passages=int(b.get("max") or 240), log=lambda line: self._sse({"line": line}))
+                                          max_passages=int(b.get("max") or 240), log=log)
                 res.update(added=added, rejected=len(rejected))
             for r in rejected[:40]:
-                self._sse({"line": f"rejected {r['form']}: {r['why']}"})
-            self._sse({"done": True, "added": added, "rejected": len(rejected)})
-        except Exception as e:
-            self._sse({"error": f"{type(e).__name__}: {e}"})
+                log(f"rejected {r['form']}: {r['why']}")
+            return {"added": added, "rejected": len(rejected)}
+        self._job(work)
 
     def attested(self, q):
         from utp.core import workshop as W
@@ -839,7 +843,9 @@ class Handler(BaseHTTPRequestHandler):
             for r in rows:
                 if r["form"] == b["form"] and r["kind"] == b.get("kind", r["kind"]):
                     r.update({k: str(b[k]) for k in ("status", "gloss", "pos", "branch", "key", "notes") if k in b})
-        W.write_attested(pack, rows)
+        with self._logged(pack, "attested_set", snapshot=True,
+                          word=(b.get("add") or {}).get("form") or b.get("form", ""), status=b.get("status", "")):
+            W.write_attested(pack, rows)
         self._json({"rows": W.read_attested(pack)})
 
     def design(self, q):
@@ -850,20 +856,18 @@ class Handler(BaseHTTPRequestHandler):
     def design_draft(self, b):
         from utp.core import workshop as W
         pack = Pack(b["language"])
-        self._sse_start()
-        try:
-            with self._logged(pack, "design_draft") as res:
-                done = W.draft(pack, M.Model(role="build"), ids=b.get("ids") or None, n=int(b.get("n") or 3),
-                               log=lambda line: self._sse({"line": line}))
+
+        def work(log):
+            with self._logged(pack, "design_draft", snapshot=True) as res:
+                done = W.draft(pack, M.Model(role="build"), ids=b.get("ids") or None, n=int(b.get("n") or 3), log=log)
                 res["questions"] = [q.get("question") or q.get("id", "") for q in done]
-            self._sse({"done": True, "drafted": [q["id"] for q in done]})
-        except Exception as e:
-            self._sse({"error": f"{type(e).__name__}: {e}"})
+            return {"drafted": [q["id"] for q in done]}
+        self._job(work)
 
     def design_decide(self, b):
         from utp.core import workshop as W
         pack = Pack(b["language"])
-        with self._logged(pack, "design_decide", question=b["id"], choice=b.get("choice", "")):
+        with self._logged(pack, "design_decide", snapshot=True, question=b["id"], choice=b.get("choice", "")):
             q = W.decide(pack, b["id"], b.get("choice", ""), b.get("reason", ""))
         self._json({"question": q})
 
@@ -881,25 +885,30 @@ class Handler(BaseHTTPRequestHandler):
     def sounds_propose(self, b):
         from utp.core import workshop as W
         pack = Pack(b["language"])
-        with self._logged(pack, "sounds_propose"):
-            proposal = W.propose_sounds(pack, M.Model(role="build"))
-        self._json({"proposal": proposal})
+
+        def work(log):
+            with self._logged(pack, "sounds_propose"):
+                proposal = W.propose_sounds(pack, M.Model(role="build"), log=log)
+            return {"proposal": proposal}
+        self._answer(b, work)
 
     def sounds_accept(self, b):
         from utp.core import workshop as W
+        from utp.core import snapshots as SN
         pack = Pack(b["language"])
-        self._sse_start()
-        try:
-            with BUILD_LOCK, self._logged(pack, "sounds_accept") as res:
+
+        def work(log):
+            with BUILD_LOCK, self._logged(pack, "sounds_accept", snapshot=True) as res:
+                before = SN.error_count(pack)
                 words, tests = W.accept_sounds(pack, only_fitting=b.get("only_fitting", True), fresh=b.get("fresh"))
-                self._sse({"line": f"sound_laws.json updated: {tests} tests; {words} attested words joined meanings.csv"})
-                errors = X.rebuild(Pack(b["language"]), log=lambda line: self._sse({"line": line}))
+                log(f"sound_laws.json updated: {tests} tests; {words} attested words joined meanings.csv")
+                errors = X.rebuild(Pack(b["language"]), log=log)
+                for e in errors[:20]:
+                    log("error: " + " ".join(map(str, e))[:300])
                 res.update(tests=tests, words=words, errors=len(errors))
-            for e in errors[:20]:
-                self._sse({"line": "error: " + " ".join(map(str, e))[:300]})
-            self._sse({"done": True, "errors": len(errors)})
-        except Exception as e:
-            self._sse({"error": f"{type(e).__name__}: {e}"})
+                rolled = self._guard(pack, res, before, [] if pack.buildable else errors, log)
+            return {"errors": len(errors), "rolled_back": rolled, "reason": res.get("reason", "")}
+        self._job(work)
 
     def about(self, q):
         from utp.app.launch import electron
@@ -985,41 +994,133 @@ class Handler(BaseHTTPRequestHandler):
         t, text, why = X.check_frame(pack, b["frame"])
         self._json({"template": t, "text": text if text else why, "why": why})
 
-    # ---------- the language's history (utp/core/history.py) ----------
+    # ---------- every action the same way: recorded, streamed, snapshotted, guarded ----------
     @contextlib.contextmanager
-    def _logged(self, pack, action, **info):
+    def _logged(self, pack, action, snapshot=False, **info):
         """Record an action in the language's history: running now, then done (with what the block put in the
-        yielded dict) or failed (with why). The work goes on even if the history cannot be written."""
-        from utp.core import history as H
+        yielded dict) or failed (with why). With snapshot=True the language's files are copied first
+        (utp/core/snapshots.py): History then offers Undo, and if the action fails half-way its files are put back.
+        The work goes on even if the history cannot be written."""
+        from utp.core import history as H, snapshots as SN
         if self.server_mode and self.user:
             info["who"] = self.user["username"]
+        sid = None
+        if snapshot:
+            try:
+                sid = SN.take(pack, action)
+                info["undo"] = sid
+            except OSError:
+                pass
         try:
             hid = H.start(pack, action, **info)
         except OSError:
             hid = None
-        result = {}
+        result = {"undo": sid} if sid else {}
         try:
             yield result
         except BaseException as e:
+            restored = False
+            if sid:
+                try:
+                    SN.restore(pack, sid)
+                    restored = True
+                except Exception:
+                    traceback.print_exc()
             if hid:
-                H.finish(pack, hid, "failed", error=f"{type(e).__name__}: {e}"[:600])
+                H.finish(pack, hid, "failed", error=f"{type(e).__name__}: {e}"[:600], restored=restored)
             raise
         if hid:
             H.finish(pack, hid, result.pop("status", "done"), **result)
+
+    def _job(self, work):
+        """Run work(log) in the background and stream it: each log line, "still working" every 15 s when nothing
+        else is said, then done (with what work returned) or the error. If the page goes away, the work still
+        finishes and its history and files are written; only the stream stops."""
+        import queue
+        import time as _time
+        q, t0 = queue.Queue(), _time.time()
+
+        def run():
+            try:
+                q.put(("done", work(lambda line: q.put(("line", str(line))))))
+            except Exception as e:
+                traceback.print_exc()
+                q.put(("error", e))
+        threading.Thread(target=run, daemon=True).start()
+        self._sse_start()
+        try:
+            while True:
+                try:
+                    kind, val = q.get(timeout=15)
+                except queue.Empty:
+                    self._sse({"line": f"still working… {_time.time() - t0:.0f} s", "wait": True})
+                    continue
+                if kind == "line":
+                    self._sse({"line": val})
+                elif kind == "done":
+                    return self._sse({"done": True, **(val or {})})
+                else:
+                    return self._sse({"error": f"{type(val).__name__}: {val}"})
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass                                          # the page left; the work carries on
+
+    def _answer(self, b, work):
+        """Streamed when the page asks ("stream": true), else one JSON answer (scripts, tests, older pages)."""
+        if b.get("stream"):
+            return self._job(work)
+        self._json(work(lambda line: None))
+
+    def _guard(self, pack, res, before, failed, log):
+        """After a change that rebuilds: if the dictionary check got worse, or a build step failed, put the files
+        back as they were, rebuild, and say why. res carries the snapshot id ("undo")."""
+        from utp.core import snapshots as SN
+        after = SN.error_count(pack)
+        worse = (before is not None and after is not None and after > before) or bool(failed)
+        res.update(errors_before=before, errors_after=after)
+        if not worse or not res.get("undo"):
+            log(f"checks: {after if after is not None else '?'} errors (before: {before if before is not None else '?'})")
+            return False
+        why = f"errors went from {before} to {after}" if after != before else f"a build step failed: {str(failed[0][0])[:120]}"
+        log(f"the change made the checks worse ({why}): putting the files back as they were")
+        SN.restore(pack, res["undo"])
+        X.rebuild(pack, log=log)
+        res.update(status="rolled_back", reason=why)
+        log("rolled back; the language is as it was before")
+        return True
 
     def language_log(self, q):
         from utp.core import history as H
         self._json({"entries": H.read(Pack(q["language"]), limit=int(q.get("limit", 80)))})
 
+    def undo(self, b):
+        """Put a language's files back as they were before an action (its History entry's "undo"), then rebuild.
+        The undo is itself snapshotted, so it can be undone too."""
+        from utp.core import snapshots as SN
+        pack, sid = Pack(b["language"]), b["snapshot"]
+
+        def work(log):
+            with BUILD_LOCK, self._logged(pack, "undo", undid=sid, of=b.get("of", "")) as res:
+                log(f"putting back the files saved before: {b.get('of') or sid}")
+                before, changed = SN.restore(pack, sid)
+                names = [c.split("/", 1)[1] for c in changed]
+                log(f"{len(changed)} files restored" + (": " + ", ".join(names[:12]) if names else ""))
+                errors = X.rebuild(pack, log=log)
+                res.update(undo=before, files=names[:60], errors=len(errors))
+            return {"restored": len(changed), "errors": len(errors)}
+        self._job(work)
+
     # ---------- growing a language ----------
     def expand(self, b):
         pack = Pack(b["language"])
-        model = M.Model(role="build")
-        with self._logged(pack, "expand", topic=b["topic"], n=int(b.get("n", 30)), model=model.model) as res:
-            path, rows = X.propose_batch(pack, b["topic"], model, n=int(b.get("n", 30)), extra=b.get("extra", ""))
-            res.update(batch=relpath(path), proposed=sum(r.get("status") == "proposed" for r in rows),
-                       words=[f"{r.get('key')} ({r.get('gloss')})" for r in rows if r.get("status") == "proposed"][:40])
-        self._json({"name": path.stem, "path": relpath(path), "rows": rows})
+        model, n = M.Model(role="build"), int(b.get("n", 30))
+
+        def work(log):
+            with self._logged(pack, "expand", topic=b["topic"], n=n, model=model.model) as res:
+                path, rows = X.propose_batch(pack, b["topic"], model, n=n, extra=b.get("extra", ""), log=log)
+                res.update(batch=relpath(path), proposed=sum(r.get("status") == "proposed" for r in rows),
+                           words=[f"{r.get('key')} ({r.get('gloss')})" for r in rows if r.get("status") == "proposed"][:40])
+            return {"name": path.stem, "path": relpath(path), "rows": rows}
+        self._answer(b, work)
 
     def batches(self, q):
         pack = Pack(q["language"])
@@ -1035,57 +1136,63 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"name": p.stem, "path": q["path"], "rows": X.read_batch(p)})
 
     def apply(self, b):
+        """Add the ticked words and rebuild, snapshotted first; rolled back by itself if the checks get worse."""
+        from utp.core import snapshots as SN
         pack = Pack(b["language"])
         path = self._path(b["path"], write=True)
         if self.server_mode and (path.suffix != ".csv" or path.parent.resolve() != X.batches_dir(pack).resolve()):
             raise PermissionError("not one of this language's batches")
-        with BUILD_LOCK:
-            if "keys" in b:                                    # the ticks from the Lab or the app
-                rows = X.read_batch(path)
-                for r in rows:
-                    if r.get("status") == "proposed":
-                        r["approve"] = "yes" if r["key"] in b["keys"] else ""
-                with open(path, "w", newline="", encoding="utf-8") as f:
-                    w = csv.DictWriter(f, fieldnames=X.FIELDS, extrasaction="ignore")
-                    w.writeheader()
-                    w.writerows(rows)
-            self._sse_start()
-            try:
-                with self._logged(pack, "apply", batch=relpath(path)) as res:
-                    added, errors = X.apply_batch(pack, path, log=lambda line: self._sse({"line": line}))
-                    gloss = {r["key"]: r.get("gloss", "") for r in X.read_batch(path)}
-                    res.update(added=added, errors=len(errors),
-                               words=[f"{k} ({gloss.get(k, '')})" for k in (b.get("keys") or [])][:60])
-            except Exception as e:
-                return self._sse({"error": f"{type(e).__name__}: {e}"})
-        try:
-            for e in errors[:20]:
-                self._sse({"line": "error: " + " ".join(map(str, e))[:500]})
-            self._sse({"done": True, "added": added, "errors": len(errors)})
-        except Exception as e:
-            self._sse({"error": f"{type(e).__name__}: {e}"})
+
+        def work(log):
+            with BUILD_LOCK, self._logged(pack, "apply", snapshot=True, batch=relpath(path)) as res:
+                before = SN.error_count(pack)
+                log(f"snapshot taken, so this can be undone; the dictionary check has "
+                    f"{before if before is not None else '?'} errors now")
+                if "keys" in b:                                    # the ticks from the Lab or the app
+                    rows = X.read_batch(path)
+                    for r in rows:
+                        if r.get("status") == "proposed":
+                            r["approve"] = "yes" if r["key"] in b["keys"] else ""
+                    with open(path, "w", newline="", encoding="utf-8") as f:
+                        w = csv.DictWriter(f, fieldnames=X.FIELDS, extrasaction="ignore")
+                        w.writeheader()
+                        w.writerows(rows)
+                added, errors = X.apply_batch(pack, path, log=log)
+                for e in errors[:20]:
+                    log("error: " + " ".join(map(str, e))[:500])
+                gloss = {r["key"]: r.get("gloss", "") for r in X.read_batch(path)}
+                res.update(added=added, errors=len(errors),
+                           words=[f"{k} ({gloss.get(k, '')})" for k in (b.get("keys") or [])][:60])
+                rolled = self._guard(pack, res, before, [] if pack.buildable else errors, log)
+            return {"added": 0 if rolled else added, "errors": len(errors), "rolled_back": rolled,
+                    "reason": res.get("reason", "")}
+        self._job(work)
 
     def rebuild(self, b):
         pack = Pack(b["language"])
-        self._sse_start()
-        try:
-            with BUILD_LOCK, self._logged(pack, "rebuild") as res:
-                errors = X.rebuild(pack, log=lambda line: self._sse({"line": line}))
+
+        def work(log):
+            with BUILD_LOCK, self._logged(pack, "rebuild", snapshot=True) as res:
+                errors = X.rebuild(pack, log=log)
                 res["errors"] = len(errors)
-            self._sse({"done": True, "errors": len(errors)})
-        except Exception as e:
-            self._sse({"error": f"{type(e).__name__}: {e}"})
+            return {"errors": len(errors)}
+        self._job(work)
 
     def sentences(self, b):
         """Write sentences. The result is saved as a draft before it is sent, so it is not lost if the page that
         asked has gone (another tab, a reload, the app closed); the Lab shows the newest draft when it opens."""
         pack = Pack(b["language"])
-        model = M.Model(role="build")
-        with self._logged(pack, "sentences", topic=b["topic"], n=int(b.get("n", 8)), model=model.model) as res:
-            ok, bad = X.propose_sentences(pack, b["topic"], model, n=int(b.get("n", 8)))
-            name = X.save_sentence_draft(pack, b["topic"], ok, bad, model.model)
-            res.update(draft=name, passed=len(ok), rejected=len(bad), sentences=[f"{s['v']} ({s['en']})" for s in ok][:20])
-        self._json({"ok": ok, "bad": bad, "draft": name})
+        model, n = M.Model(role="build"), int(b.get("n", 8))
+
+        def work(log):
+            with self._logged(pack, "sentences", topic=b["topic"], n=n, model=model.model) as res:
+                ok, bad = X.propose_sentences(pack, b["topic"], model, n=n, log=log)
+                name = X.save_sentence_draft(pack, b["topic"], ok, bad, model.model)
+                log(f"saved as draft {name}")
+                res.update(draft=name, passed=len(ok), rejected=len(bad),
+                           sentences=[f"{s['v']} ({s['en']})" for s in ok][:20])
+            return {"ok": ok, "bad": bad, "draft": name}
+        self._answer(b, work)
 
     def sentence_drafts(self, q):
         pack = Pack(q["language"])
@@ -1095,7 +1202,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def sentences_add(self, b):
         pack = Pack(b["language"])
-        with BUILD_LOCK, self._logged(pack, "sentences_add", draft=b.get("draft") or "") as res:
+        with BUILD_LOCK, self._logged(pack, "sentences_add", snapshot=True, draft=b.get("draft") or "") as res:
             path, added = X.add_sentences(pack, b["sentences"])
             if b.get("draft"):
                 X.mark_draft_added(pack, b["draft"], [s["v"] for s in b["sentences"]])
@@ -1106,7 +1213,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def topics(self, b):
         pack = Pack(b["language"])
-        self._json({"topics": X.suggest_topics(pack, M.Model(role="build") if b.get("ai") else None)})
+        model = M.Model(role="build") if b.get("ai") else None
+
+        def work(log):
+            if not model:
+                return {"topics": X.suggest_topics(pack, None)}
+            with self._logged(pack, "topics", model=model.model) as res:
+                topics = X.suggest_topics(pack, model, log=log)
+                res["topics"] = topics
+            return {"topics": topics}
+        self._answer(b, work)
 
     def new(self, b):
         self._sse_start()

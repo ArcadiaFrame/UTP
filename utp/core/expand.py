@@ -198,18 +198,27 @@ def write_batch(pack, topic, rows):
     return path
 
 
-def propose_batch(pack, topic, model, n=30, extra=""):
+def propose_batch(pack, topic, model, n=30, extra="", log=None):
     from .library import Sources
+    say = log or (lambda line: None)
     rows = pack.rows()
-    answer = model.chat_json(batch_prompt(pack, rows, topic, n, extra), schema="entries")
+    say(f"{pack.meta.get('language', pack.name)}: {len(rows):,} words now; asking for {n} on \"{topic}\"")
+    answer = model.chat_json(batch_prompt(pack, rows, topic, n, extra), schema="entries", log=log)
     entries = answer.get("entries", []) if isinstance(answer, dict) else []
+    say(f"checking {len(entries[: n * 2])} proposed words: parts exist and are older, no meaning, spelling or sound twice")
     src = Sources(pack.home) if (pack.home / "sources").exists() else None
     try:
         checked = validate(pack, rows, entries[: n * 2], topic, src)
     finally:
         if src:
             src.close()
-    return write_batch(pack, topic, checked), checked
+    kept = [r for r in checked if r.get("status") == "proposed"]
+    say(f"{len(kept)} kept for your review, {len(checked) - len(kept)} rejected")
+    for r in [r for r in checked if r.get("status") != "proposed"][:12]:
+        say(f"  rejected {r.get('key')}: {r.get('why')}")
+    path = write_batch(pack, topic, checked)
+    say(f"batch written: {path.name}")
+    return path, checked
 
 
 def read_batch(path):
@@ -356,22 +365,26 @@ def _check_sentences(pack, topic, answer, n):
     return ok, bad
 
 
-def propose_sentences(pack, topic, model, n=10, repair=True):
+def propose_sentences(pack, topic, model, n=10, repair=True, log=None):
     """A model writes meaning frames; the grammar renders them and the parser reads them back. Frames that fail go
     back to the model once, each with the reason it failed, and the corrected ones are checked again."""
+    say = log or (lambda line: None)
     rows = pack.rows()
     ask = sentence_prompt(pack, rows, topic, n)
-    answer = model.chat_json(ask, schema="sentences")
+    answer = model.chat_json(ask, schema="sentences", log=log)
     ok, bad = _check_sentences(pack, topic, answer, n)
+    say(f"grammar check: {len(ok)} render and read back, {len(bad)} do not")
     fix = [{"en": b["en"], "frame": b["frame"], "problem": b["why"]} for b in bad if b.get("frame")]
     if repair and fix and len(ok) < n:
+        say(f"sending {len(fix)} back to the model with the reason each failed")
         retry = ask + [{"role": "assistant", "content": json.dumps(answer, ensure_ascii=False)[:8000]},
                        {"role": "user", "content": "These frames did not render cleanly in the grammar, or did not read "
                         "back the same. Each has the reason:\n" + json.dumps(fix, ensure_ascii=False, indent=1) +
                         "\n\nCorrect their frames, following the frame format and using only the dictionary keys given. "
                         'Answer in JSON: {"sentences": [{"en": "English meaning", "frame": {...}}]}'}]
         try:
-            again, still = _check_sentences(pack, topic, model.chat_json(retry, schema="sentences"), n)
+            again, still = _check_sentences(pack, topic, model.chat_json(retry, schema="sentences", log=log), n)
+            say(f"after the repair: {len(again)} more pass, {len(still)} still fail")
         except Exception:                                  # the repair round is a bonus: keep the first round's result
             again, still = [], None
         if still is not None:
@@ -441,7 +454,7 @@ def field_counts(pack):
     return dict(sorted(counts.items(), key=lambda kv: kv[1]))
 
 
-def suggest_topics(pack, model=None, n=8):
+def suggest_topics(pack, model=None, n=8, log=None):
     counts = field_counts(pack)
     done = sorted(p.stem for p in batches_dir(pack).glob("*.csv"))
     if model is None:
@@ -450,5 +463,5 @@ def suggest_topics(pack, model=None, n=8):
            f"Words per field: {json.dumps(counts)}\nBatches already done: {', '.join(done) or 'none'}\n\n"
            f"Suggest the {n} most useful topics to add next, for this culture and for writers and learners. "
            'Answer in JSON: {"topics": ["...", ...]}')
-    ans = model.chat_json([{"role": "user", "content": msg}], schema="topics")
+    ans = model.chat_json([{"role": "user", "content": msg}], schema="topics", log=log)
     return [str(t) for t in (ans.get("topics", []) if isinstance(ans, dict) else [])][:n]

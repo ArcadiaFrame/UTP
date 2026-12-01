@@ -218,7 +218,7 @@ function bindBar(path, r) {
       const lang = r && r.language || S.lang; const log = $("#file-log");
       if (!keys.length) return;
       log.hidden = false; log.textContent = `Adding ${keys.length} words to ${lang}…\n`; b.disabled = true;
-      try { await stream("/api/apply", {language: lang, path, keys}, ev => { if (ev.line) log.textContent += ev.line + "\n"; if (ev.done) log.textContent += `\nAdded ${ev.added}; ${ev.errors} build errors.`; }); }
+      try { await stream("/api/apply", {language: lang, path, keys}, ev => { if (ev.line) log.textContent += ev.line + "\n"; if (ev.done) log.textContent += ev.rolled_back ? `\nNothing was added: ${ev.reason}, so the change was rolled back by itself.` : `\nAdded ${ev.added}; ${ev.errors} build errors.`; }); }
       catch (e) { log.textContent += "\n" + e.message; }
       b.disabled = false; loadLanguages();
     }
@@ -303,23 +303,27 @@ async function runCommand(text) {
     return p ? openFile(p) : addMsg("assistant", `<p class="note">${esc(lang)} has no ${cmd} yet: run /build ${esc(lang)}.</p>`);
   }
   const box = addMsg("assistant", `<div class="log">/${esc(cmd)} ${esc([lang, ...args].filter(Boolean).join(" "))}\n</div>`, "tool").querySelector(".log");
-  const log = s => { box.textContent += s + "\n"; $("#messages").scrollTop = 1e9; };
+  const t0 = Date.now(); let waiting = false;
+  const log = (s, wait) => {                          // one "still working" line at a time, with the time since start
+    if (wait && waiting) box.textContent = box.textContent.replace(/[^\n]*\n$/, "");
+    box.textContent += `[${Math.round((Date.now() - t0) / 1000)} s] ${s}\n`; waiting = !!wait; $("#messages").scrollTop = 1e9;
+  };
+  const live = async (path, body) => { let out = null; await stream(path, {...body, stream: true}, ev => { if (ev.line) log(ev.line, ev.wait); if (ev.done) out = ev; }); return out; };
   try {
-    if (cmd === "build") { if (need()) return; await stream("/api/rebuild", {language: lang}, ev => { if (ev.line) log(ev.line); if (ev.done) log(`done, ${ev.errors} errors`); }); loadLanguages(); }
+    if (cmd === "build") { if (need()) return; const r = await live("/api/rebuild", {language: lang}); log(`done, ${r.errors} errors`); loadLanguages(); }
     else if (cmd === "expand") {
       if (need()) return; const topic = args.join(" "); if (!topic) return log("Name a topic: /expand vulcan weather and the sky");
-      log("Asking the model for a batch…");
-      const b = await api("/api/expand", {language: lang, topic, n: 30});
+      const b = await live("/api/expand", {language: lang, topic, n: 30});
       const ok = b.rows.filter(r => r.status === "proposed").length;
       log(`${ok} proposals to review, ${b.rows.length - ok} rejected with reasons -> ${b.path}`); openFile(b.path);
     } else if (cmd === "sentences") {
       if (need()) return; const topic = args.join(" ") || "greetings";
-      log("Asking the model for sentences…");
-      const r = await api("/api/sentences", {language: lang, topic, n: 8});
+      const r = await live("/api/sentences", {language: lang, topic, n: 8});
       r.ok.forEach(s => log(`✓ ${s.v}   ${s.en}`)); r.bad.forEach(s => log(`✗ ${s.en}: ${s.why}`));
-      if (r.ok.length) { const a = await api("/api/sentences/add", {language: lang, sentences: r.ok}); log(`${a.added} added to the course (${a.path}).`); }
+      log(`Saved as a draft. Tick the ones to keep in the Lab's Sentences tab (opening it now); nothing joins the course unreviewed.`);
+      const l = S.langs.find(x => x.id === lang); if (l && l.pages.utp_lab) openFile(l.pages.utp_lab, "sent");
     } else if (cmd === "topics") {
-      if (need()) return; log("Thinking…"); (await api("/api/topics", {language: lang, ai: true})).topics.forEach(t => log("• " + t));
+      if (need()) return; (await live("/api/topics", {language: lang, ai: true})).topics.forEach(t => log("• " + t));
     } else if (cmd === "run") {
       await stream("/api/run", {args: rest}, ev => { if (ev.line !== undefined) log(ev.line); if (ev.done) log(`(exit ${ev.code})`); });
     } else log(`Unknown command. Type /help.`);

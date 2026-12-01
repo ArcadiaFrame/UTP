@@ -21,7 +21,8 @@ STOPPED_AFTER = 3 * 3600           # seconds: a "running" entry older than this 
 LABELS = {"expand": "Grow: words proposed", "apply": "Words added", "sentences": "Sentences written",
           "sentences_add": "Sentences added to the course", "rebuild": "Rebuilt", "new": "Language created",
           "audit": "Sources audited", "design_draft": "Design questions drafted", "design_decide": "Design decided",
-          "sounds_propose": "Sound laws proposed", "sounds_accept": "Sound laws accepted", "topics": "Topics suggested"}
+          "sounds_propose": "Sound laws proposed", "sounds_accept": "Sound laws accepted", "topics": "Topics suggested",
+          "undo": "Undone", "edit": "File edited", "attested_set": "Attested words changed"}
 
 
 def path(pack):

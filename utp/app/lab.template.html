@@ -164,6 +164,7 @@ header:has(> .theme-toggle) > h1 { padding-right: 130px; }
       <h2>Sentences from meanings</h2>
       <p class="muted">Ask a model for sentences on a topic. It writes meaning frames, never words: the grammar renders them, the parser reads them back, and only sentences that survive go to the course.</p>
       <div class="row"><input id="s-topic" class="grow" placeholder="Topic, e.g. greetings at the door" aria-label="Topic"><input id="s-n" type="number" value="8" min="1" max="30" style="width:80px" aria-label="How many"><button class="primary" id="s-go">Write sentences</button></div>
+      <div class="log" id="s-log" hidden></div>
       <div class="row"><select id="s-drafts" hidden aria-label="Earlier drafts"></select></div>
       <div id="s-out"></div>
       <h3 style="margin:14px 0 6px">Sentences it already has</h3>
@@ -347,6 +348,20 @@ function drawHave(list) {
     : '<p class="tag">None yet. Write some above; the ones you keep join the course and appear here.</p>';
 }
 drawHave(DATA.sentences || []);
+/* every model and build action streams what it is doing: shown as a live log with the time since it started */
+async function live(path, body, box) {
+  box.hidden = false; box.textContent = "";
+  const t0 = Date.now(); let result = null, waiting = false;
+  const add = (line, wait) => {
+    const stamp = `[${Math.round((Date.now() - t0) / 1000)} s] `;
+    if (wait && waiting) box.textContent = box.textContent.replace(/[^\n]*\n$/, "");     // one "still working" line
+    box.textContent += stamp + line + "\n"; waiting = !!wait; box.scrollTop = 1e9;
+  };
+  add("started");
+  await stream(path, {...body, stream: true}, null, ev => { if (ev.line) add(ev.line, ev.wait); if (ev.done) result = ev; });
+  return result;
+}
+
 /* sentences: every answer is saved as a draft on the server first, so switching tabs or closing the page loses
    nothing; the newest draft comes back here, and History lists them all */
 let DRAFT = null;
@@ -386,10 +401,10 @@ $("#s-drafts").onchange = e => { if (e.target.value) openDraft(e.target.value); 
 $("#s-go").onclick = async () => {
   const out = $("#s-out"); if (!ONLINE) return needsApp(out, "Writing sentences");
   const topic = $("#s-topic").value.trim(); if (!topic) return $("#s-topic").focus();
-  out.innerHTML = '<p class="tag">Asking the model… This can take a few minutes on a large local model. You can switch tabs: the answer is saved as a draft, and appears here and in History when it is done.</p>';
+  out.innerHTML = '<p class="tag">This can take a few minutes on a large local model. You can switch tabs: the answer is saved as a draft, and appears here and in History when it is done.</p>';
   $("#s-go").disabled = true;
   try {
-    const r = await api("/api/sentences", {language: DATA.id, topic, n: +$("#s-n").value});
+    const r = await live("/api/sentences", {language: DATA.id, topic, n: +$("#s-n").value}, $("#s-log"));
     DRAFT = {...r, topic, added: []};
     drawDraft(DRAFT, `Saved as a draft: “${esc(topic)}”`);
     loadDrafts();
@@ -399,7 +414,7 @@ $("#s-go").onclick = async () => {
 
 /* ---------- history: what was asked of the model and what changed, newest first ---------- */
 let HIST_TIMER = null;
-const STATUS = {running: "", done: "ok", failed: "no", stopped: "no"};
+const STATUS = {running: "", done: "ok", failed: "no", stopped: "no", rolled_back: "no", undone: ""};
 async function loadHistory() {
   const out = $("#h-out");
   if (!ONLINE) return needsApp(out, "History");
@@ -407,19 +422,32 @@ async function loadHistory() {
   try { entries = (await api(`/api/log?language=${encodeURIComponent(DATA.id)}`)).entries; }
   catch (e) { out.innerHTML = `<p class="tag">${esc(e.message)}</p>`; return; }
   const list = (title, xs) => xs && xs.length ? `<details><summary class="tag">${title} (${xs.length})</summary><ul>${xs.map(x => `<li class="w">${esc(x)}</li>`).join("")}</ul></details>` : "";
-  const facts = e => ["topic", "model", "who", "batch", "draft", "proposed", "added", "passed", "rejected", "errors", "choice", "question"]
+  const undone = new Set(entries.filter(e => e.action === "undo" && e.status === "done").map(e => e.undid));
+  entries.forEach(e => { if (e.status === "done" && e.undo && undone.has(e.undo)) e.status = "undone"; });
+  const facts = e => ["topic", "model", "who", "batch", "draft", "file", "word", "proposed", "added", "passed", "rejected", "errors", "errors_before", "errors_after", "choice", "question", "reason", "restored"]
     .filter(k => e[k] !== undefined && e[k] !== "").map(k => `${k} <b>${esc(e[k])}</b>`).join(" · ");
   out.innerHTML = entries.length ? entries.map(e => `<div class="card hist">
       <div class="row"><b>${esc(e.label)}</b><span class="pill ${STATUS[e.status] || ""}">${esc(e.status)}</span><span class="tag">${esc(when(e.at))}${e.ended ? " → " + esc(when(e.ended)) : ""}</span>
-        ${e.draft ? `<button data-draft="${esc(e.draft)}">Open draft</button>` : ""}</div>
+        ${e.draft ? `<button data-draft="${esc(e.draft)}">Open draft</button>` : ""}
+        ${e.undo && e.status === "done" ? `<button data-undo="${esc(e.undo)}" data-of="${esc(e.label + (e.topic ? ": " + e.topic : ""))}" title="Put this language's files back as they were before this, then rebuild">${e.action === "undo" ? "Undo this undo" : "Undo"}</button>` : ""}</div>
+      <div class="log" hidden></div>
       <div class="tag">${facts(e)}</div>
       ${e.error ? `<div class="tag" style="color:var(--bad)">${esc(e.error)}</div>` : ""}
-      ${list("Words", e.words)}${list("Sentences", e.sentences)}${list("Questions", e.questions)}</div>`).join("")
+      ${list("Words", e.words)}${list("Sentences", e.sentences)}${list("Questions", e.questions)}${list("Files", e.files)}</div>`).join("")
     : '<p class="tag">Nothing yet. Growing words, writing sentences, the Workshop and rebuilds are all recorded here, newest first.</p>';
   clearTimeout(HIST_TIMER);
   if (entries.some(e => e.status === "running") && !$("#p-hist").hidden) HIST_TIMER = setTimeout(loadHistory, 5000);
 }
-$("#h-out").onclick = e => { const b = e.target.closest("[data-draft]"); if (b) { show("sent"); openDraft(b.dataset.draft); } };
+$("#h-out").onclick = async e => {
+  const b = e.target.closest("[data-draft]"); if (b) { show("sent"); openDraft(b.dataset.draft); return; }
+  const u = e.target.closest("[data-undo]"); if (!u) return;
+  if (!confirm(`Undo "${u.dataset.of}"?\n\nThis language's files go back to how they were just before it, and the language is rebuilt. The undo is kept in History and can itself be undone.`)) return;
+  u.disabled = true;
+  try { const r = await live("/api/undo", {language: DATA.id, snapshot: u.dataset.undo, of: u.dataset.of}, u.closest(".hist").querySelector(".log"));
+    u.closest(".hist").querySelector(".log").textContent += `\nDone: ${r.restored} files put back. Reload the Lab to see the words as they are now.`; }
+  catch (err) { u.closest(".hist").querySelector(".log").textContent += "\n" + err.message; }
+  setTimeout(loadHistory, 1500);
+};
 $("#h-refresh").onclick = loadHistory;
 
 /* ---------- tutor ---------- */
@@ -449,14 +477,14 @@ function drawBatch(b) {
 }
 $("#g-go").onclick = async () => {
   if (!ONLINE) return needsApp($("#g-topics"), "Growing the dictionary");
-  $("#g-topics").innerHTML = '<span class="tag">Asking the model for a batch…</span>';
-  try { const b = await api("/api/expand", {language: DATA.id, topic: $("#g-topic").value, n: +$("#g-n").value}); $("#g-topics").innerHTML = ""; drawBatch(b); loadBatches(); }
+  $("#g-topics").innerHTML = "";
+  try { const b = await live("/api/expand", {language: DATA.id, topic: $("#g-topic").value, n: +$("#g-n").value}, $("#g-log")); drawBatch(b); loadBatches(); }
   catch (e) { $("#g-topics").innerHTML = `<span class="tag">${esc(e.message)}</span>`; }
 };
 $("#g-suggest").onclick = async () => {
   if (!ONLINE) return needsApp($("#g-topics"), "Suggestions");
-  $("#g-topics").innerHTML = '<span class="tag">Thinking…</span>';
-  try { const r = await api("/api/topics", {language: DATA.id, ai: true});
+  $("#g-topics").innerHTML = "";
+  try { const r = await live("/api/topics", {language: DATA.id, ai: true}, $("#g-log"));
     $("#g-topics").innerHTML = r.topics.map(t => `<button data-topic="${esc(t)}">${esc(t)}</button>`).join(""); }
   catch (e) { $("#g-topics").innerHTML = `<span class="tag">${esc(e.message)}</span>`; }
 };
@@ -467,7 +495,7 @@ $("#g-apply").onclick = async () => {
   if (!ticked.length) return;
   const log = $("#g-log"); log.hidden = false; log.textContent = "";
   $("#g-apply").disabled = true;
-  try { await stream("/api/apply", {language: DATA.id, path: BATCH.path, keys: ticked}, null, ev => { if (ev.line) log.textContent += ev.line + "\n"; if (ev.done) log.textContent += `\nAdded ${ev.added}. Reload this page to see the new words.`; }); }
+  try { await stream("/api/apply", {language: DATA.id, path: BATCH.path, keys: ticked}, null, ev => { if (ev.line) log.textContent += ev.line + "\n"; if (ev.done) log.textContent += ev.rolled_back ? `\nNothing was added: ${ev.reason}, so the change was rolled back by itself. The rejected words stay in the batch for another look.` : `\nAdded ${ev.added}. Reload this page to see the new words.`; }); }
   catch (e) { log.textContent += "\n" + e.message; }
   $("#g-apply").disabled = false;
 };

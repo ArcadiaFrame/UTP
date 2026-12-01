@@ -320,9 +320,12 @@ function paneSounds() {
         '<p class="note">This language keeps its own sound laws (Vulcan: vulcan-conlang/tools). Use the proposal as a reference.</p>'}
     </div>` : ""}`;
   $("#sd-run").onclick = async () => {
-    say($("#sd-result"), true, "Asking the model… (this can take a minute)");
-    try { await api("/api/sounds/propose", {language: W.lang}); renderWorkshop(W.lang); }
-    catch (e) { say($("#sd-result"), false, e.message); }
+    const t0 = Date.now(), at = () => `[${Math.round((Date.now() - t0) / 1000)} s] `;
+    say($("#sd-result"), true, at() + "started");
+    try {
+      await stream("/api/sounds/propose", {language: W.lang, stream: true}, ev => { if (ev.line) say($("#sd-result"), true, at() + ev.line); });
+      renderWorkshop(W.lang);
+    } catch (e) { say($("#sd-result"), false, e.message); }
   };
   $("#sd-accept")?.addEventListener("click", async () => {
     const log = wsLog($("#sd-log"));

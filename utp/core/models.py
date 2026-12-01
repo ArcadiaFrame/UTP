@@ -200,9 +200,9 @@ class Model:
         out = self._json("/embeddings", {"model": model or self.model, "input": list(texts)})
         return [d["embedding"] for d in sorted(out.get("data", []), key=lambda d: d.get("index", 0))]
 
-    def chat_json(self, messages, schema=None):
+    def chat_json(self, messages, schema=None, log=None):
         """A JSON object from the model, checked against schema (a JSON Schema, or a name in structured.SCHEMAS).
         Works with servers that have no JSON mode; see utp/core/structured.py. Raises ModelError with the reason
         when the model cannot give a usable answer."""
         from . import structured
-        return structured.ask(self, messages, schema)
+        return structured.ask(self, messages, schema, log=log)
