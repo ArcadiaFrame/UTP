@@ -40,6 +40,7 @@ async function loadLanguages() {
     const p = l.pages || {}, acts = [];
     if (p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}">Lab</a>`);
     if (p.lab && p.lab !== p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.lab)}">${l.id === "vulcan" ? "Vuhlkansu Lab" : "Lab (own)"}</a>`);
+    if (p.etymology) acts.push(`<a href="#" data-open="${esc(p.etymology)}" title="Where each word comes from: proto-forms, sound laws, what it is built from; attested words; the people">Etymology</a>`);
     if (p.course) acts.push(`<a href="#" data-open="${esc(p.course)}">Course</a>`);
     if (CAN_GROW && l.expandable && p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}" data-hash="grow">Grow</a>`);
     if (CAN_GROW) acts.push(`<a href="#" data-workshop="${esc(l.id)}" title="Sources, attested words, design decisions, sound laws">Workshop</a>`);
@@ -124,8 +125,14 @@ $("#tabs").addEventListener("click", e => {
   if (c) { S.tabs = S.tabs.filter(t => t.id !== c.dataset.close); delete S.files[c.dataset.close]; pane(c.dataset.close)?.remove(); activate(S.active === c.dataset.close ? "chat" : S.active); return; }
   const t = e.target.closest("[data-tab]"); if (t) activate(t.dataset.tab);
 });
+const PAGE_NAMES = {utp_lab: "Lab", course: "Course", etymology: "Etymology"};
+function tabTitle(path) {                                 // "Andorian: Etymology" rather than "etymology.html"
+  for (const l of S.langs) for (const [k, v] of Object.entries(l.pages || {}))
+    if (v === path) return `${l.language || l.id}: ${k === "lab" ? (l.pages.utp_lab && l.pages.utp_lab !== v ? (l.id === "vulcan" ? "Vuhlkansu Lab" : "own Lab") : "Lab") : PAGE_NAMES[k] || k}`;
+  return path.split("/").pop();
+}
 function openFile(path, hash) {
-  if (!S.tabs.some(t => t.id === path)) S.tabs.push({id: path, title: path.split("/").pop()});
+  if (!S.tabs.some(t => t.id === path)) S.tabs.push({id: path, title: tabTitle(path)});
   S.files[path] = {...(S.files[path] || {}), hash: hash || ""};
   const open = pane(path);                                  // already open: go to the asked-for part, keep its state
   if (open && hash) try { open.querySelector("iframe").contentWindow.location.hash = hash; } catch (e) { }

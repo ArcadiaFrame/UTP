@@ -88,8 +88,11 @@ Give each form a syllable count. The ritual count by sevens may set the sacred f
       0 duplicate meanings, 179 confusable pairs; Andorian 0 homophones, 1 duplicate meaning (make dry), 1,080
       confusable pairs (e.g. aam "eleven" / aat "hundred", aak "behind" / iik "in front of"), next step: decide the
       5 open design questions. Also fixed: the Workshop read Vulcan's sound laws from the wrong folder.
-   3. *The same set-up as Vulcan for every language:* one folder layout, and an etymology Lab like the Vuhlkansu
-      Lab generated from each language's data; Vulcan keeps its tools but produces the same standard files.
+   3. *The same set-up as Vulcan for every language* (**done 1 Dec**; METHOD.md "The same set-up"): standard roles in
+      `utp/core/layout.py` (`utp.py layout`), checked by Status's Make step; the Etymology Lab
+      (`utp/app/etymology.template.html`, `learn.build_etymology`) for every language, rebuilt with the others and
+      when stale; Etymology beside each language in the app. The page runs the same sound laws as the build (Vulcan's
+      6 test cases pass in both). Fixed in passing: tabs named by language and page.
    4. *Canon-language intake* (Klingon is the test case): sources with tiers, an attested word list with citations,
       attested forms locked, sounds inferred, sound laws tested against the attested words, growth only in gaps.
       Copyrighted material stays in the private library; only derived work is published (NOTICE).

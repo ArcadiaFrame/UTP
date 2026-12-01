@@ -479,6 +479,22 @@ def main():
           and vr["health"]["quality"]["homophone_count"] == 0 and vr["health"]["errors"] == 0,
           f"status: Vulcan, built with its own tools, reports those steps as its own rather than open {states}")
 
+    # one layout and one etymology Lab for every language, Vulcan included
+    from utp.core import layout as LY
+    from utp.core.learn import etymology_data, etymology_path
+    tl = Pack("testlang")
+    langs2 = {l["id"]: l for l in json.loads(get("/api/languages"))["languages"]}
+    ety = get("/files/" + langs2["testlang"]["pages"]["etymology"])
+    d = etymology_data(tl)
+    check(not LY.missing(tl) and etymology_path(tl).exists() and langs2["vulcan"]["pages"].get("etymology")
+          and "Etymology Lab" in ety and "/ui/speak.js" in ety and len(d["words"]) > 9000 and d["laws"]["branches"]
+          and any(w["parts"] for w in d["words"]) and d["culture"]["eras"] and d["sounds"]["freq"],
+          "layout: a new language has every standard file, and an etymology Lab from its own words, laws and eras")
+    vd = etymology_data(Pack("vulcan"))
+    check(sum(sum(c.values()) for c in vd["reach"].values()) > 0 and len(vd["attested"]) > 100 and vd["culture"]["concepts"]
+          and vd["culture"]["references"] and not LY.missing(Pack("vulcan")),
+          "layout: Vulcan's etymology Lab has its laws' reach, canon corpus, concepts and reference pages; nothing missing")
+
     from utp.core import history as H
     hid = H.start(Pack("testlang"), "sentences", topic="interrupted")
     old_at = (H.datetime.datetime.now().astimezone() - H.datetime.timedelta(hours=5)).isoformat(timespec="seconds")

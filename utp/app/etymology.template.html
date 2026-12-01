@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=window.UTP_THEME||localStorage.getItem("utp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+__STYLE__
+<style>
+/* the etymology Lab's own pieces; everything else is the Lab's look (utp/app/lab.template.html) */
+.tree { list-style: none; padding-left: 16px; margin: 4px 0; border-left: 1px solid var(--line); }
+.tree li { margin: 3px 0; }
+.steps { font: 12.5px/1.6 var(--mono); }
+.steps .id { color: var(--accent); }
+.bar { height: 8px; background: var(--accent); border-radius: 4px; display: inline-block; vertical-align: middle; }
+.wordlist { max-height: 70vh; overflow: auto; }
+.wordlist .click.on { background: var(--accent-tint); }
+.say { display: none; align-items: center; justify-content: center; border: 1px solid var(--line, #8884); background: transparent; border-radius: 6px; padding: 0 5px; margin-left: 4px; font-size: 13px; line-height: 1.5; cursor: pointer; vertical-align: middle; }
+.say:hover { background: var(--line, #8882); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="theme-toggle" id="theme-toggle" type="button" title="Light, dark, or follow the system"></button>
+    <h1 id="title"></h1>
+    <div class="muted" id="sub"></div>
+    <div class="muted">Where each word comes from: its proto-form, the sound laws that shaped it in each branch, what it is built from and what was built from it; the words the sources attest; the people behind it. Made from the language's own files, the same way for every language.</div>
+  </header>
+  <nav role="tablist" id="tabs"></nav>
+
+  <section role="tabpanel" id="p-words">
+    <div class="card">
+      <div class="row"><input id="q" class="grow" placeholder="Search a word or a meaning" aria-label="Search">
+        <select id="f-field" aria-label="Field"><option value="">Every field</option></select>
+        <select id="f-era" aria-label="Era"><option value="">Every era</option></select>
+        <select id="f-kind" aria-label="Kind"><option value="">Every kind</option></select></div>
+      <div class="split"><div class="wordlist table-wrap"><table id="words"></table></div><div class="card detail" id="word"><p class="tag">Pick a word to see its history.</p></div></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="p-derive" hidden>
+    <div class="card"><h2>Derive a word</h2>
+      <p class="muted">Type a proto-form; every branch's sound laws run on it, step by step. The same laws, in the same order, as the language's build.</p>
+      <div class="row"><input id="proto" class="grow mono" placeholder="*proto-form" aria-label="Proto-form"><button class="primary" id="derive">Derive</button></div>
+      <div id="derive-out"></div></div>
+    <div class="card"><h2>Test cases</h2><p class="muted">Attested pairs the laws must reproduce.</p><div id="tests"></div></div>
+  </section>
+
+  <section role="tabpanel" id="p-laws" hidden><div id="laws"></div></section>
+
+  <section role="tabpanel" id="p-attested" hidden>
+    <div class="card"><h2>Words the sources attest</h2><p class="muted" id="att-about"></p>
+      <div class="row"><input id="att-q" class="grow" placeholder="Search" aria-label="Search attested words"></div>
+      <div class="table-wrap"><table id="attested"></table></div></div>
+  </section>
+
+  <section role="tabpanel" id="p-culture" hidden>
+    <div class="card"><h2>Who speaks it: the design decisions</h2><div id="decisions"></div></div>
+    <div class="card" id="refs-card"><h2>Reference pages</h2><p class="muted">The language's published notes on its people: body, mind, history, culture (sources/public).</p><div id="refs"></div></div>
+    <div class="card" id="concepts-card"><h2>Words that do not translate fully</h2><div id="concepts"></div></div>
+    <div class="card"><h2>What the words are about</h2><p class="muted">Words per field: what this people needs words for.</p><div id="fields"></div></div>
+    <div class="card"><h2>When the words were made</h2><p class="muted">Words per era, oldest first.</p><div id="eras"></div></div>
+  </section>
+
+  <section role="tabpanel" id="p-sounds" hidden>
+    <div class="card"><h2>Sound profile</h2><p class="muted">How often each sound occurs in the standard words, from the language's own reading, with a word that has it.</p><div id="sound-table"></div></div>
+    <div class="card"><h2>Word length</h2><div id="lengths"></div></div>
+    <div class="card"><h2>Proto sound system</h2><div id="inventory"></div></div>
+  </section>
+</div>
+<script>
+const DATA = __DATA__;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const sayBtn = text => text ? `<button class="say" data-say="${esc(text)}" title="Hear it" aria-label="Hear it">&#128264;</button>` : "";
+const STD = DATA.std, BR = DATA.branches, LABEL = b => DATA.labels[b] || b;
+$("#title").textContent = `${DATA.language} Etymology Lab`;
+$("#sub").textContent = `${DATA.words.length.toLocaleString()} words · branches: ${BR.map(LABEL).join(", ")} · built ${DATA.built}`;
+const TABS = [["words", "Words"], ["derive", "Derive"], ["laws", "Sound laws"], ["attested", "Attested"], ["culture", "Culture"], ["sounds", "Sound profile"]];
+$("#tabs").innerHTML = TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-selected="false">${t}</button>`).join("");
+function show(id) {
+  TABS.forEach(([t]) => { $("#p-" + t).hidden = t !== id; $(`[data-tab="${t}"]`).setAttribute("aria-selected", t === id); });
+  history.replaceState(null, "", "#" + id);
+}
+$("#tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); };
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (TABS.some(([t]) => t === id)) show(id); });
+
+/* ---------- the sound laws, run in the page (the same engine as the build: utp/core/sca.py) ---------- */
+const RULES = DATA.laws.branches;
+const compile = rule => { try { return new RegExp(rule.pattern, "g"); } catch (e) { return null; } };
+const jsReplace = r => String(r).replace(/\\(\d)/g, "$$$1").replace(/\\g<(\w+)>/g, "$<$1>");
+function chain(b) { const x = RULES[b] || {rules: []}; return (x.inherits ? chain(x.inherits) : []).concat(x.rules || []); }
+function derive(form, b) {
+  const steps = [];
+  const out = form.trim().replace(/^\*/, "").split(/\s+/).filter(Boolean).map(w => {
+    for (const r of chain(b)) { const re = compile(r); if (!re) continue;
+      const nw = w.replace(re, jsReplace(r.replace)); if (nw !== w) { steps.push({id: r.id, from: w, to: nw, note: r.note || "", era: r.era || ""}); w = nw; } }
+    return w;
+  });
+  return {result: out.join(" "), steps};
+}
+const stepsHtml = steps => steps.length ? `<div class="steps">${steps.map(s => `<div><span class="id">${esc(s.id)}</span> ${esc(s.from)} → <b>${esc(s.to)}</b> <span class="tag">${esc(s.note)}${s.era ? " · " + esc(s.era) : ""}</span></div>`).join("")}</div>` : '<span class="tag">no law changes it</span>';
+
+/* ---------- words and their histories ---------- */
+const BY = Object.fromEntries(DATA.words.map(w => [w.k, w]));
+const partKeys = w => (w.parts.match(/\{([^}]+)\}/g) || []).map(x => x.slice(1, -1));
+const CHILDREN = {};
+DATA.words.forEach(w => partKeys(w).forEach(p => (CHILDREN[p] = CHILDREN[p] || []).push(w.k)));
+const ATT = new Set(DATA.attested.map(a => (a.form || "").toLowerCase()));
+const fill = (sel, values) => $(sel).insertAdjacentHTML("beforeend", values.map(v => `<option>${esc(v)}</option>`).join(""));
+fill("#f-field", [...new Set(DATA.words.map(w => w.fd).filter(Boolean))].sort());
+fill("#f-era", DATA.eras.filter(e => DATA.words.some(w => w.e === e)));
+fill("#f-kind", [...new Set(DATA.words.map(w => w.kind).filter(Boolean))].sort());
+function renderWords() {
+  const q = $("#q").value.trim().toLowerCase(), fd = $("#f-field").value, er = $("#f-era").value, kd = $("#f-kind").value;
+  const hits = DATA.words.filter(w => (!fd || w.fd === fd) && (!er || w.e === er) && (!kd || w.kind === kd)
+    && (!q || Object.values(w.f).some(f => (f || "").toLowerCase().includes(q)) || w.g.toLowerCase().includes(q) || w.k.includes(q)));
+  $("#words").innerHTML = `<thead><tr><th>Word</th><th>Meaning</th><th>Era</th><th>Kind</th></tr></thead><tbody>${hits.slice(0, 400).map(w =>
+    `<tr class="click" data-k="${esc(w.k)}"><td class="w">${esc(w.f[STD] || Object.values(w.f).find(Boolean))}</td><td>${esc(w.g)}</td><td class="tag">${esc(w.e)}</td><td class="tag">${esc(w.kind)}</td></tr>`).join("")}</tbody>`
+    + (hits.length > 400 ? `<caption class="tag">The first 400 of ${hits.length.toLocaleString()}; search to narrow.</caption>` : "");
+}
+const link = k => BY[k] ? `<a href="#" data-k="${esc(k)}" class="w">${esc(BY[k].f[STD] || k)}</a> <span class="tag">${esc(BY[k].g)}${BY[k].e ? " · " + esc(BY[k].e) : ""}</span>` : `<span class="mono">${esc(k)}</span> <span class="tag">(not in the dictionary)</span>`;
+function tree(k, depth = 0, seen = new Set()) {
+  const w = BY[k]; if (!w || seen.has(k) || depth > 6) return "";
+  seen.add(k); const parts = partKeys(w);
+  return parts.length ? `<ul class="tree">${parts.map(p => `<li>${link(p)}${tree(p, depth + 1, seen)}</li>`).join("")}</ul>` : "";
+}
+function openWord(k) {
+  const w = BY[k]; if (!w) return;
+  document.querySelectorAll("#words .click").forEach(r => r.classList.toggle("on", r.dataset.k === k));
+  const parts = partKeys(w), kids = (CHILDREN[k] || []).slice(0, 60);
+  const att = Object.values(w.f).some(f => f && ATT.has(f.toLowerCase()));
+  $("#word").innerHTML = `<div class="w" style="font-size:26px">${esc(w.f[STD] || "")}${sayBtn(w.f[STD])}</div>
+    <div>${esc(w.g)}</div>
+    <div class="tag">${esc([w.p, w.fd, w.e && "era: " + w.e, w.kind, w.rg].filter(Boolean).join(" · "))}${att ? ' · <span class="pill ok">attested</span>' : ""}</div>
+    ${w.pr ? `<h3>From the proto-form <span class="mono">*${esc(w.pr)}</span></h3>` + BR.map(b => { const d = derive(w.pr, b);
+        return `<div><b>${esc(LABEL(b))}</b>: <span class="w">${esc(w.f[b] || d.result)}</span>${w.f[b] && w.f[b].toLowerCase() !== d.result.toLowerCase() ? ' <span class="tag">(spelled from the result)</span>' : ""}${stepsHtml(d.steps)}</div>`; }).join("")
+      : parts.length ? "" : `<p class="tag">${w.kind === "loan" ? "A loan word." : "No proto-form recorded: an anchor (canon) or coined word."}</p>`}
+    ${parts.length ? `<h3>Built from</h3><div class="mono tag">${esc(w.parts)}</div>${tree(k)}` : ""}
+    ${kids.length ? `<h3>Built from it (${(CHILDREN[k] || []).length})</h3><ul class="tree">${kids.map(c => `<li>${link(c)}</li>`).join("")}</ul>` : ""}
+    ${w.src ? `<p class="tag">Source: ${esc(w.src)}</p>` : ""}${w.n ? `<p class="tag">${esc(w.n)}</p>` : ""}`;
+}
+$("#words").onclick = e => { const r = e.target.closest("[data-k]"); if (r) openWord(r.dataset.k); };
+$("#word").onclick = e => { const a = e.target.closest("a[data-k]"); if (a) { e.preventDefault(); openWord(a.dataset.k); } };
+["#q", "#f-field", "#f-era", "#f-kind"].forEach(s => $(s).addEventListener("input", renderWords));
+renderWords();
+
+/* ---------- derive and test ---------- */
+$("#derive").onclick = () => {
+  const p = $("#proto").value; if (!p.trim()) return;
+  $("#derive-out").innerHTML = BR.map(b => { const d = derive(p, b); return `<div class="card"><b>${esc(LABEL(b))}</b>: <span class="w" style="font-size:20px">${esc(d.result)}</span>${b === STD ? sayBtn(d.result) : ""}${stepsHtml(d.steps)}</div>`; }).join("");
+};
+$("#proto").addEventListener("keydown", e => { if (e.key === "Enter") $("#derive").click(); });
+const tests = (DATA.laws.tests || []).flatMap(t => BR.filter(b => t[b]).map(b => { const got = derive(t.proto, b).result; return {t, b, got, ok: got === t[b]}; }));
+$("#tests").innerHTML = tests.length ? `<p class="tag">${tests.filter(x => x.ok).length} of ${tests.length} pass in this page.</p><div class="table-wrap"><table><thead><tr><th>Proto</th><th>Branch</th><th>Expected</th><th>The laws give</th><th></th><th>Source</th></tr></thead><tbody>${
+  tests.map(x => `<tr><td class="mono">${esc(x.t.proto)}</td><td>${esc(LABEL(x.b))}</td><td class="w">${esc(x.t[x.b])}</td><td class="w">${esc(x.got)}</td><td><span class="pill ${x.ok ? "ok" : "no"}">${x.ok ? "pass" : "fails"}</span></td><td class="tag">${esc(x.t.gloss || "")} ${esc(x.t.source || "")}</td></tr>`).join("")}</tbody></table></div>`
+  : '<p class="tag">No test cases yet. Attested words with proto-forms become test cases when sound laws are accepted (Workshop: Sound laws).</p>';
+
+/* ---------- sound laws ---------- */
+$("#laws").innerHTML = BR.map(b => { const x = RULES[b] || {rules: []}, reach = DATA.reach[b] || {};
+  return `<div class="card"><h2>${esc(LABEL(b))}</h2>${x.about ? `<p class="muted">${esc(x.about)}</p>` : ""}${x.inherits ? `<p class="tag">Runs ${esc(LABEL(x.inherits))}'s laws first.</p>` : ""}
+    ${(x.rules || []).length ? `<div class="table-wrap"><table><thead><tr><th>Law</th><th>Era</th><th>Change</th><th>What it does</th><th>Words it changes</th></tr></thead><tbody>${
+      x.rules.map(r => `<tr><td class="mono">${esc(r.id)}</td><td class="tag">${esc(r.era || "")}</td><td class="mono">${esc(r.pattern)} → ${esc(r.replace)}</td><td>${esc(r.note || "")}</td><td class="num">${(reach[r.id] || 0).toLocaleString()}</td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="tag">No sound laws yet${x.inherits ? " of its own" : ""}: words in this branch keep their proto-forms. Propose them in the Workshop's Sound laws step.</p>`}</div>`; }).join("");
+
+/* ---------- attested words ---------- */
+$("#att-about").textContent = DATA.attested_from;
+function renderAttested() {
+  const q = $("#att-q").value.trim().toLowerCase();
+  const rows = DATA.attested.filter(a => !q || Object.values(a).join(" ").toLowerCase().includes(q));
+  $("#attested").innerHTML = rows.length ? `<thead><tr><th>Form</th><th>Meaning</th><th>Kind</th><th>Tier</th><th>Source</th><th>Status</th></tr></thead><tbody>${
+    rows.slice(0, 500).map(a => `<tr><td class="w">${esc(a.form)}${sayBtn(a.form)}</td><td>${esc(a.gloss)}</td><td class="tag">${esc(a.kind)}</td><td class="tag">${esc(a.tier)}</td><td class="tag">${esc(a.source)}${a.cite ? " · " + esc(a.cite) : ""}</td><td class="tag">${esc(a.status)}</td></tr>`).join("")}</tbody>`
+    : '<tbody><tr><td class="tag">None yet. The Workshop\'s Audit step finds the words a language\'s sources already use.</td></tr></tbody>';
+}
+$("#att-q").addEventListener("input", renderAttested);
+renderAttested();
+
+/* ---------- culture ---------- */
+const C = DATA.culture;
+$("#decisions").innerHTML = C.decisions.length ? C.decisions.map(d => `<div style="margin-bottom:10px"><b>${esc(d.question)}</b>
+    ${d.status === "decided" ? `<div>${esc(d.answer)}</div>${d.reason ? `<div class="tag">${esc(d.reason)}</div>` : ""}` : `<div class="tag">open</div>`}</div>`).join("")
+  : C.design ? `<pre class="log" style="max-height:420px">${esc(C.design)}</pre>`
+  : `<p class="tag">${C.references.length ? "Designed before the Workshop: its decisions are in its reference pages below and its own docs." : "No design decisions recorded yet (Workshop: Design)."}</p>`;
+$("#refs-card").hidden = !C.references.length;
+$("#refs").innerHTML = C.references.map(r => `<div style="margin-bottom:12px"><b>${esc(r.title)}</b> <span class="tag mono">${esc(r.file)}</span><div class="tag">${esc(r.excerpt)}</div></div>`).join("");
+$("#concepts-card").hidden = !C.concepts.length;
+$("#concepts").innerHTML = C.concepts.map(c => `<div style="margin-bottom:12px"><b class="w">${esc(c.term)}</b>${sayBtn(c.term)} <span class="tag">${esc(c.range)}</span>
+  <div>${esc(c.why)}</div>${c.parallels ? `<div class="tag">Earth parallels: ${esc(c.parallels)}</div>` : ""}</div>`).join("");
+const bars = (pairs, label) => { const max = Math.max(1, ...pairs.map(p => p[1]));
+  return `<div class="table-wrap"><table><tbody>${pairs.map(([k, n]) => `<tr><td>${esc(label ? label(k) : k)}</td><td class="num">${n.toLocaleString()}</td><td style="width:50%"><span class="bar" style="width:${Math.max(2, 100 * n / max)}%"></span></td></tr>`).join("")}</tbody></table></div>`; };
+$("#fields").innerHTML = bars(C.fields);
+$("#eras").innerHTML = bars(C.eras);
+
+/* ---------- sound profile ---------- */
+const S = DATA.sounds;
+$("#sound-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Sound</th><th>Share</th><th></th><th>For example</th></tr></thead><tbody>${
+  S.freq.map(f => `<tr><td class="mono" style="font-size:16px">${esc(f.s)}</td><td class="num">${f.pct}%</td><td style="width:35%"><span class="bar" style="width:${Math.max(2, 100 * f.pct / S.freq[0].pct)}%"></span></td><td><span class="w">${esc(f.ex)}</span>${sayBtn(f.ex)} <span class="tag">${esc(f.exg)}</span></td></tr>`).join("")}</tbody></table></div>`;
+$("#lengths").innerHTML = bars(S.lengths, k => `${k} sound${k === "1" ? "" : "s"}`);
+$("#inventory").innerHTML = `<p>Proto sounds: <span class="mono">${esc((DATA.laws.proto.units || []).join(" ") || "–")}</span></p><p>Proto vowels: <span class="mono">${esc((DATA.laws.proto.vowels || []).join(" ") || "–")}</span></p>${DATA.laws.proto.about ? `<p class="tag">${esc(DATA.laws.proto.about)}</p>` : ""}`;
+
+show((location.hash || "#words").slice(1) && TABS.some(([t]) => t === location.hash.slice(1)) ? location.hash.slice(1) : "words");
+</script>
+__THEME__
+</body>
+</html>

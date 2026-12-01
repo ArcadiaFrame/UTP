@@ -106,6 +106,17 @@ And, for review rather than refusal (`utp/core/quality.py`, by sound, from the l
 - Two keys with the same meaning, part of speech and register: remove one, or record them as synonyms.
 - Synonyms, antonyms and reviewed pairs are kept in the language's `relations.csv`.
 
+## The same set-up for every language
+
+Every language has the same files and pages, by role (`utp/core/layout.py`; `utp.py layout <language>` lists where
+a language keeps each and what is missing): settings, README, design, sound laws, meanings, the dictionary and its
+check, batches, and three pages built from them: the **Lab** (dictionary, word builder, glosser, sentences, tutor,
+grow, grammar, status, history), the **Etymology Lab** (each word's proto-form, the sound laws that shaped it in
+every branch, what it is built from and what was built from it; the sound laws and how many words each changes; the
+attested words; the people: design decisions, reference pages, words that resist translation, fields and eras; the
+sound profile), and the **course**. Languages made with `utp.py new` keep everything in one folder; Vulcan keeps its
+own arrangement and tools (and its Vuhlkansu Lab), named in its pack.json, and gets the same pages.
+
 ## Check in
 
 `utp.py status <language>`, or the Lab's **Status** tab, shows where a language stands on the seven steps (done,

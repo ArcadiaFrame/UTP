@@ -151,6 +151,15 @@ def ensure_pages(p):
                     f = p.learning(key)
                     if f and (cwd / "tools" / tool).exists() and _stale(f, max(words, _newest(cwd / "tools" / tool, cwd / "tools" / template))):
                         subprocess.run([sys.executable, f"tools/{tool}"], cwd=cwd, capture_output=True)
+            # every language's etymology Lab: from its words, laws, sources and decisions
+            files = p.meta.get("files", {})
+            own = [(p.root / p.meta["expand"]["cwd"]).resolve()] if "expand" in p.meta else []
+            src = _newest(HERE / "etymology.template.html", HERE / "lab.template.html", REPO / "utp" / "core" / "learn.py",
+                          p.dir / "pack.json", *(p.path(k) for k in ("lexicon", "sound_laws") if k in files),
+                          p.home / "audit" / "attested.csv", p.home / "design" / "decisions.json", p.home / "concepts.csv",
+                          p.home / "sources" / "public" / "*.md", *(d / "corpus" / "*.csv" for d in own))
+            if ((p.buildable and "lexicon" in files and p.path("lexicon").exists()) or own) and _stale(learn.etymology_path(p), src):
+                learn.build_etymology(p)
     except Exception:
         traceback.print_exc()
 
@@ -169,6 +178,8 @@ def languages():
             f = p.learning(key)
             if f and f.exists():
                 pages[key] = relpath(f)
+        if learn.etymology_path(p).exists():
+            pages["etymology"] = relpath(learn.etymology_path(p))
         if "utp_lab" not in pages and "lab" in pages and p.buildable:
             pages["utp_lab"] = pages["lab"]
         try:

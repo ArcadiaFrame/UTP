@@ -30,11 +30,12 @@ def report(pack, quality_limit=12):
     own = not pack.buildable                      # built by its own tools (Vulcan): Workshop steps are optional
     steps = []
 
-    # 1. Make
-    pages = {k: pack.learning(k) for k in ("utp_lab", "lab", "course")}
-    have = [k for k, p in pages.items() if p and p.exists()]
-    steps.append(_step("make", "Make", "done" if pages["course"] and "course" in have else "open",
-                       f"{len(rows):,} words; pages: {', '.join(have) or 'none yet'}",
+    # 1. Make: every file of the standard layout (utp/core/layout.py) is there
+    from . import layout as LY
+    gone = [r["role"] for r in LY.missing(pack)]
+    steps.append(_step("make", "Make", "open" if gone else "done",
+                       f"{len(rows):,} words; " + (f"missing: {', '.join(gone)}" if gone else
+                                                   "every standard file is there (Lab, etymology Lab, course, dictionary, check)"),
                        {"label": "Rebuild", "command": f"utp.py build {pack.id}"}))
 
     # 2. Gather
@@ -137,6 +138,9 @@ def report(pack, quality_limit=12):
 
     # one next step, and the rest
     todo = []
+    if gone:
+        todo.append({"why": f"standard files missing: {', '.join(gone)}", "do": "Rebuild the language (it makes the built files)",
+                     "action": {"label": "Rebuild", "command": f"utp.py build {pack.id}"}})
     if errors:
         todo.append({"why": f"the dictionary check has {errors} errors", "do": "Open the check report and fix them, or Undo the change that caused them in History",
                      "action": {"label": "History", "tab": "hist"}})
