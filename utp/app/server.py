@@ -106,20 +106,50 @@ def language_of(path):
     return None
 
 
-def ensure_pages(p):
-    """Build a language's Lab and course if they are missing (a fresh clone keeps only their sources)."""
+PAGES_LOCK = threading.Lock()
+
+
+def _newest(*paths):
+    """The latest change time among files (globs allowed); 0 if none exist."""
+    times = []
+    for p in paths:
+        p = pathlib.Path(p)
+        for f in (p.parent.glob(p.name) if "*" in p.name else [p]):
+            try:
+                times.append(f.stat().st_mtime)
+            except OSError:
+                pass
+    return max(times, default=0)
+
+
+def _stale(page, sources):
+    """A generated page that is missing, or older than what it is built from."""
     try:
-        if p.buildable and p.path("lexicon").exists():
-            if not (p.learning("lab") and p.learning("lab").exists()) or not (p.learning("course") and p.learning("course").exists()):
-                learn.build_all(p)
-        elif "expand" in p.meta:
-            if p.learning("utp_lab") and not p.learning("utp_lab").exists():
-                learn.build_lab(p)
-            cwd = (p.root / p.meta["expand"]["cwd"]).resolve()
-            for key, tool in (("lab", "build_lab.py"), ("course", "build_course.py")):
-                f = p.learning(key)
-                if f and not f.exists() and (cwd / "tools" / tool).exists():
-                    subprocess.run([sys.executable, f"tools/{tool}"], cwd=cwd, capture_output=True)
+        return not page.exists() or page.stat().st_mtime < sources
+    except OSError:
+        return True
+
+
+def ensure_pages(p):
+    """Build a language's Lab and course when they are missing (a fresh clone keeps only their sources) or older than
+    their templates, generators or dictionary (after a git pull or an app update), so every page has the current
+    features and words."""
+    try:
+        with PAGES_LOCK:                                  # several requests list languages at once: build once
+            engine = _newest(HERE / "lab.template.html", HERE / "course.template.html", REPO / "utp" / "core" / "learn.py")
+            if p.buildable and p.path("lexicon").exists():
+                src = max(engine, _newest(p.path("lexicon"), p.dir / "pack.json"))
+                if any(_stale(p.learning(k), src) for k in ("lab", "course") if p.learning(k)):
+                    learn.build_all(p)
+            elif "expand" in p.meta:
+                cwd = (p.root / p.meta["expand"]["cwd"]).resolve()
+                words = _newest(cwd / "lexicon" / "*.csv", cwd / "corpus" / "*.csv", cwd / "corpus" / "*.json", p.dir / "pack.json")
+                if p.learning("utp_lab") and _stale(p.learning("utp_lab"), max(engine, words)):
+                    learn.build_lab(p)
+                for key, tool, template in (("lab", "build_lab.py", "lab.template.html"), ("course", "build_course.py", "course.template.html")):
+                    f = p.learning(key)
+                    if f and (cwd / "tools" / tool).exists() and _stale(f, max(words, _newest(cwd / "tools" / tool, cwd / "tools" / template))):
+                        subprocess.run([sys.executable, f"tools/{tool}"], cwd=cwd, capture_output=True)
     except Exception:
         traceback.print_exc()
 

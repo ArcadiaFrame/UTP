@@ -65,6 +65,48 @@ def phonemes(pack, form):
     return kept, dropped
 
 
+def check(pack):
+    """How well a language's whole dictionary converts to sounds Kokoro can voice (no Kokoro needed).
+    Returns (report lines, number of words with dropped symbols). Two things to look for:
+    - symbols Kokoro cannot say, which are dropped (fix with "speech" > "map" in pack.json);
+    - for a language read from its spelling, letters no "sounds" entry covers: they reach Kokoro as IPA
+      symbols, which is right for t, k, m... but wrong for a digraph like zh (add "zh": "ʒ" to "sounds")."""
+    import collections
+    std = pack.meta["derivation"]["standard"]
+    words = sorted({r.get(std, "").strip() for r in pack.rows() if r.get(std, "").strip()})
+    cfg = pack.meta.get("speech", {})
+    spelled = cfg.get("from", "reading" if pack.helper("reading") else "spelling") == "spelling"
+    keys = sorted(cfg.get("sounds", {}), key=len, reverse=True)
+    dropped, raw, example, bad = collections.Counter(), collections.Counter(), {}, 0
+    for w in words:
+        ph, lost = phonemes(pack, w)
+        bad += bool(lost)
+        for ch in lost:
+            dropped[ch] += 1
+            example.setdefault(ch, (w, ph))
+        if spelled:
+            s, i = w.lower(), 0
+            while i < len(s):
+                k = next((k for k in keys if s.startswith(k, i)), None)
+                if k:
+                    i += len(k)
+                    continue
+                if s[i].isalpha():
+                    raw[s[i]] += 1
+                    example.setdefault("raw " + s[i], (w, ph))
+                i += 1
+    out = [f"{pack.meta.get('language', pack.name)}: {len(words)} words, read from its "
+           f"{'spelling' if spelled else 'IPA reading'}, voice {cfg.get('voice', 'am_michael')}, stress {cfg.get('stress', 'first')}",
+           f"  words with sounds Kokoro cannot say: {bad}"]
+    out += [f"    {ch} (x{n}), e.g. {example[ch][0]} -> {example[ch][1]}" for ch, n in dropped.most_common(12)]
+    if raw:
+        out.append("  letters with no sound given, sent to Kokoro as IPA symbols (fine if the letter is its own IPA sound):")
+        out += [f"    {c} (x{n}), e.g. {example['raw ' + c][0]} -> {example['raw ' + c][1]}" for c, n in raw.most_common(30)]
+    step = max(1, len(words) // 8)
+    out.append("  samples: " + "; ".join(f"{w} -> {phonemes(pack, w)[0]}" for w in words[::step][:8]))
+    return out, bad
+
+
 class Kokoro:
     def __init__(self, url=None, timeout=60):
         from .config import kokoro_url

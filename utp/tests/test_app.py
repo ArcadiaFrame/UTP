@@ -331,6 +331,16 @@ def main():
     tree = json.loads(get("/api/tree?path=languages/testlang"))
     check(any(e["name"] == "batches" for e in tree["entries"]), "server: file tree")
 
+    # pages older than their template (after a pull or an update) are rebuilt the next time languages are listed
+    lab = TMP / "languages" / "testlang" / "lab" / "index.html"
+    old = time.time() - 3600
+    os.utime(lab, (old, old))
+    get("/api/languages")
+    fresh = lab.stat().st_mtime
+    get("/api/languages")
+    check(fresh > old + 1800 and lab.stat().st_mtime == fresh,
+          "server: a Lab older than its template is rebuilt once when languages are listed, then left alone")
+
     # read-aloud: the language's own reading goes to Kokoro as phonemes; the sound is cached
     from utp.core import config as C
     C.update({"speech": {"url": base}})

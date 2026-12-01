@@ -65,6 +65,7 @@ Models and speech (optional, local)
   python3 utp/utp.py curate sample [--n 200]   a model flags template meanings that make no sense
   python3 utp/utp.py apply sample proposals.csv   apply the rows you marked approve=yes, then rebuild
   python3 utp/utp.py say vulcan "Sik tok nash-veh kon" [--voice bm_george] [--out x.wav] [--dry]
+  python3 utp/utp.py say vulcan --check        can Kokoro voice the whole dictionary? (no Kokoro needed)
   python3 utp/tutor.py drill|talk ...         lessons (see tutor.py)
 """
 import argparse
@@ -510,7 +511,11 @@ def main(argv):
         out = learn.build_lab(pack) if a.cmd == "lab" else learn.build_course(pack)
         print(f"wrote {out}" if out else f"{pack.id} has its own course (see its folder)")
     elif a.cmd == "say":
-        from utp.core.speech import Kokoro, phonemes
+        from utp.core.speech import Kokoro, check, phonemes
+        if a.check:
+            lines, bad = check(pack)
+            print("\n".join(lines))
+            return 1 if bad else 0
         ph, dropped = phonemes(pack, text)
         print(f"phonemes: {ph}" + (f"   (dropped: {''.join(dropped)})" if dropped else ""))
         if a.dry:
