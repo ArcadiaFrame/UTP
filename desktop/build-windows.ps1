@@ -10,6 +10,9 @@
 
   Needs Python 3.8+ (winget install Python.Python.3.12) and Node.js 18+ (winget install OpenJS.NodeJS.LTS).
 
+  Easiest: double-click desktop\Build UTP.bat. Typing .\desktop\build-windows.ps1 alone fails with "running scripts
+  is disabled on this system" (Windows' default); the .bat and the command below allow this script for one run only.
+
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File desktop\build-windows.ps1
 .EXAMPLE

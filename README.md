@@ -49,7 +49,7 @@ python3 utp/tests/test_vulcan_pack.py           # the engine reproduces the Vulc
 
 The app also runs in its own window (Electron): `cd desktop && npm install && npm start`. With Node.js installed, the double-click files use the window automatically.
 
-**Windows app (UTP.exe):** `powershell -ExecutionPolicy Bypass -File desktop\build-windows.ps1` builds and installs it, working in this checkout, with **File → Update from GitHub** to pull new versions. Details: `desktop/README.md`.
+**Windows app (UTP.exe):** double-click `desktop\Build UTP.bat` (it runs `desktop\build-windows.ps1`, which Windows would otherwise refuse with "running scripts is disabled") to build and install it, working in this checkout, with **File → Update from GitHub** to pull new versions. Details: `desktop/README.md`.
 
 **A shared server (Docker):** `docker compose up -d --build` runs UTP for several people, with accounts and roles (user, linguist, admin), behind your reverse proxy. It turns on only with `UTP_MODE=server`; the app above is unchanged. Details: `docs/SERVER.md`.
 

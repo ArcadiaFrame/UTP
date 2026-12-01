@@ -35,11 +35,15 @@ path in **Settings → Startup** (or set `UTP_PYTHON`).
 
 ### Windows: build, install, work in your checkout
 
-From the repository, in PowerShell:
+Double-click **`desktop\Build UTP.bat`**. Or, from the repository in a terminal:
 
 ```
 powershell -ExecutionPolicy Bypass -File desktop\build-windows.ps1
 ```
+
+Typing `.\desktop\build-windows.ps1` on its own fails with "running scripts is disabled on this system": Windows
+blocks PowerShell scripts by default. Both ways above allow this one script for that run only, without changing
+any setting on the computer. Options go after either: `"Build UTP.bat" -Pull -Test`.
 
 It checks for Python and Node.js (`winget install Python.Python.3.12`, `winget install OpenJS.NodeJS.LTS`),
 builds `desktop\dist\UTP-Setup-<version>.exe`, installs it for you (Start menu and desktop icon, no admin)
