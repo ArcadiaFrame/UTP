@@ -25,6 +25,7 @@ Seventeen VLD and fandom words were added as variants, among them *ashayam*, *k'
 | Look up a word (Vulcan → English) | `docs/dictionary-vulcan-english.md` |
 | Find the Vulcan for an English word | `docs/dictionary-english-vulcan.md` |
 | Look up a Romulan word | `docs/dictionary-romulan.md` (Romulan-only words); every Vulcan entry also lists its inherited Romulan form |
+| Check the physiology, history, telepathy or design decisions behind a word | `sources/public/` (species bible, history and culture, the canon telepathy catalogue, the 18 Nov decisions) |
 | Use ready-made lines and scenes | `docs/phrasebook.md` |
 | Write about melds and touch telepathy | `docs/telepathy.md` (channels, grades, acts, lost words) |
 | Find body, sex, insult and slang words by register and era | `docs/registers.md` |

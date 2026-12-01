@@ -63,6 +63,7 @@ Everything is saved in `~/.utp/config.json`, readable only by you; API keys neve
 
 ## Status
 
+- Working sessions (Claude Code or anyone else) start from `HANDOFF.md`: the current state, decisions made outside the repository, and the next prompts.
 - Vulcan: the number system finished, with a ritual count by sevens beside base ten (batch 25); batch 24's eight roots approved.
 - Batch 26 added logic, games, science, technology and the starship (3,800 entries). Goal: 12,000 to 18,000 entries, a full everyday-to-scholarly language.
 - Andorian: library seeded (canon, licensed, fan, science), 56 attested words and names, seven design questions drafted and waiting for decisions.
