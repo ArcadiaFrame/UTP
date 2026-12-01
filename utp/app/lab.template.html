@@ -164,6 +164,7 @@ header:has(> .theme-toggle) > h1 { padding-right: 130px; }
       <h2>Sentences from meanings</h2>
       <p class="muted">Ask a model for sentences on a topic. It writes meaning frames, never words: the grammar renders them, the parser reads them back, and only sentences that survive go to the course.</p>
       <div class="row"><input id="s-topic" class="grow" placeholder="Topic, e.g. greetings at the door" aria-label="Topic"><input id="s-n" type="number" value="8" min="1" max="30" style="width:80px" aria-label="How many"><button class="primary" id="s-go">Write sentences</button></div>
+      <div class="row"><select id="s-drafts" hidden aria-label="Earlier drafts"></select></div>
       <div id="s-out"></div>
       <h3 style="margin:14px 0 6px">Sentences it already has</h3>
       <div id="s-have"></div>
@@ -199,6 +200,14 @@ header:has(> .theme-toggle) > h1 { padding-right: 130px; }
       <div class="log" id="g-log" hidden></div>
     </div>
     <div class="card"><h3>Earlier batches</h3><div id="g-list" class="row"></div></div>
+  </section>
+
+  <section role="tabpanel" id="p-hist" hidden>
+    <div class="card">
+      <div class="row"><h2 style="margin:0">History</h2><span class="grow"></span><button id="h-refresh">Refresh</button></div>
+      <p class="muted">What was asked of the model and what changed in this language, newest first: words grown and added, sentences written and kept, the Workshop, rebuilds. Kept in the language's <span class="mono">history.jsonl</span>, so it travels with it in git.</p>
+    </div>
+    <div id="h-out" style="display:grid;gap:10px"></div>
   </section>
 
   <section role="tabpanel" id="p-gram" hidden>
@@ -247,18 +256,21 @@ function needsApp(el, what) {
 /* ---------- header and tabs ---------- */
 $("#title").textContent = `${DATA.language} Lab`;
 $("#sub").textContent = `${DATA.entries.length.toLocaleString()} words · branches: ${DATA.branches.map(b => DATA.labels[b] || b).join(", ")} · built ${DATA.built}`;
-const TABS = [["dict", "Dictionary"], ["build", "Word builder"], ["gloss", "Glosser"], ["sent", "Sentences"], ["tutor", "Tutor"], ["grow", "Grow"], ["gram", "Grammar"]];
+const TABS = [["dict", "Dictionary"], ["build", "Word builder"], ["gloss", "Glosser"], ["sent", "Sentences"], ["tutor", "Tutor"], ["grow", "Grow"], ["gram", "Grammar"], ["hist", "History"]];
 $("#tabs").innerHTML = TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-selected="false">${t}</button>`).join("");
 function show(id) {
   TABS.forEach(([t]) => { $("#p-" + t).hidden = t !== id; $(`[data-tab="${t}"]`).setAttribute("aria-selected", t === id); });
   history.replaceState(null, "", "#" + id);
   if (id === "grow") loadBatches();
+  if (id === "hist") loadHistory();
 }
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (TABS.some(([t]) => t === id)) show(id); });
 $("#tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); };
 (async () => {
   if (SERVED) {
     try { const h = await api("/api/health"); ONLINE = true;
       $("#status").innerHTML = `<b>Connected</b> to the UTP app · model: ${esc(h.model)}`; $("#model-name").textContent = h.model;
+      loadDrafts(true); if (!$("#p-hist").hidden) loadHistory();
     } catch (e) { $("#status").textContent = "The UTP app did not answer; the dictionary and grammar still work."; }
   } else $("#status").textContent = "Opened from a file: the dictionary and grammar work here. Open it through the UTP app for the word builder, glosser, sentences, tutor and growing the dictionary.";
 })();
@@ -335,23 +347,80 @@ function drawHave(list) {
     : '<p class="tag">None yet. Write some above; the ones you keep join the course and appear here.</p>';
 }
 drawHave(DATA.sentences || []);
+/* sentences: every answer is saved as a draft on the server first, so switching tabs or closing the page loses
+   nothing; the newest draft comes back here, and History lists them all */
+let DRAFT = null;
+function drawDraft(r, note) {
+  const out = $("#s-out"), added = new Set(r.added || []);
+  out.innerHTML = `${note ? `<p class="tag">${note}</p>` : ""}<div class="table-wrap"><table><thead><tr><th></th><th>Sentence</th><th>English</th></tr></thead><tbody>${
+    r.ok.map((s, i) => `<tr><td>${added.has(s.v) ? '<span class="pill ok">added</span>' : `<input type="checkbox" checked data-i="${i}" aria-label="keep">`}</td><td class="w">${esc(s.v)}${sayBtn(s.v)}</td><td>${esc(s.en)}</td></tr>`).join("")}${
+    r.bad.map(s => `<tr class="rejected"><td></td><td class="tag">${esc(s.why)}</td><td>${esc(s.en)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="row"><button class="primary" id="s-add">Add ticked sentences to the course</button><span class="tag" id="s-msg"></span></div>`;
+  $("#s-add").onclick = async () => {
+    const keep = [...out.querySelectorAll("input[data-i]:checked")].map(c => r.ok[+c.dataset.i]);
+    if (!keep.length) return;
+    const a = await api("/api/sentences/add", {language: DATA.id, sentences: keep, draft: r.draft || null});
+    $("#s-msg").textContent = `${a.added} added; the course was rebuilt.`;
+    r.added = [...added, ...keep.map(s => s.v)];
+    DATA.sentences = [...(DATA.sentences || []), ...keep.map(s => ({v: s.v, en: s.en, topic: s.topic}))];
+    drawHave(DATA.sentences); drawDraft(r, note); loadDrafts();
+  };
+}
+const when = iso => { try { return new Date(iso).toLocaleString(); } catch (e) { return iso || ""; } };
+async function loadDrafts(openNewest) {
+  if (!ONLINE) return;
+  let drafts = [];
+  try { drafts = (await api(`/api/sentences/drafts?language=${encodeURIComponent(DATA.id)}`)).drafts; } catch (e) { return; }
+  $("#s-drafts").innerHTML = drafts.length ? '<option value="">Earlier drafts…</option>' + drafts.map(d =>
+    `<option value="${esc(d.name)}">${esc(when(d.at))} · ${esc(d.topic)} · ${d.ok} written, ${d.added} added</option>`).join("") : "";
+  $("#s-drafts").hidden = !drafts.length;
+  const fresh = drafts.find(d => d.ok > d.added);
+  if (openNewest && fresh && !$("#s-out").innerHTML.trim()) openDraft(fresh.name, "Your newest draft, not all of it added yet");
+}
+async function openDraft(name, why) {
+  const d = await api(`/api/sentences/drafts?language=${encodeURIComponent(DATA.id)}&name=${encodeURIComponent(name)}`);
+  DRAFT = {...d, draft: name};
+  drawDraft(DRAFT, `${why || "Draft"}: “${esc(d.topic)}”, ${esc(when(d.at))}${d.model ? " · " + esc(d.model) : ""}`);
+}
+$("#s-drafts").onchange = e => { if (e.target.value) openDraft(e.target.value); };
 $("#s-go").onclick = async () => {
   const out = $("#s-out"); if (!ONLINE) return needsApp(out, "Writing sentences");
-  out.innerHTML = '<p class="tag">Asking the model…</p>';
+  const topic = $("#s-topic").value.trim(); if (!topic) return $("#s-topic").focus();
+  out.innerHTML = '<p class="tag">Asking the model… This can take a few minutes on a large local model. You can switch tabs: the answer is saved as a draft, and appears here and in History when it is done.</p>';
+  $("#s-go").disabled = true;
   try {
-    const r = await api("/api/sentences", {language: DATA.id, topic: $("#s-topic").value, n: +$("#s-n").value});
-    out.innerHTML = `<div class="table-wrap"><table><thead><tr><th></th><th>Sentence</th><th>English</th></tr></thead><tbody>${
-      r.ok.map((s, i) => `<tr><td><input type="checkbox" checked data-i="${i}" aria-label="keep"></td><td class="w">${esc(s.v)}${sayBtn(s.v)}</td><td>${esc(s.en)}</td></tr>`).join("")}${
-      r.bad.map(s => `<tr class="rejected"><td></td><td class="tag">${esc(s.why)}</td><td>${esc(s.en)}</td></tr>`).join("")}</tbody></table></div>
-      <div class="row"><button class="primary" id="s-add">Add ticked sentences to the course</button><span class="tag" id="s-msg"></span></div>`;
-    $("#s-add").onclick = async () => {
-      const keep = [...out.querySelectorAll("input[data-i]:checked")].map(c => r.ok[+c.dataset.i]);
-      const a = await api("/api/sentences/add", {language: DATA.id, sentences: keep});
-      $("#s-msg").textContent = `${a.added} added; the course was rebuilt.`;
-      drawHave([...(DATA.sentences || []), ...keep.map(s => ({v: s.v, en: s.en, topic: s.topic}))]);
-    };
+    const r = await api("/api/sentences", {language: DATA.id, topic, n: +$("#s-n").value});
+    DRAFT = {...r, topic, added: []};
+    drawDraft(DRAFT, `Saved as a draft: “${esc(topic)}”`);
+    loadDrafts();
   } catch (e) { out.innerHTML = `<p class="tag">${esc(e.message)}</p>`; }
+  $("#s-go").disabled = false;
 };
+
+/* ---------- history: what was asked of the model and what changed, newest first ---------- */
+let HIST_TIMER = null;
+const STATUS = {running: "", done: "ok", failed: "no", stopped: "no"};
+async function loadHistory() {
+  const out = $("#h-out");
+  if (!ONLINE) return needsApp(out, "History");
+  let entries = [];
+  try { entries = (await api(`/api/log?language=${encodeURIComponent(DATA.id)}`)).entries; }
+  catch (e) { out.innerHTML = `<p class="tag">${esc(e.message)}</p>`; return; }
+  const list = (title, xs) => xs && xs.length ? `<details><summary class="tag">${title} (${xs.length})</summary><ul>${xs.map(x => `<li class="w">${esc(x)}</li>`).join("")}</ul></details>` : "";
+  const facts = e => ["topic", "model", "who", "batch", "draft", "proposed", "added", "passed", "rejected", "errors", "choice", "question"]
+    .filter(k => e[k] !== undefined && e[k] !== "").map(k => `${k} <b>${esc(e[k])}</b>`).join(" · ");
+  out.innerHTML = entries.length ? entries.map(e => `<div class="card hist">
+      <div class="row"><b>${esc(e.label)}</b><span class="pill ${STATUS[e.status] || ""}">${esc(e.status)}</span><span class="tag">${esc(when(e.at))}${e.ended ? " → " + esc(when(e.ended)) : ""}</span>
+        ${e.draft ? `<button data-draft="${esc(e.draft)}">Open draft</button>` : ""}</div>
+      <div class="tag">${facts(e)}</div>
+      ${e.error ? `<div class="tag" style="color:var(--bad)">${esc(e.error)}</div>` : ""}
+      ${list("Words", e.words)}${list("Sentences", e.sentences)}${list("Questions", e.questions)}</div>`).join("")
+    : '<p class="tag">Nothing yet. Growing words, writing sentences, the Workshop and rebuilds are all recorded here, newest first.</p>';
+  clearTimeout(HIST_TIMER);
+  if (entries.some(e => e.status === "running") && !$("#p-hist").hidden) HIST_TIMER = setTimeout(loadHistory, 5000);
+}
+$("#h-out").onclick = e => { const b = e.target.closest("[data-draft]"); if (b) { show("sent"); openDraft(b.dataset.draft); } };
+$("#h-refresh").onclick = loadHistory;
 
 /* ---------- tutor ---------- */
 let HISTORY = [];

@@ -356,3 +356,8 @@ pre.log { max-height: 220px; overflow: auto; background: var(--sunk); border-rad
 .users { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .users th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
 .users th, .users td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+
+/* Labs, courses and docs: one pane per open tab, kept alive while hidden */
+#page-view { padding: 0; }
+.page-pane { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; height: 100%; }
+.page-pane[hidden] { display: none; }

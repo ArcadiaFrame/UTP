@@ -381,6 +381,48 @@ def propose_sentences(pack, topic, model, n=10, repair=True):
     return ok, bad
 
 
+# ---------- sentence drafts: every model answer is kept until you have looked at it ----------
+def drafts_dir(pack):
+    return pack.home / "drafts"
+
+
+def save_sentence_draft(pack, topic, ok, bad, model=""):
+    """Keep a Write-sentences result in <language>/drafts/, so it survives a closed tab or app."""
+    d = drafts_dir(pack)
+    d.mkdir(parents=True, exist_ok=True)
+    now = datetime.datetime.now()
+    name = f"sentences-{now:%Y%m%d-%H%M%S}-{re.sub(r'[^a-z0-9]+', '-', topic.lower()).strip('-')[:40] or 'topic'}"
+    (d / f"{name}.json").write_text(json.dumps({"topic": topic, "at": now.astimezone().isoformat(timespec="seconds"),
+                                                "model": model, "ok": ok, "bad": bad, "added": []},
+                                               indent=1, ensure_ascii=False), encoding="utf-8")
+    return name
+
+
+def read_draft(pack, name):
+    if not re.fullmatch(r"sentences-[\w-]+", name or ""):
+        raise ValueError("not a sentence draft")
+    return json.loads((drafts_dir(pack) / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def sentence_drafts(pack, limit=20):
+    """The newest drafts first: {name, topic, at, model, ok, bad, added} with counts."""
+    out = []
+    for p in sorted(drafts_dir(pack).glob("sentences-*.json"), reverse=True)[:limit]:
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        out.append({"name": p.stem, "topic": d.get("topic", ""), "at": d.get("at", ""), "model": d.get("model", ""),
+                    "ok": len(d.get("ok", [])), "bad": len(d.get("bad", [])), "added": len(d.get("added", []))})
+    return out
+
+
+def mark_draft_added(pack, name, texts):
+    d = read_draft(pack, name)
+    d["added"] = sorted(set(d.get("added", [])) | set(texts))
+    (drafts_dir(pack) / f"{name}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def add_sentences(pack, sentences):
     path = pack.home / "course" / "sentences.json"
     path.parent.mkdir(parents=True, exist_ok=True)

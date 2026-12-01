@@ -43,6 +43,7 @@ async function loadLanguages() {
     if (p.course) acts.push(`<a href="#" data-open="${esc(p.course)}">Course</a>`);
     if (CAN_GROW && l.expandable && p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}" data-hash="grow">Grow</a>`);
     if (CAN_GROW) acts.push(`<a href="#" data-workshop="${esc(l.id)}" title="Sources, attested words, design decisions, sound laws">Workshop</a>`);
+    if (p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}" data-hash="hist" title="What was grown, written and changed, newest first">History</a>`);
     acts.push(`<a href="#" data-folder="${esc(l.home)}">Folder</a>`);
     if (CAN_GROW && l.expandable) acts.push(`<a href="#" data-rebuild="${esc(l.id)}">Rebuild</a>`);
     return `<li class="lang ${S.lang === l.id ? "active" : ""}" data-lang="${esc(l.id)}">
@@ -106,24 +107,50 @@ function drawTabs() {
   $("#tabs").innerHTML = S.tabs.map(t => `<div class="tab" role="tab" data-tab="${esc(t.id)}" aria-selected="${t.id === S.active}" title="${esc(t.id)}">
     <span>${esc(t.title)}</span>${t.id === "chat" ? "" : `<button class="x" data-close="${esc(t.id)}" aria-label="Close">×</button>`}</div>`).join("");
 }
+const isPage = id => /\.html?$/i.test(id);
 function activate(id) {
   S.active = id; drawTabs();
-  const kind = id === "chat" ? "chat" : id === "settings" ? "settings" : id.startsWith("workshop:") ? "workshop" : "file";
-  $("#chat-view").hidden = kind !== "chat"; $("#file-view").hidden = kind !== "file";
+  const kind = id === "chat" ? "chat" : id === "settings" ? "settings" : id.startsWith("workshop:") ? "workshop" : isPage(id) ? "page" : "file";
+  $("#chat-view").hidden = kind !== "chat"; $("#file-view").hidden = kind !== "file"; $("#page-view").hidden = kind !== "page";
   $("#settings-view").hidden = kind !== "settings"; $("#workshop-view").hidden = kind !== "workshop";
   if (kind === "settings") renderSettings();
   else if (kind === "workshop") renderWorkshop(id.slice(9));
+  else if (kind === "page") showPage(id);
   else if (kind === "file") renderFile(id);
 }
 $("#tabs").addEventListener("click", e => {
   const c = e.target.closest("[data-close]");
-  if (c) { S.tabs = S.tabs.filter(t => t.id !== c.dataset.close); delete S.files[c.dataset.close]; activate(S.active === c.dataset.close ? "chat" : S.active); return; }
+  if (c) { S.tabs = S.tabs.filter(t => t.id !== c.dataset.close); delete S.files[c.dataset.close]; pane(c.dataset.close)?.remove(); activate(S.active === c.dataset.close ? "chat" : S.active); return; }
   const t = e.target.closest("[data-tab]"); if (t) activate(t.dataset.tab);
 });
 function openFile(path, hash) {
   if (!S.tabs.some(t => t.id === path)) S.tabs.push({id: path, title: path.split("/").pop()});
   S.files[path] = {...(S.files[path] || {}), hash: hash || ""};
+  const open = pane(path);                                  // already open: go to the asked-for part, keep its state
+  if (open && hash) try { open.querySelector("iframe").contentWindow.location.hash = hash; } catch (e) { }
   activate(path);
+}
+
+/* ---------- pages (Labs, courses, docs): each lives in its own pane while its tab is open, so switching tabs
+   keeps what it is doing (a model writing sentences, a half-done review); Reload starts it afresh ---------- */
+const pane = path => [...$("#page-view").children].find(p => p.dataset.page === path);
+function showPage(path) {
+  let p = pane(path);
+  if (!p) {
+    const f = S.files[path] || {};
+    p = document.createElement("div"); p.className = "page-pane"; p.dataset.page = path;
+    p.innerHTML = `<div class="file-bar"><span class="path">${esc(path)}</span><button data-act="attach">Attach to chat</button>`
+      + `<button data-act="window">Open in browser</button><button data-act="reload" title="Load this page afresh">Reload</button></div>`
+      + `<div class="file-body flush"><iframe src="/files/${encodeURI(path)}${f.hash ? "#" + f.hash : ""}" title="${esc(path)}"></iframe></div>`;
+    p.querySelectorAll("[data-act]").forEach(b => b.onclick = () => {
+      const act = b.dataset.act, frame = p.querySelector("iframe");
+      if (act === "attach") { if (!S.attached.includes(path)) S.attached.push(path); drawAttached(); activate("chat"); }
+      if (act === "window") window.open(`/files/${encodeURI(path)}`, "_blank");
+      if (act === "reload") try { frame.contentWindow.location.reload(); } catch (e) { frame.src = frame.src; }
+    });
+    $("#page-view").appendChild(p);
+  }
+  [...$("#page-view").children].forEach(x => { x.hidden = x !== p; });
 }
 
 /* ---------- file view ---------- */

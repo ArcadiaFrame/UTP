@@ -397,6 +397,27 @@ def main():
     check(b["path"].startswith("languages/testlang/batches/") and ap and ap[-1].get("done") and ap[-1].get("added") == 1
           and "rain-house" in {r["key"] for r in Pack("testlang").rows()},
           f"server: expand then apply the ticked word over HTTP {ap[-1:] if ap else ap}")
+
+    # sentences are saved as a draft before the answer is sent; history records what was asked and what changed
+    sr = json.loads(post("/api/sentences", {"language": "testlang", "topic": "basics", "n": 3}))
+    drafts = json.loads(get("/api/sentences/drafts?language=testlang"))["drafts"]
+    one = json.loads(get(f"/api/sentences/drafts?language=testlang&name={sr['draft']}"))
+    post("/api/sentences/add", {"language": "testlang", "sentences": sr["ok"][:1], "draft": sr["draft"]})
+    after = json.loads(get(f"/api/sentences/drafts?language=testlang&name={sr['draft']}"))
+    log = json.loads(get("/api/log?language=testlang"))["entries"]
+    acts = [e["action"] for e in log]
+    check(sr["draft"] == drafts[0]["name"] and len(one["ok"]) == len(sr["ok"]) == 2 and after["added"] == [sr["ok"][0]["v"]]
+          and acts[:4] == ["sentences_add", "sentences", "apply", "expand"] and all(e["status"] == "done" for e in log[:4])
+          and log[1]["passed"] == 2 and log[1]["draft"] == sr["draft"] and "rain-house (" in " ".join(log[2]["words"])
+          and log[0]["sentences"][0].startswith(sr["ok"][0]["v"]),
+          f"history: a sentences draft kept on the server and marked when added; grow, apply and sentences logged newest first {acts[:5]}")
+    from utp.core import history as H
+    hid = H.start(Pack("testlang"), "sentences", topic="interrupted")
+    old_at = (H.datetime.datetime.now().astimezone() - H.datetime.timedelta(hours=5)).isoformat(timespec="seconds")
+    with open(H.path(Pack("testlang")), "a", encoding="utf-8") as f:
+        f.write(json.dumps({"id": hid, "at": old_at}) + "\n")
+    newest = H.read(Pack("testlang"))[0]
+    check(newest["id"] == hid and newest["status"] == "stopped", "history: an action still running hours later (app closed) shows as stopped")
     nw = events(post("/api/new", {"name": "webmade", "order": "SVO", "consonants": "p t k m n s l r w y h"}))
     check(nw[-1].get("done") and (TMP / "languages" / "webmade" / "lab" / "index.html").exists(),
           "server: a new language created over HTTP, with Lab and course")
