@@ -7,9 +7,13 @@
 Standard library only, so it runs anywhere Python 3.8+ runs, with or without internet.
 It listens on 127.0.0.1 only. The model is whatever utp.py config (or the Settings
 screen) chose: Anthropic, an OpenAI-compatible server, or Ollama.
+
+With UTP_MODE=server it is a shared server instead (docs/SERVER.md): accounts and roles
+(utp/app/accounts.py), CSRF tokens, an allowed-hosts list, and UTP_HOST / UTP_PORT to listen on.
 """
 import argparse
 import csv
+import hmac
 import json
 import mimetypes
 import os
@@ -32,8 +36,10 @@ from utp.core import interlingua as I  # noqa: E402
 from utp.core import config as C  # noqa: E402
 from utp.core import learn, llm, models as M, newlang  # noqa: E402
 from utp.core.pack import Pack, available, languages_dir  # noqa: E402
+from utp.app import accounts as A  # noqa: E402
 
 UI = HERE / "ui"
+BUILD_LOCK = threading.Lock()          # one apply or rebuild at a time: they rewrite the same dictionary files
 HIDDEN = {".git", "__pycache__", "node_modules", ".DS_Store", "dist", "out"}
 EDITABLE = {".md", ".csv", ".json", ".txt"}
 MAX_READ = 2_000_000
@@ -72,6 +78,19 @@ def relpath(p):
             rest = str(p.relative_to(folder)).replace(os.sep, "/")
             return prefix if rest == "." else f"{prefix}/{rest}"
     return str(p.relative_to(REPO)).replace(os.sep, "/")
+
+
+def server_areas():
+    """Server mode: the only folders pages may read or write: each language's home and pack folder, the
+    languages folder and the workspaces (never the engine, the settings or anything else on the server)."""
+    areas = [languages_dir().resolve()] + [w["path"].resolve() for w in C.workspaces()]
+    for name in available():
+        try:
+            p = Pack(name)
+        except Exception:
+            continue
+        areas += [p.home.resolve(), p.dir.resolve()]
+    return areas
 
 
 def language_of(path):
@@ -132,7 +151,8 @@ def languages():
 
 
 # ---------- chat ----------
-def system_prompt(language, mode, messages, files):
+def system_prompt(language, mode, messages, files, resolver=None):
+    resolve_file = resolver or resolve
     parts = []
     if language:
         pack = Pack(language)
@@ -158,15 +178,16 @@ def system_prompt(language, mode, messages, files):
             parts.append(readme.read_text(encoding="utf-8")[:3000])
     for rel in files or []:
         try:
-            p = resolve(rel)
+            p = resolve_file(rel)
             parts.append(f"File {rel}:\n```\n{p.read_text(errors='replace', encoding='utf-8')[:20000]}\n```")
         except Exception as e:
             parts.append(f"(could not read {rel}: {e})")
     return "\n\n".join(parts)
 
 
-def theme_tag():
-    a = C.load().get("app", {})
+def theme_tag(prefs=None):
+    """The theme and look for a page; on a shared server, the signed-in person's own choices win."""
+    a = {**C.load().get("app", {}), **{k: v for k, v in (prefs or {}).items() if k in A.APPEARANCE}}
     t = a.get("theme", "system")
     t = t if t in ("system", "light", "dark", "terminal") else "system"
     look = {"layout": a.get("layout", "auto"), "year": a.get("year", 2371), "sounds": bool(a.get("sounds")),
@@ -229,27 +250,65 @@ class Handler(BaseHTTPRequestHandler):
         host = urllib.parse.urlparse(origin)
         return host.hostname in ("127.0.0.1", "localhost") and str(host.port) == str(self.server.server_port)
 
-    # ---------- routes ----------
+    # ---------- routes: the method that answers, and (server mode only) who may call it ----------
+    # None: anyone, signed in or not; "user" < "linguist" < "admin"; "off": refused in server mode.
+    # The standalone app ignores the roles: its one person is the admin.
+    GET = {
+        "/api/health": ("health", None), "/api/session": ("session_info", None),
+        "/api/languages": ("list_languages", "user"), "/api/settings": ("get_settings", "user"),
+        "/api/about": ("about", "user"), "/api/tree": ("tree", "user"), "/api/file": ("read_file", "user"),
+        "/api/models": ("list_models", "user"), "/api/history": ("history", "user"), "/api/progress": ("get_progress", "user"),
+        "/api/config": ("get_config", "admin"), "/api/users": ("list_users", "admin"),
+        "/api/batches": ("batches", "linguist"), "/api/batch": ("batch", "linguist"),
+        "/api/sources": ("sources", "linguist"), "/api/sources/search": ("sources_search", "linguist"),
+        "/api/sources/passage": ("sources_passage", "linguist"), "/api/attested": ("attested", "linguist"),
+        "/api/design": ("design", "linguist"), "/api/sounds": ("sounds", "linguist"), "/api/search": ("web_search", "linguist"),
+    }
+    POST = {
+        "/api/login": ("login", None), "/api/logout": ("logout", None), "/api/setup": ("first_admin", None),
+        "/api/signup": ("signup", None),
+        "/api/chat": ("chat", "user"), "/api/derive": ("derive", "user"), "/api/compound": ("compound", "user"),
+        "/api/gloss": ("gloss", "user"), "/api/render": ("render", "user"),
+        "/api/settings": ("set_settings", "user"),          # appearance for anyone (their own); the rest admin
+        "/api/account": ("account", "user"), "/api/progress": ("set_progress", "user"),
+        "/api/history/delete": ("history_delete", "user"),
+        "/api/file": ("write_file", "linguist"), "/api/expand": ("expand", "linguist"), "/api/apply": ("apply", "linguist"),
+        "/api/sentences": ("sentences", "linguist"), "/api/sentences/add": ("sentences_add", "linguist"),
+        "/api/topics": ("topics", "linguist"), "/api/new": ("new", "linguist"), "/api/rebuild": ("rebuild", "linguist"),
+        "/api/sources/add": ("sources_add", "linguist"), "/api/sources/remove": ("sources_remove", "linguist"),
+        "/api/sources/url": ("sources_url", "linguist"), "/api/audit": ("audit", "linguist"),
+        "/api/attested/set": ("attested_set", "linguist"), "/api/design/draft": ("design_draft", "linguist"),
+        "/api/design/decide": ("design_decide", "linguist"), "/api/design/ask": ("design_ask", "linguist"),
+        "/api/sounds/propose": ("sounds_propose", "linguist"), "/api/sounds/accept": ("sounds_accept", "linguist"),
+        "/api/config": ("set_config", "admin"), "/api/connections": ("save_connection", "admin"),
+        "/api/connections/delete": ("delete_connection", "admin"), "/api/connections/test": ("test_connection", "admin"),
+        "/api/speech/test": ("test_speech", "admin"), "/api/search/test": ("web_search_test", "admin"),
+        "/api/run": ("run", "admin"), "/api/paths/check": ("check_path", "admin"),
+        "/api/users/save": ("save_user", "admin"), "/api/users/delete": ("delete_user", "admin"),
+        "/api/server/settings": ("set_server_settings", "admin"),
+        "/api/shortcut": ("shortcut", "off"),              # makes icons on the computer the server runs on
+    }
+
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
         q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
         try:
+            if not self._gate("GET", u.path):
+                return
             if u.path in ("/", "/index.html"):
+                if self.server_mode and not self.user:
+                    return self._static(UI / "login.html")
                 return self._static(UI / "index.html")
             if u.path.startswith("/ui/"):
                 return self._static(UI / u.path[4:])
             if u.path.startswith("/files/"):
                 return self._file(urllib.parse.unquote(u.path[7:]))
-            route = {"/api/health": self.health, "/api/languages": lambda q: self._json({"languages": languages()}),
-                     "/api/settings": lambda q: self._json(C.public()), "/api/about": self.about,
-                     "/api/tree": self.tree, "/api/file": self.read_file, "/api/config": self.get_config,
-                     "/api/models": self.list_models, "/api/batches": self.batches, "/api/batch": self.batch,
-                     "/api/sources": self.sources, "/api/sources/search": self.sources_search,
-                     "/api/sources/passage": self.sources_passage, "/api/attested": self.attested,
-                     "/api/design": self.design, "/api/sounds": self.sounds, "/api/search": self.web_search}.get(u.path)
+            route = self.GET.get(u.path)
             if not route:
                 return self._error("not found", 404)
-            route(q)
+            getattr(self, route[0])(q)
+        except A.AuthError as e:
+            self._error(e, 400)
         except PermissionError as e:
             self._error(e, 403)
         except FileNotFoundError as e:
@@ -259,29 +318,20 @@ class Handler(BaseHTTPRequestHandler):
             self._error(f"{type(e).__name__}: {e}", 500)
 
     def do_POST(self):
-        if not self._same_origin():
-            return self._error("cross-site request refused", 403)
         u = urllib.parse.urlparse(self.path)
+        if not self.server_mode and not self._same_origin():
+            return self._error("cross-site request refused", 403)
         try:
-            body = self._body()
-            route = {"/api/chat": self.chat, "/api/config": self.set_config, "/api/file": self.write_file,
-                     "/api/derive": self.derive, "/api/compound": self.compound, "/api/gloss": self.gloss,
-                     "/api/render": self.render, "/api/expand": self.expand, "/api/apply": self.apply,
-                     "/api/sentences": self.sentences, "/api/sentences/add": self.sentences_add,
-                     "/api/topics": self.topics, "/api/new": self.new, "/api/run": self.run,
-                     "/api/rebuild": self.rebuild, "/api/settings": self.set_settings,
-                     "/api/connections": self.save_connection, "/api/connections/delete": self.delete_connection,
-                     "/api/connections/test": self.test_connection, "/api/speech/test": self.test_speech,
-                     "/api/paths/check": self.check_path, "/api/shortcut": self.shortcut,
-                     "/api/sources/add": self.sources_add, "/api/sources/remove": self.sources_remove,
-                     "/api/audit": self.audit, "/api/attested/set": self.attested_set,
-                     "/api/design/draft": self.design_draft, "/api/design/decide": self.design_decide,
-                     "/api/design/ask": self.design_ask, "/api/sounds/propose": self.sounds_propose,
-                     "/api/sounds/accept": self.sounds_accept, "/api/sources/url": self.sources_url,
-                     "/api/search/test": self.web_search_test}.get(u.path)
+            raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))   # read it all, even to refuse it
+            if not self._gate("POST", u.path):
+                return
+            body = json.loads(raw or b"{}") if raw else {}
+            route = self.POST.get(u.path)
             if not route:
                 return self._error("not found", 404)
-            route(body)
+            getattr(self, route[0])(body)
+        except A.AuthError as e:
+            self._error(e, 400)
         except M.ModelError as e:
             self._error(e, 502)
         except (ValueError, KeyError) as e:
@@ -292,6 +342,105 @@ class Handler(BaseHTTPRequestHandler):
             traceback.print_exc()
             self._error(f"{type(e).__name__}: {e}", 500)
 
+    # ---------- server mode: hosts, sessions, CSRF, roles ----------
+    user = None                                            # the signed-in person (server mode), set by _gate
+
+    @property
+    def server_mode(self):
+        return getattr(self.server, "mode", "standalone") == "server"
+
+    @property
+    def store(self):
+        return self.server.store
+
+    def _role_ok(self, need):
+        """Standalone: always (its one person is the admin). Server mode: the signed-in person's role is enough."""
+        if not self.server_mode or need is None:
+            return True
+        return bool(self.user) and need != "off" and A.RANK[self.user["role"]] >= A.RANK[need]
+
+    def _cookie(self, name):
+        for part in (self.headers.get("Cookie") or "").split(";"):
+            k, _, v = part.strip().partition("=")
+            if k == name:
+                return v
+        return None
+
+    def _client_ip(self):
+        if os.environ.get("UTP_TRUST_PROXY") == "1":
+            cf = self.headers.get("CF-Connecting-IP")
+            if cf:
+                return cf.strip()
+            xff = [x.strip() for x in (self.headers.get("X-Forwarded-For") or "").split(",") if x.strip()]
+            if xff:
+                return xff[-1]                                 # the address the nearest proxy saw
+        return self.client_address[0]
+
+    def _host_ok(self, value):
+        host = urllib.parse.urlsplit("//" + (value or "")).hostname
+        return bool(host) and host.lower() in self.server.allowed_hosts
+
+    def _gate(self, method, path):
+        """Server mode: refuse unknown hosts, find the session, check CSRF on every POST and the route's role.
+        Sends the refusal itself and returns False; True to go on. The standalone app passes straight through."""
+        if not self.server_mode:
+            return True
+        if not self._host_ok(self.headers.get("Host")):
+            self._error("unknown host (add it to UTP_ALLOWED_HOSTS)", 400)
+            return False
+        self.user = self.store.session(self._cookie(A.COOKIE))
+        if method == "POST":
+            origin = self.headers.get("Origin")
+            if origin and origin != "null" and not self._host_ok(urllib.parse.urlsplit(origin).netloc):
+                self._error("cross-site request refused", 403)
+                return False
+            if self.user and not hmac.compare_digest(self.headers.get("X-CSRF-Token") or "", self.user["csrf"]):
+                self._error("missing or wrong CSRF token; reload the page", 403)
+                return False
+        if path in ("/", "/index.html") or path.startswith("/ui/"):
+            return True                                        # the sign-in page and its styles
+        table = self.GET if method == "GET" else self.POST
+        # pages need a session; so do unknown routes (404 for the signed in, 401 for everyone else)
+        need = "user" if path.startswith("/files/") or path not in table else table[path][1]
+        if need is not None and not self.user:
+            self._error("sign in first", 401)
+            return False
+        if not self._role_ok(need):
+            self._error("your role does not allow this" if need != "off" else "not available on a shared server", 403)
+            return False
+        return True
+
+    def _set_cookie(self, token, max_age):
+        secure = os.environ.get("UTP_COOKIE_SECURE") == "1" or (
+            os.environ.get("UTP_TRUST_PROXY") == "1" and (self.headers.get("X-Forwarded-Proto") or "").lower() == "https")
+        return {"Set-Cookie": f"{A.COOKIE}={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}" + ("; Secure" if secure else "")}
+
+    def _head_tags(self):
+        """What every page this server sends gets in its <head>: the theme, and in server mode who is signed in."""
+        tags = theme_tag(self.user["prefs"] if self.user else None)
+        if self.server_mode and self.user:
+            who = {k: self.user[k] for k in ("id", "username", "role", "csrf")}
+            tags += (f'<script>window.UTP_SESSION={json.dumps(who)};</script>'
+                     '<script src="/ui/server.js"></script>').encode()
+        return tags
+
+    def _path(self, rel, write=False):
+        """A path the page may read (or write). Server mode: only inside the language, pack and workspace folders;
+        a language's private sources library needs linguist; writing needs linguist."""
+        p = resolve(rel)
+        if not self.server_mode:
+            return p
+        if write and not self._role_ok("linguist"):
+            raise PermissionError("your role does not allow changing files")
+        if not any(p == a or a in p.parents for a in server_areas()):
+            raise PermissionError("outside the language folders")
+        parts = [x.lower() for x in p.parts]
+        if "sources" in parts and not self._role_ok("linguist"):
+            i = parts.index("sources")
+            if i + 1 >= len(parts) or parts[i + 1] != "public":
+                raise PermissionError("a language's sources library is for linguists")
+        return p
+
     # ---------- files ----------
     def _static(self, p):
         p = p.resolve()
@@ -299,12 +448,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._error("not found", 404)
         data = p.read_bytes()
         if p.suffix == ".html":
-            data = re.sub(rb"(<head[^>]*>)", lambda m: m.group(1) + theme_tag(), data, count=1)
+            data = re.sub(rb"(<head[^>]*>)", lambda m: m.group(1) + self._head_tags(), data, count=1)
         self._send(200, data, (mimetypes.guess_type(p.name)[0] or "application/octet-stream") +
                    ("; charset=utf-8" if p.suffix in (".html", ".js", ".css") else ""))
 
     def _file(self, rel):
-        p = resolve(rel)
+        p = self._path(rel)
         if not p.is_file():
             return self._error("not found", 404)
         data = p.read_bytes()
@@ -313,8 +462,8 @@ class Handler(BaseHTTPRequestHandler):
             lang = language_of(p)
             tag = ASSISTANT_TAG.format(lang=json.dumps(lang)).encode()
             data = data.replace(b"</body>", tag + b"</body>", 1) if b"</body>" in data else data + tag
-            data = theme_tag() + data if not data.lstrip().lower().startswith(b"<!doctype") else \
-                re.sub(rb"(<head[^>]*>)", lambda m: m.group(1) + theme_tag(), data, count=1)
+            data = self._head_tags() + data if not data.lstrip().lower().startswith(b"<!doctype") else \
+                re.sub(rb"(<head[^>]*>)", lambda m: m.group(1) + self._head_tags(), data, count=1)
             ctype = "text/html; charset=utf-8"
         elif ctype.startswith("text/") or p.suffix in (".md", ".csv", ".json", ".py"):
             ctype = "text/plain; charset=utf-8"
@@ -322,8 +471,21 @@ class Handler(BaseHTTPRequestHandler):
 
     def tree(self, q):
         rel = q.get("path", "")
-        p = resolve(rel)
         entries = []
+        if self.server_mode and not rel.strip("/"):           # a shared server shows the languages, not the engine
+            tops = {}
+            for name in available():
+                try:
+                    tops.setdefault(Pack(name).home.resolve(), None)
+                except Exception:
+                    continue
+            for w in C.workspaces():
+                tops[w["path"].resolve()] = w["label"]
+            for c, label in sorted(tops.items(), key=lambda kv: kv[0].name.lower()):
+                if c.is_dir():
+                    entries.append({"name": label or c.name, "path": relpath(c), "dir": True, "size": None, "root": True})
+            return self._json({"path": rel, "entries": entries})
+        p = self._path(rel)
         if p.is_dir():
             kids = [(c, None) for c in p.iterdir()]
             if not rel:                                   # the top: the repository, plus folders that live elsewhere
@@ -337,12 +499,17 @@ class Handler(BaseHTTPRequestHandler):
                     continue
                 if not c.exists():
                     continue
+                if self.server_mode:
+                    try:
+                        self._path(relpath(c))
+                    except PermissionError:
+                        continue
                 entries.append({"name": label or c.name, "path": relpath(c), "dir": c.is_dir(),
                                 "size": c.stat().st_size if c.is_file() else None, "root": label is not None})
         self._json({"path": rel, "entries": entries})
 
     def read_file(self, q):
-        p = resolve(q["path"])
+        p = self._path(q["path"])
         size = p.stat().st_size
         with open(p, "rb") as f:
             raw = f.read(MAX_READ)
@@ -354,7 +521,7 @@ class Handler(BaseHTTPRequestHandler):
                     "editable": p.suffix in EDITABLE, "language": language_of(p)})
 
     def write_file(self, b):
-        p = resolve(b["path"])
+        p = self._path(b["path"], write=True)
         if p.suffix not in EDITABLE:
             raise PermissionError(f"only {', '.join(sorted(EDITABLE))} files can be edited here")
         p.write_text(b["text"], encoding="utf-8")
@@ -362,10 +529,30 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- model ----------
     def health(self, q):
+        if self.server_mode and not self.user:
+            return self._json({"ok": True, "mode": "server"})     # the container healthcheck; nothing more
         m = M.Model()
         b = M.Model(role="build")
-        self._json({"ok": True, "provider": m.provider, "model": f"{m.model} ({m.provider})", "connection": m.connection,
-                    "build": f"{b.model} ({b.provider})", "repo": str(REPO), "config": str(C.path())})
+        out = {"ok": True, "provider": m.provider, "model": f"{m.model} ({m.provider})", "connection": m.connection,
+               "build": f"{b.model} ({b.provider})", "repo": str(REPO), "config": str(C.path())}
+        if self.server_mode and not self._role_ok("admin"):
+            out.pop("repo"), out.pop("config")
+        self._json(out)
+
+    def list_languages(self, q):
+        self._json({"languages": languages()})
+
+    def get_settings(self, q):
+        """Standalone: everything (no keys). Server mode: an admin sees everything, with their own appearance;
+        anyone else only what the chat bar and Appearance need."""
+        pub = C.public()
+        if not self.server_mode:
+            return self._json(pub)
+        pub["app"] = {**pub["app"], **{k: v for k, v in self.user["prefs"].items() if k in A.APPEARANCE}}
+        if self._role_ok("admin"):
+            return self._json({**pub, "server": self.store.server_settings()})
+        self._json({"connections": [{k: c.get(k) for k in ("id", "name", "provider", "model")} for c in pub["connections"]],
+                    "roles": pub["roles"], "app": {k: pub["app"].get(k) for k in A.APPEARANCE}})
 
     def get_config(self, q):
         self._json(M.public_config())
@@ -386,6 +573,20 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- settings ----------
     def set_settings(self, b):
+        if self.server_mode:
+            # appearance is each person's own; everything else is the server's and needs an admin
+            app = dict(b.get("app") or {})
+            mine = {k: app.pop(k) for k in list(app) if k in A.APPEARANCE}
+            rest = {k: v for k, v in b.items() if k != "app"}
+            if app:
+                rest["app"] = app
+            if rest and not self._role_ok("admin"):
+                raise PermissionError("only an admin can change the server's settings")
+            if mine:
+                self.user["prefs"] = self.store.set_prefs(self.user["id"], mine)
+            if not rest:
+                return self.get_settings({})
+            b = rest
         if "paths" in b:
             for w in b["paths"].get("workspaces", []):
                 if not pathlib.Path(w.get("path", "")).expanduser().is_dir():
@@ -394,6 +595,8 @@ class Handler(BaseHTTPRequestHandler):
             if lang:
                 pathlib.Path(lang).expanduser().mkdir(parents=True, exist_ok=True)
         C.update(b)
+        if self.server_mode:
+            return self.get_settings({})
         self._json(C.public())
 
     def save_connection(self, b):
@@ -617,9 +820,10 @@ class Handler(BaseHTTPRequestHandler):
         pack = Pack(b["language"])
         self._sse_start()
         try:
-            words, tests = W.accept_sounds(pack, only_fitting=b.get("only_fitting", True), fresh=b.get("fresh"))
-            self._sse({"line": f"sound_laws.json updated: {tests} tests; {words} attested words joined meanings.csv"})
-            errors = X.rebuild(Pack(b["language"]), log=lambda line: self._sse({"line": line}))
+            with BUILD_LOCK:
+                words, tests = W.accept_sounds(pack, only_fitting=b.get("only_fitting", True), fresh=b.get("fresh"))
+                self._sse({"line": f"sound_laws.json updated: {tests} tests; {words} attested words joined meanings.csv"})
+                errors = X.rebuild(Pack(b["language"]), log=lambda line: self._sse({"line": line}))
             for e in errors[:20]:
                 self._sse({"line": "error: " + " ".join(map(str, e))[:300]})
             self._sse({"done": True, "errors": len(errors)})
@@ -628,6 +832,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def about(self, q):
         from utp.app.launch import electron
+        if self.server_mode:
+            out = {"mode": "server", "port": self.server.server_port}
+            if self._role_ok("admin"):
+                out.update({"repo": str(REPO), "python": sys.executable, "python_version": sys.version.split()[0],
+                            "desktop_installed": False, "users_db": str(self.store.path)})
+            return self._json(out)
         self._json({"repo": str(REPO), "python": sys.executable, "python_version": sys.version.split()[0],
                     "desktop_installed": bool(electron()), "mode": os.environ.get("UTP_MODE", "browser"),
                     "port": self.server.server_port})
@@ -644,13 +854,22 @@ class Handler(BaseHTTPRequestHandler):
 
     def chat(self, b):
         messages = [m for m in b.get("messages", []) if m.get("role") in ("user", "assistant") and m.get("content")]
-        system = system_prompt(b.get("language"), b.get("mode", "assistant"), messages, b.get("files"))
+        system = system_prompt(b.get("language"), b.get("mode", "assistant"), messages, b.get("files"), resolver=self._path)
         model = M.Model(connection=b.get("connection") or None, role="chat")
+        # on a shared server the app's chat is kept for its person (the page sends "chat": an id, or "new")
+        keep = self.server_mode and self.user and "chat" in b
         self._sse_start()
         try:
+            reply = []
             for piece in model.stream([{"role": "system", "content": system}] + messages):
+                reply.append(piece)
                 self._sse({"text": piece})
-            self._sse({"done": True})
+            done = {"done": True}
+            if keep:
+                cid = b["chat"] if isinstance(b["chat"], int) else None
+                done["chat"] = self.store.save_chat(self.user["id"], cid, messages + [{"role": "assistant", "content": "".join(reply)}],
+                                                    b.get("language") or None)
+            self._sse(done)
         except (BrokenPipeError, ConnectionResetError):
             pass
         except Exception as e:
@@ -711,24 +930,30 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"batches": out})
 
     def batch(self, q):
-        p = resolve(q["path"])
+        p = self._path(q["path"])
         self._json({"name": p.stem, "path": q["path"], "rows": X.read_batch(p)})
 
     def apply(self, b):
         pack = Pack(b["language"])
-        path = resolve(b["path"])
-        if "keys" in b:                                    # the ticks from the Lab or the app
-            rows = X.read_batch(path)
-            for r in rows:
-                if r.get("status") == "proposed":
-                    r["approve"] = "yes" if r["key"] in b["keys"] else ""
-            with open(path, "w", newline="", encoding="utf-8") as f:
-                w = csv.DictWriter(f, fieldnames=X.FIELDS, extrasaction="ignore")
-                w.writeheader()
-                w.writerows(rows)
-        self._sse_start()
+        path = self._path(b["path"], write=True)
+        if self.server_mode and (path.suffix != ".csv" or path.parent.resolve() != X.batches_dir(pack).resolve()):
+            raise PermissionError("not one of this language's batches")
+        with BUILD_LOCK:
+            if "keys" in b:                                    # the ticks from the Lab or the app
+                rows = X.read_batch(path)
+                for r in rows:
+                    if r.get("status") == "proposed":
+                        r["approve"] = "yes" if r["key"] in b["keys"] else ""
+                with open(path, "w", newline="", encoding="utf-8") as f:
+                    w = csv.DictWriter(f, fieldnames=X.FIELDS, extrasaction="ignore")
+                    w.writeheader()
+                    w.writerows(rows)
+            self._sse_start()
+            try:
+                added, errors = X.apply_batch(pack, path, log=lambda line: self._sse({"line": line}))
+            except Exception as e:
+                return self._sse({"error": f"{type(e).__name__}: {e}"})
         try:
-            added, errors = X.apply_batch(pack, path, log=lambda line: self._sse({"line": line}))
             for e in errors[:20]:
                 self._sse({"line": "error: " + " ".join(map(str, e))[:500]})
             self._sse({"done": True, "added": added, "errors": len(errors)})
@@ -739,7 +964,8 @@ class Handler(BaseHTTPRequestHandler):
         pack = Pack(b["language"])
         self._sse_start()
         try:
-            errors = X.rebuild(pack, log=lambda line: self._sse({"line": line}))
+            with BUILD_LOCK:
+                errors = X.rebuild(pack, log=lambda line: self._sse({"line": line}))
             self._sse({"done": True, "errors": len(errors)})
         except Exception as e:
             self._sse({"error": f"{type(e).__name__}: {e}"})
@@ -751,9 +977,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def sentences_add(self, b):
         pack = Pack(b["language"])
-        path, added = X.add_sentences(pack, b["sentences"])
-        if pack.buildable:
-            learn.build_course(pack)
+        with BUILD_LOCK:
+            path, added = X.add_sentences(pack, b["sentences"])
+            if pack.buildable:
+                learn.build_course(pack)
         self._json({"added": added, "path": relpath(path)})
 
     def topics(self, b):
@@ -772,7 +999,8 @@ class Handler(BaseHTTPRequestHandler):
                 (home / "DESIGN.md").write_text((home / "DESIGN.md").read_text(encoding="utf-8").replace(
                     "## Who speaks it\n", "## Who speaks it\n\n" + b["design"].strip() + "\n", 1), encoding="utf-8")
             self._sse({"line": f"created {relpath(home)}"})
-            rows, errors, warnings = newlang.first_build(home)
+            with BUILD_LOCK:
+                rows, errors, warnings = newlang.first_build(home)
             self._sse({"line": f"first build: {len(rows)} entries, {len(errors)} errors; Lab and course written"})
             self._sse({"done": True, "id": home.name, "home": relpath(home)})
         except Exception as e:
@@ -790,13 +1018,129 @@ class Handler(BaseHTTPRequestHandler):
         self._sse({"done": True, "code": proc.wait()})
 
 
-def serve(port=8765, host="127.0.0.1"):
-    for p in ([port, 0] if port else [0]):
+    # ---------- server mode: accounts ----------
+    def session_info(self, q):
+        if not self.server_mode:
+            return self._json({"mode": "standalone", "user": None})
+        st = self.store.server_settings()
+        user = {k: self.user[k] for k in ("id", "username", "role", "kind")} if self.user else None
+        self._json({"mode": "server", "setup": self.store.setup_needed(), "signup": st["signup"], "pin_min": st["pin_min"],
+                    "password_min": A.PASSWORD_MIN, "user": user})
+
+    def _need_server(self):
+        if not self.server_mode:
+            raise PermissionError("accounts exist only on a shared server (UTP_MODE=server)")
+
+    def _signed_in(self, user, token, csrf, code=200):
+        self._send(code, {"user": {k: user[k] for k in ("id", "username", "role")}, "csrf": csrf},
+                   extra=self._set_cookie(token, A.SESSION_SECONDS))
+
+    def first_admin(self, b):
+        """The first admin, on a server with no accounts yet."""
+        self._need_server()
+        user = self.store.create_user(b.get("username"), b.get("secret"), b.get("kind") or "password", role="admin",
+                                      first_admin=True)
+        token, csrf = self.store.new_session(user["id"])
+        self._signed_in(user, token, csrf)
+
+    def login(self, b):
+        self._need_server()
+        user, token, csrf = self.store.login(b.get("username"), b.get("secret"), self._client_ip())
+        self._signed_in(user, token, csrf)
+
+    def logout(self, b):
+        self._need_server()
+        self.store.logout(self._cookie(A.COOKIE))
+        self._send(200, {"ok": True}, extra=self._set_cookie("", 0))
+
+    def signup(self, b):
+        self._need_server()
+        if self.store.server_settings()["signup"] != "approval":
+            raise PermissionError("this server does not take sign-ups; ask its administrator for an account")
+        self.store.create_user(b.get("username"), b.get("secret"), b.get("kind") or "password", role="user", status="pending")
+        self._json({"ok": True, "pending": True})
+
+    def account(self, b):
+        """Change your own password or PIN (the current one is needed)."""
+        self._need_server()
+        self.store.change_own_secret(self.user["id"], b.get("current"), b.get("secret"), b.get("kind") or "password")
+        self._json({"ok": True})
+
+    def get_progress(self, q):
+        if not self.server_mode:
+            return self._json({"exists": False, "data": None})
+        data = self.store.progress(self.user["id"], q.get("page", ""), q.get("doc", ""))
+        self._json({"exists": data is not None, "data": data})
+
+    def set_progress(self, b):
+        self._need_server()
+        self.store.set_progress(self.user["id"], str(b["page"]), str(b["doc"]), b.get("data"))
+        self._json({"ok": True})
+
+    def history(self, q):
+        if not self.server_mode:
+            return self._json({"chats": []})
+        if q.get("id"):
+            c = self.store.chat(self.user["id"], int(q["id"]))
+            return self._json({"chat": c}) if c else self._error("no such conversation", 404)
+        self._json({"chats": self.store.chats(self.user["id"])})
+
+    def history_delete(self, b):
+        self._need_server()
+        self.store.delete_chat(self.user["id"], int(b["id"]))
+        self._json({"chats": self.store.chats(self.user["id"])})
+
+    def list_users(self, q):
+        self._need_server()
+        self._json({"users": self.store.users(), "settings": self.store.server_settings(), "roles": list(A.ROLES)})
+
+    def save_user(self, b):
+        """Create an account (no id) or change one: role, status (approve a sign-up, disable), a new secret."""
+        self._need_server()
+        if b.get("id"):
+            user = self.store.update_user(int(b["id"]), role=b.get("role"), status=b.get("status"),
+                                          secret=b.get("secret") or None, kind=b.get("kind") or None)
+        else:
+            user = self.store.create_user(b.get("username"), b.get("secret"), b.get("kind") or "password",
+                                          role=b.get("role") or "user")
+        self._json({"user": user, "users": self.store.users()})
+
+    def delete_user(self, b):
+        self._need_server()
+        if int(b["id"]) == self.user["id"]:
+            raise A.AuthError("you cannot delete your own account")
+        self.store.delete_user(int(b["id"]))
+        self._json({"users": self.store.users()})
+
+    def set_server_settings(self, b):
+        self._need_server()
+        self._json({"settings": self.store.set_server_settings(pin_min=b.get("pin_min"), signup=b.get("signup"))})
+
+
+def allowed_hosts():
+    """Server mode: the names this server answers to (UTP_ALLOWED_HOSTS, comma-separated), plus this machine's own
+    names for the healthcheck. Requests for any other Host are refused, which stops DNS rebinding."""
+    names = {h.strip().lower() for h in os.environ.get("UTP_ALLOWED_HOSTS", "").split(",") if h.strip()}
+    return names | {"localhost", "127.0.0.1", "::1"}
+
+
+def serve(port=8765, host="127.0.0.1", mode=None):
+    """The app's HTTP server. mode "server" (or UTP_MODE=server) turns on accounts; anything else is the
+    standalone app: one person, no accounts."""
+    server_mode = mode == "server" or (mode is None and A.enabled())
+    for p in ([port] if server_mode and port else [port, 0] if port else [0]):
         try:
-            return ThreadingHTTPServer((host, p), Handler)
+            srv = ThreadingHTTPServer((host, p), Handler)
+            break
         except OSError:
             continue
-    raise OSError("no free port")
+    else:
+        raise OSError(f"port {port} is busy" if server_mode else "no free port")
+    srv.mode = "server" if server_mode else "standalone"
+    if server_mode:
+        srv.store = A.Store()
+        srv.allowed_hosts = allowed_hosts()
+    return srv
 
 
 def main(argv=None):
@@ -807,7 +1151,19 @@ def main(argv=None):
     ap.add_argument("--page", choices=["lab", "course"])
     ap.add_argument("--print-port", action="store_true", help="print UTP_PORT=<port> (for the desktop shell)")
     a = ap.parse_args(argv)
-    srv = serve(a.port)
+    if A.enabled():                                    # a shared server (Docker): see docs/SERVER.md
+        host = os.environ.get("UTP_HOST", "127.0.0.1")
+        port = int(os.environ.get("UTP_PORT") or a.port)
+        srv = serve(port, host=host, mode="server")
+        print(f"UTP server on {host}:{srv.server_port}; answers to {', '.join(sorted(srv.allowed_hosts))}; "
+              f"accounts in {srv.store.path}" + ("; open it to create the first admin" if srv.store.setup_needed() else ""),
+              flush=True)
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        return 0
+    srv = serve(a.port, mode="standalone")
     port = srv.server_port
     url = f"http://127.0.0.1:{port}/"
     if a.language and a.page:

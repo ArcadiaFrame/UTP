@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTP: sign in</title>
+<link rel="stylesheet" href="/ui/vendor/fonts/courier-prime.css">
+<link rel="stylesheet" href="/ui/app.css">
+<link rel="icon" href="/ui/favicon.png">
+<style>
+  .gate { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .gate form { width: min(380px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .gate h1 { font-size: 20px; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .gate .mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 600; }
+  .gate label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  .gate input, .gate select { color: var(--ink); }
+  .gate .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .gate .msg { min-height: 1.2em; font-size: 13px; margin: 0; }
+  .gate .msg.bad { color: var(--bad); } .gate .msg.ok { color: var(--good); }
+  .gate .link { background: none; border: 0; color: var(--accent); padding: 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="gate">
+  <form id="login" autocomplete="on">
+    <h1><span class="mark" aria-hidden="true">U</span><span id="title">Sign in to UTP</span></h1>
+    <p class="muted" id="lead"></p>
+    <label>Username <input id="username" name="username" autocomplete="username" required autofocus></label>
+    <label id="kind-row" hidden>Sign in with <select id="kind"><option value="password">A password</option><option value="pin">A PIN (digits)</option></select></label>
+    <label><span id="secret-label">Password or PIN</span> <input id="secret" name="password" type="password" autocomplete="current-password" required></label>
+    <label id="again-row" hidden>The same again <input id="again" type="password" autocomplete="new-password"></label>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="row"><button type="button" class="link" id="switch" hidden></button><button class="primary" id="go" type="submit">Sign in</button></div>
+  </form>
+</div>
+<script>
+/* One page for three steps: the first admin (a server with no accounts), signing in, and asking for an account. */
+const $ = s => document.querySelector(s);
+let INFO = {}, MODE = "login";
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+}
+function say(text, ok) { $("#msg").textContent = text; $("#msg").className = "msg " + (ok ? "ok" : "bad"); }
+function draw() {
+  const making = MODE !== "login";
+  $("#title").textContent = MODE === "setup" ? "Set up this UTP server" : MODE === "signup" ? "Ask for an account" : "Sign in to UTP";
+  $("#lead").textContent = MODE === "setup" ? "No accounts yet. This first account is the administrator: it adds people, sets their roles and holds the model keys."
+    : MODE === "signup" ? "An administrator approves new accounts before they can sign in." : "";
+  $("#kind-row").hidden = $("#again-row").hidden = !making;
+  $("#secret").autocomplete = making ? "new-password" : "current-password";
+  const pin = making && $("#kind").value === "pin";
+  $("#secret").inputMode = pin ? "numeric" : "text";
+  $("#secret-label").textContent = !making ? "Password or PIN" : pin ? `PIN (at least ${INFO.pin_min} digits)` : `Password (at least ${INFO.password_min} characters)`;
+  $("#go").textContent = MODE === "setup" ? "Create the administrator" : MODE === "signup" ? "Ask for an account" : "Sign in";
+  $("#switch").hidden = MODE === "setup" || INFO.signup !== "approval";
+  $("#switch").textContent = MODE === "signup" ? "I have an account" : "Ask for an account";
+}
+$("#kind").onchange = draw;
+$("#switch").onclick = () => { MODE = MODE === "signup" ? "login" : "signup"; say(""); draw(); };
+$("#login").onsubmit = async e => {
+  e.preventDefault();
+  const body = {username: $("#username").value.trim(), secret: $("#secret").value, kind: $("#kind").value};
+  if (MODE !== "login" && body.secret !== $("#again").value) return say("The two entries differ.");
+  $("#go").disabled = true;
+  try {
+    if (MODE === "signup") {
+      await post("/api/signup", body);
+      MODE = "login"; draw(); $("#secret").value = ""; say("Asked. You can sign in once an administrator approves it.", true);
+    } else {
+      await post(MODE === "setup" ? "/api/setup" : "/api/login", body);
+      location.replace("/" + location.hash);
+    }
+  } catch (err) { say(err.message); }
+  $("#go").disabled = false;
+};
+(async () => {
+  try { INFO = await (await fetch("/api/session")).json(); } catch (e) { }
+  if (INFO.user) return location.replace("/" + location.hash);
+  MODE = INFO.setup ? "setup" : "login";
+  draw();
+})();
+</script>
+</body>
+</html>
