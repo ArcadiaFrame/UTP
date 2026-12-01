@@ -43,6 +43,7 @@ async function loadLanguages() {
     if (p.course) acts.push(`<a href="#" data-open="${esc(p.course)}">Course</a>`);
     if (CAN_GROW && l.expandable && p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}" data-hash="grow">Grow</a>`);
     if (CAN_GROW) acts.push(`<a href="#" data-workshop="${esc(l.id)}" title="Sources, attested words, design decisions, sound laws">Workshop</a>`);
+    if (p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}" data-hash="status" title="Where the language stands, its checks, and the next step">Status</a>`);
     if (p.utp_lab) acts.push(`<a href="#" data-open="${esc(p.utp_lab)}" data-hash="hist" title="What was grown, written and changed, newest first">History</a>`);
     acts.push(`<a href="#" data-folder="${esc(l.home)}">Folder</a>`);
     if (CAN_GROW && l.expandable) acts.push(`<a href="#" data-rebuild="${esc(l.id)}">Rebuild</a>`);

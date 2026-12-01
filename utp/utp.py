@@ -66,6 +66,7 @@ Models and speech (optional, local)
   python3 utp/utp.py apply sample proposals.csv   apply the rows you marked approve=yes, then rebuild
   python3 utp/utp.py say vulcan "Sik tok nash-veh kon" [--voice bm_george] [--out x.wav] [--dry]
   python3 utp/utp.py say vulcan --check        can Kokoro voice the whole dictionary? (no Kokoro needed)
+  python3 utp/utp.py status vulcan             where the language stands, its checks, and the one next step
   python3 utp/tutor.py drill|talk ...         lessons (see tutor.py)
 """
 import argparse
@@ -510,6 +511,9 @@ def main(argv):
         from utp.core import learn
         out = learn.build_lab(pack) if a.cmd == "lab" else learn.build_course(pack)
         print(f"wrote {out}" if out else f"{pack.id} has its own course (see its folder)")
+    elif a.cmd == "status":
+        from utp.core import status as ST
+        print(ST.text(ST.report(pack)))
     elif a.cmd == "say":
         from utp.core.speech import Kokoro, check, phonemes
         if a.check:

@@ -83,9 +83,11 @@ Give each form a syllable count. The ritual count by sevens may set the sacred f
       action streams what it is doing; snapshots in `$UTP_HOME/snapshots/`; Undo in History; apply and
       sounds_accept roll back by themselves when the checks get worse. Code: server.py `_logged`, `_job`,
       `_guard`, `undo`; `utp/core/snapshots.py`; `structured.ask(log=)`.
-   2. *Check-in and audit:* a Status page per language (and `utp.py status`): the seven METHOD.md steps, what is
-      done and open, and one next step. Beyond E1-E11: near-homophones, meanings duplicated under other names,
-      synonyms and antonyms recorded as intended pairs.
+   2. *Check-in and audit* (**done 1 Dec**; METHOD.md "Check in"): the Lab's Status tab and `utp.py status`; checks
+      by sound in `utp/core/quality.py`; pairs in `<language>/relations.csv`. First readings: Vulcan 0 homophones,
+      0 duplicate meanings, 179 confusable pairs; Andorian 0 homophones, 1 duplicate meaning (make dry), 1,080
+      confusable pairs (e.g. aam "eleven" / aat "hundred", aak "behind" / iik "in front of"), next step: decide the
+      5 open design questions. Also fixed: the Workshop read Vulcan's sound laws from the wrong folder.
    3. *The same set-up as Vulcan for every language:* one folder layout, and an etymology Lab like the Vuhlkansu
       Lab generated from each language's data; Vulcan keeps its tools but produces the same standard files.
    4. *Canon-language intake* (Klingon is the test case): sources with tiers, an attested word list with citations,

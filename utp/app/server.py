@@ -294,6 +294,7 @@ class Handler(BaseHTTPRequestHandler):
         "/api/config": ("get_config", "admin"), "/api/users": ("list_users", "admin"),
         "/api/batches": ("batches", "linguist"), "/api/batch": ("batch", "linguist"),
         "/api/log": ("language_log", "user"), "/api/sentences/drafts": ("sentence_drafts", "linguist"),
+        "/api/status": ("language_status", "user"),
         "/api/sources": ("sources", "linguist"), "/api/sources/search": ("sources_search", "linguist"),
         "/api/sources/passage": ("sources_passage", "linguist"), "/api/attested": ("attested", "linguist"),
         "/api/design": ("design", "linguist"), "/api/sounds": ("sounds", "linguist"), "/api/search": ("web_search", "linguist"),
@@ -306,7 +307,8 @@ class Handler(BaseHTTPRequestHandler):
         "/api/settings": ("set_settings", "user"),          # appearance for anyone (their own); the rest admin
         "/api/account": ("account", "user"), "/api/progress": ("set_progress", "user"),
         "/api/history/delete": ("history_delete", "user"),
-        "/api/file": ("write_file", "linguist"), "/api/undo": ("undo", "linguist"), "/api/expand": ("expand", "linguist"), "/api/apply": ("apply", "linguist"),
+        "/api/file": ("write_file", "linguist"), "/api/undo": ("undo", "linguist"),
+        "/api/relations": ("relation", "linguist"), "/api/expand": ("expand", "linguist"), "/api/apply": ("apply", "linguist"),
         "/api/sentences": ("sentences", "linguist"), "/api/sentences/add": ("sentences_add", "linguist"),
         "/api/topics": ("topics", "linguist"), "/api/new": ("new", "linguist"), "/api/rebuild": ("rebuild", "linguist"),
         "/api/sources/add": ("sources_add", "linguist"), "/api/sources/remove": ("sources_remove", "linguist"),
@@ -1087,6 +1089,19 @@ class Handler(BaseHTTPRequestHandler):
         res.update(status="rolled_back", reason=why)
         log("rolled back; the language is as it was before")
         return True
+
+    def language_status(self, q):
+        """The check-in: the seven steps, the checks, and the one next step (utp/core/status.py)."""
+        from utp.core import status as ST
+        self._json(ST.report(Pack(q["language"]), quality_limit=int(q.get("limit", 12))))
+
+    def relation(self, b):
+        """Record two words as synonyms, antonyms, or a confusable pair reviewed and kept (relations.csv)."""
+        from utp.core import quality as QL
+        pack = Pack(b["language"])
+        with self._logged(pack, "relation", snapshot=True, words=[b["a"], b["b"]], relation=b["relation"]):
+            QL.add_relation(pack, b["a"], b["b"], b["relation"], b.get("note", ""))
+        self._json({"ok": True})
 
     def language_log(self, q):
         from utp.core import history as H

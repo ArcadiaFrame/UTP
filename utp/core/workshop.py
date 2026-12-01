@@ -423,7 +423,7 @@ def sounds_prompt(pack, laws, words, decisions):
 
 
 def _laws_file(pack):
-    return pack.dir / pack.meta.get("files", {}).get("sound_laws", "sound_laws.json")
+    return pack.path("sound_laws") if "sound_laws" in pack.meta.get("files", {}) else pack.dir / "sound_laws.json"
 
 
 def propose_sounds(pack, model, log=None):

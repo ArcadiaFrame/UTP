@@ -450,6 +450,35 @@ def main():
           and keys2[0] not in {r["key"] for r in Pack("testlang").rows()} and last["status"] == "rolled_back",
           f"rollback: an apply that makes the checks worse puts the files back by itself and says why {rb[-1:]}")
 
+    # the check-in: the seven steps, the word checks, one next step; recording pairs
+    st = json.loads(get("/api/status?language=testlang"))
+    q = st["health"]["quality"]
+    check([s["id"] for s in st["steps"]] == ["make", "gather", "audit", "decide", "sounds", "grow", "teach"]
+          and st["next"]["do"] and q["homophone_count"] == 0 and q["same_spelling_count"] == 0 and q["words"] > 9000,
+          f"status: seven steps, checks by sound (0 homophones, 0 spellings twice), next: {st['next']['do'][:60]}")
+    from utp.core import quality as QL
+    first = q["confusable"][0] if q["confusable"] else None
+    if first:
+        post("/api/relations", {"language": "testlang", "a": first[0]["key"], "b": first[1]["key"], "relation": "reviewed"})
+    k = [r["key"] for r in Pack("testlang").rows()][:2]
+    post("/api/relations", {"language": "testlang", "a": k[0], "b": k[1], "relation": "synonym"})
+    q2 = json.loads(get("/api/status?language=testlang"))["health"]["quality"]
+    rel_log = json.loads(get("/api/log?language=testlang"))["entries"][0]
+    try:
+        QL.add_relation(Pack("testlang"), k[0], "no-such-word", "synonym")
+        bad_key = False
+    except ValueError:
+        bad_key = True
+    check(first and q2["confusable_count"] == q["confusable_count"] - 1 and q2["synonyms"] == 1 and q2["reviewed"] == 1
+          and rel_log["action"] == "relation" and rel_log.get("undo") and bad_key,
+          "status: a reviewed confusable pair leaves the list; synonyms recorded (snapshotted, in History); unknown keys refused")
+    from utp.core import status as ST
+    vr = ST.report(Pack("vulcan"))
+    states = {s["id"]: s["state"] for s in vr["steps"]}
+    check(states["decide"] == "own" and states["sounds"] == "own" and states["audit"] == "own"
+          and vr["health"]["quality"]["homophone_count"] == 0 and vr["health"]["errors"] == 0,
+          f"status: Vulcan, built with its own tools, reports those steps as its own rather than open {states}")
+
     from utp.core import history as H
     hid = H.start(Pack("testlang"), "sentences", topic="interrupted")
     old_at = (H.datetime.datetime.now().astimezone() - H.datetime.timedelta(hours=5)).isoformat(timespec="seconds")

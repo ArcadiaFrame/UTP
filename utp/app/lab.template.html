@@ -203,6 +203,16 @@ header:has(> .theme-toggle) > h1 { padding-right: 130px; }
     <div class="card"><h3>Earlier batches</h3><div id="g-list" class="row"></div></div>
   </section>
 
+  <section role="tabpanel" id="p-status" hidden>
+    <div class="card" id="st-next"><p class="tag">Open the Lab through the UTP app to see where this language stands.</p></div>
+    <div class="card"><div class="row"><h2 style="margin:0">The seven steps</h2><span class="grow"></span><button id="st-refresh">Check again</button></div>
+      <p class="muted">The same method for every language (utp/METHOD.md). <b>own</b>: this language does the step with its own tools. <b>skip</b>: nothing to do (no sources, nothing to audit).</p>
+      <div id="st-steps"></div></div>
+    <div class="card"><h2 style="margin:0">Word checks</h2>
+      <p class="muted">By sound, from the language's own reading. One-sound pairs are normal in every language (pin, bin); what matters is two words in the same field and part of speech that sound one sound apart, because context cannot tell them apart. Use 🔈 to hear them.</p>
+      <div id="st-checks"></div></div>
+  </section>
+
   <section role="tabpanel" id="p-hist" hidden>
     <div class="card">
       <div class="row"><h2 style="margin:0">History</h2><span class="grow"></span><button id="h-refresh">Refresh</button></div>
@@ -257,13 +267,14 @@ function needsApp(el, what) {
 /* ---------- header and tabs ---------- */
 $("#title").textContent = `${DATA.language} Lab`;
 $("#sub").textContent = `${DATA.entries.length.toLocaleString()} words · branches: ${DATA.branches.map(b => DATA.labels[b] || b).join(", ")} · built ${DATA.built}`;
-const TABS = [["dict", "Dictionary"], ["build", "Word builder"], ["gloss", "Glosser"], ["sent", "Sentences"], ["tutor", "Tutor"], ["grow", "Grow"], ["gram", "Grammar"], ["hist", "History"]];
+const TABS = [["dict", "Dictionary"], ["build", "Word builder"], ["gloss", "Glosser"], ["sent", "Sentences"], ["tutor", "Tutor"], ["grow", "Grow"], ["gram", "Grammar"], ["status", "Status"], ["hist", "History"]];
 $("#tabs").innerHTML = TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-selected="false">${t}</button>`).join("");
 function show(id) {
   TABS.forEach(([t]) => { $("#p-" + t).hidden = t !== id; $(`[data-tab="${t}"]`).setAttribute("aria-selected", t === id); });
   history.replaceState(null, "", "#" + id);
   if (id === "grow") loadBatches();
   if (id === "hist") loadHistory();
+  if (id === "status") loadStatus();
 }
 window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (TABS.some(([t]) => t === id)) show(id); });
 $("#tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); };
@@ -271,7 +282,7 @@ $("#tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) sho
   if (SERVED) {
     try { const h = await api("/api/health"); ONLINE = true;
       $("#status").innerHTML = `<b>Connected</b> to the UTP app · model: ${esc(h.model)}`; $("#model-name").textContent = h.model;
-      loadDrafts(true); if (!$("#p-hist").hidden) loadHistory();
+      loadDrafts(true); if (!$("#p-hist").hidden) loadHistory(); if (!$("#p-status").hidden) loadStatus();
     } catch (e) { $("#status").textContent = "The UTP app did not answer; the dictionary and grammar still work."; }
   } else $("#status").textContent = "Opened from a file: the dictionary and grammar work here. Open it through the UTP app for the word builder, glosser, sentences, tutor and growing the dictionary.";
 })();
@@ -449,6 +460,56 @@ $("#h-out").onclick = async e => {
   setTimeout(loadHistory, 1500);
 };
 $("#h-refresh").onclick = loadHistory;
+
+/* ---------- status: where the language stands, its checks, and the one next step ---------- */
+const MARK = {done: "ok", open: "no", skipped: "", own: ""};
+function go(action) {
+  if (!action) return;
+  if (action.tab) return show(action.tab);
+  if (action.workshop) { try { if (window.parent && window.parent.openWorkshop) return window.parent.openWorkshop(DATA.id, action.workshop); } catch (e) { }
+    return alert("Open the Workshop from the UTP app: Workshop, next to the language on the left."); }
+  if (action.command) alert("In a terminal, in the UTP folder:\n\npython utp/utp.py " + action.command.replace(/^utp.py /, ""));
+}
+const word = w => `<span class="w">${esc(w.form)}</span>${sayBtn(w.form)} <span class="tag">${esc(w.gloss)}</span>`;
+let STATUS_DATA = null;
+async function loadStatus() {
+  if (!ONLINE) return needsApp($("#st-next"), "Status");
+  $("#st-next").innerHTML = '<p class="tag">Checking the language…</p>';
+  let r;
+  try { r = STATUS_DATA = await api(`/api/status?language=${encodeURIComponent(DATA.id)}&limit=15`); }
+  catch (e) { $("#st-next").innerHTML = `<p class="tag">${esc(e.message)}</p>`; return; }
+  const a = r.next.action || {};
+  $("#st-next").innerHTML = `<div class="tag">Next step</div><h2 style="margin:0">${esc(r.next.do)}</h2><p class="muted" style="margin:0">${esc(r.next.why)}</p>
+    <div class="row">${a.label ? `<button class="primary" data-go="next">${esc(a.label)}</button>` : ""}</div>
+    ${r.also.length ? `<details><summary class="tag">Then (${r.also.length})</summary><ul>${r.also.map((x, i) => `<li>${esc(x.do)} <span class="tag">(${esc(x.why)})</span> <button data-go="${i}">${esc((x.action || {}).label || "Go")}</button></li>`).join("")}</ul></details>` : ""}`;
+  $("#st-steps").innerHTML = `<div class="table-wrap"><table><tbody>${r.steps.map((s, i) => `<tr><td class="tag">${i + 1}</td><td><b>${esc(s.title)}</b></td>
+    <td><span class="pill ${MARK[s.state]}">${esc(s.state)}</span></td><td>${esc(s.summary)}</td>
+    <td>${s.action && s.action.label ? `<button data-step="${i}">${esc(s.action.label)}</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+  const q = r.health.quality, section = (title, n, body, open) => `<details ${open ? "open" : ""}><summary><b>${esc(title)}</b> <span class="pill ${n ? "no" : "ok"}">${n}</span></summary>${body}</details>`;
+  $("#st-checks").innerHTML = `<p class="tag">${q.words.toLocaleString()} words checked · dictionary errors: <b>${r.health.errors ?? "?"}</b> · ${q.with_neighbour_share}% of words have a one-sound neighbour (normal) · recorded: ${q.synonyms} synonym, ${q.antonyms} antonym and ${q.reviewed || 0} reviewed pairs</p>
+    ${section("Words that sound the same", q.homophone_count, q.homophones.map(g => `<div class="row">${g.map(word).join(" · ")}</div>`).join("") || '<p class="tag">None.</p>', q.homophone_count)}
+    ${section("Spellings used twice", q.same_spelling_count, q.same_spelling.map(g => `<div class="row">${g.map(word).join(" · ")}</div>`).join("") || '<p class="tag">None.</p>', q.same_spelling_count)}
+    ${section("Meanings listed twice", q.same_meaning_count, q.same_meaning.map((g, i) => `<div class="row">${g.map(word).join(" · ")} <button data-syn="${i}">Mark as synonyms</button></div>`).join("") || '<p class="tag">None.</p>', q.same_meaning_count && q.same_meaning_count < 10)}
+    ${section("Confusable pairs: same field and part of speech, one sound apart", q.confusable_count, `<p class="tag">Shortest words first${q.confusable_count > q.confusable.length ? `; the first ${q.confusable.length} of ${q.confusable_count}` : ""}. Change one form (Grow, or edit the language's files), or keep both.</p>` +
+      q.confusable.map((pr, i) => `<div class="row">${word(pr[0])} — ${word(pr[1])} <span class="tag">${esc(pr[0].field)}, ${esc(pr[0].pos)}</span> <button data-ok="${i}">Reviewed: keep both</button></div>`).join(""), false)}
+    ${section("Record a pair", 0, `<div class="row"><input id="rel-a" placeholder="key of one word" aria-label="First word key"><select id="rel-kind"><option value="synonym">synonym</option><option value="antonym">antonym</option></select><input id="rel-b" placeholder="key of the other" aria-label="Second word key"><button id="rel-go">Record</button><span class="tag" id="rel-msg"></span></div>
+      <p class="tag">Keys are in the Dictionary tab. Synonyms are no longer reported as meanings listed twice; antonyms are kept with each other.</p>` +
+      (q.relations.length ? `<ul>${q.relations.map(x => `<li><span class="mono">${esc(x.a)}</span> ${esc(x.relation)} <span class="mono">${esc(x.b)}</span> <span class="tag">${esc(x.added || "")}</span></li>`).join("")}</ul>` : ""), false)}`;
+}
+async function relate(a, b, relation, msgEl) {
+  try { await api("/api/relations", {language: DATA.id, a, b, relation}); if (msgEl) msgEl.textContent = "Recorded."; loadStatus(); }
+  catch (e) { (msgEl || {}).textContent = e.message; if (!msgEl) alert(e.message); }
+}
+$("#p-status").addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go === "next" ? STATUS_DATA.next.action : STATUS_DATA.also[+g.dataset.go].action);
+  const st = e.target.closest("[data-step]"); if (st) return go(STATUS_DATA.steps[+st.dataset.step].action);
+  const syn = e.target.closest("[data-syn]");
+  if (syn) { const grp = STATUS_DATA.health.quality.same_meaning[+syn.dataset.syn]; return grp.slice(1).reduce((p, w) => p.then(() => relate(grp[0].key, w.key, "synonym")), Promise.resolve()); }
+  const ok = e.target.closest("[data-ok]");
+  if (ok) { const pr = STATUS_DATA.health.quality.confusable[+ok.dataset.ok]; return relate(pr[0].key, pr[1].key, "reviewed"); }
+  if (e.target.id === "rel-go") relate($("#rel-a").value.trim(), $("#rel-b").value.trim(), $("#rel-kind").value, $("#rel-msg"));
+});
+$("#st-refresh").onclick = loadStatus;
 
 /* ---------- tutor ---------- */
 let HISTORY = [];

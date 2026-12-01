@@ -98,6 +98,21 @@ and the sources it rests on, by passage id. Nothing joins the dictionary until y
 - No meaning twice, no spelling twice in a branch, no two words that sound the same.
 - A course sentence must be rendered by the grammar and read back to the same meaning.
 
+And, for review rather than refusal (`utp/core/quality.py`, by sound, from the language's own reading):
+
+- Two words in the same field and part of speech one sound apart, which context cannot tell apart (two body parts,
+  eleven and hundred). One-sound pairs elsewhere are normal in every language. Change one form, or mark the pair
+  reviewed. Opposites that sound alike stay listed: they are the worst case.
+- Two keys with the same meaning, part of speech and register: remove one, or record them as synonyms.
+- Synonyms, antonyms and reviewed pairs are kept in the language's `relations.csv`.
+
+## Check in
+
+`utp.py status <language>`, or the Lab's **Status** tab, shows where a language stands on the seven steps (done,
+open, skipped, or done with its own tools as Vulcan's are), its checks, and **one next step**: first anything broken,
+then model answers waiting for review, then the first open step of the method, then polish, then growth. Do that
+step, check in again.
+
 ## How every action runs (so nobody is left wondering)
 
 Every step above runs the same way, for every language, from the app or the Lab:
