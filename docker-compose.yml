@@ -19,6 +19,8 @@ services:
       UTP_TRUST_PROXY: "1"
       # 1 when the site is served over https (it should be): cookies are then sent only over https
       UTP_COOKIE_SECURE: ${UTP_COOKIE_SECURE:-1}
+      # speech: the kokoro service below. Kokoro elsewhere? Set UTP_KOKORO_URL in .env (this wins over Settings)
+      UTP_KOKORO_URL: ${UTP_KOKORO_URL:-http://kokoro:8880}
     volumes:
       - utp-data:/data          # accounts (users.db), settings and model keys (config.json): back this up
       - ./:/repo                # the repository checkout: languages, dictionaries, batches
@@ -29,6 +31,17 @@ services:
     extra_hosts:
       # a model server on the Docker host itself is http://host.docker.internal:11434/v1
       - "host.docker.internal:host-gateway"
+    depends_on:
+      - kokoro
+
+  # Kokoro-FastAPI: read-aloud for every language (UTP sends each language's own phonemes).
+  # Reached only by UTP, on this Docker network; no port is published. With an NVIDIA GPU, use
+  # ghcr.io/remsky/kokoro-fastapi-gpu instead. No speech wanted: remove this service and depends_on above.
+  kokoro:
+    image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
+    restart: unless-stopped
+    expose:
+      - "8880"
 
 volumes:
   utp-data:

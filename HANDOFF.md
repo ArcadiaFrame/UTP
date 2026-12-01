@@ -69,7 +69,9 @@ Give each form a syllable count. The ritual count by sevens may set the sacred f
 - The Classical sweet-rite forms in `sources/public/vulcanoid-species-bible.md` §14a: proposed only. **Do not add
   them without Arcadia's approval.**
 - The Literary level still needs its units on Surak's Teachings; the Academy level needs planning.
-- Arcadia learns by reading the spelling and working out the sound. Audio is his to build later; do not start it.
+- Arcadia learns by reading the spelling and working out the sound. **Audio was started on 1 Dec at his request:**
+  speaker buttons in Labs and courses, "Say it" on selected text, all through Kokoro from each language's IPA
+  reading (`/api/say`, `utp/app/ui/speak.js`). Stress is still the first-syllable placeholder in `pack.json`.
 
 ## Next work, in order
 

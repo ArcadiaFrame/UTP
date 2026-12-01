@@ -132,6 +132,8 @@ class Mock(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         CALLS.append(("POST", self.path, dict(self.headers), body))
+        if self.path == "/dev/generate_from_phonemes":                    # Kokoro-FastAPI
+            return self._send(b"RIFF\x24\x00\x00\x00WAVEmock:" + body["phonemes"].encode("utf-8"), "audio/wav")
         if self.path == "/v1/messages":                                   # Anthropic
             text = reply_for(body.get("system", "") + json.dumps(body["messages"]))
             if body.get("stream"):
@@ -328,6 +330,31 @@ def main():
           "server: app page served; Lab pages get the tutor panel and know their language")
     tree = json.loads(get("/api/tree?path=languages/testlang"))
     check(any(e["name"] == "batches" for e in tree["entries"]), "server: file tree")
+
+    # read-aloud: the language's own reading goes to Kokoro as phonemes; the sound is cached
+    from utp.core import config as C
+    C.update({"speech": {"url": base}})
+    said = urllib.parse.quote("Dif-tor heh smusma")
+
+    def say(p):
+        with urllib.request.urlopen(app + p) as r:
+            return r.headers.get("Content-Type"), r.read()
+    ctype, wav = say(f"/api/say?language=vulcan&text={said}")
+    sent = [c for c in CALLS if c[1] == "/dev/generate_from_phonemes"]
+    _, again = say(f"/api/say?language=vulcan&text={said}")
+    check(ctype == "audio/wav" and wav.startswith(b"RIFF") and "ˈdif ˈtor" in wav.decode("utf-8", "replace")
+          and sent[-1][3]["voice"] == "bm_george" and again == wav
+          and len([c for c in CALLS if c[1] == "/dev/generate_from_phonemes"]) == len(sent),
+          "speech: /api/say sends Vulcan's IPA reading to Kokoro with its voice; the second time comes from the cache")
+    C.update({"speech": {"url": "http://127.0.0.1:9"}})
+    try:
+        say(f"/api/say?language=vulcan&text={urllib.parse.quote('T’nar ruhm')}")
+        down = None
+    except urllib.error.HTTPError as e:
+        down = (e.code, json.loads(e.read())["error"])
+    page = get("/files/languages/testlang/lab/index.html")
+    check(down and down[0] == 502 and "Kokoro is not answering" in down[1] and "/ui/speak.js" in page and 'class="say"' in page,
+          f"speech: Kokoro off gives a clear message {down}; Lab pages get speak.js and speaker buttons")
     chat = events(post("/api/chat", {"language": "testlang", "mode": "tutor", "messages": [{"role": "user", "content": "water?"}]}))
     sys_prompt = [c for c in CALLS if c[1] == "/v1/messages"][-1][3]["system"]
     check("".join(e.get("text", "") for e in chat) == "Hello from the mock model." and chat[-1].get("done")

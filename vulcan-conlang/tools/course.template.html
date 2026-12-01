@@ -143,6 +143,8 @@ tr.unseen td { color: var(--muted); }
 /* reading aid */
 .reading { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .rd { display: inline-grid; gap: 1px; }
+.say { display: none; align-items: center; justify-content: center; border: 1px solid var(--line, #8884); background: transparent; border-radius: 6px; padding: 0 5px; margin-left: 4px; font-size: 13px; line-height: 1.5; cursor: pointer; vertical-align: middle; }
+.say:hover { background: var(--line, #8882); }
 .rd .syl { font-size: 15px; letter-spacing: 0.01em; }
 .rd .syl b { color: var(--vulcan); font-weight: 600; }
 .rd .ipa { font-family: var(--mono); font-size: 12px; color: var(--muted); }
@@ -329,7 +331,8 @@ function renderSoundKey() {
 function soundRow(k) { const s = SOUNDS[k]; return `<tr><td class="vword">${esc(s.name)}</td><td>${esc(s.en)}</td><td>${esc(s.ja)}</td><td>${esc(s.other)}${s.how ? `<br><span class="tag">${esc(s.how)}</span>` : ""}</td></tr>`; }
 
 function readingHtml(read) {
-  return `<div class="reading">${read.map(w => `<span class="rd"><span class="syl">${w.parts.map(p => esc(p.join) + (p.st ? `<b>${esc(p.s)}</b>` : esc(p.s))).join("")}</span><span class="ipa">/${esc(w.ipa)}/</span></span>`).join("")}</div>`;
+  const said = read.map(w => w.w).join(" ");
+  return `<div class="reading">${read.map(w => `<span class="rd"><span class="syl">${w.parts.map(p => esc(p.join) + (p.st ? `<b>${esc(p.s)}</b>` : esc(p.s))).join("")}</span><span class="ipa">/${esc(w.ipa)}/</span></span>`).join("")}<button class="say" data-say="${esc(said)}" title="Hear it" aria-label="Hear it">&#128264;</button></div>`;
 }
 function soundChips(read, scope) {
   const feats = [...new Set(read.flatMap(w => w.f))].filter(f => SOUNDS[f]);

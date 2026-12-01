@@ -82,6 +82,8 @@ th { position: sticky; top: 0; background: var(--sunk); font-size: 12px; text-tr
 tr.click { cursor: pointer; } tr.click:hover td { background: var(--accent-tint); }
 tr.rejected td { color: var(--muted); }
 .w { font: 500 17px/1.3 var(--display); }
+.say { display: none; align-items: center; justify-content: center; border: 1px solid var(--line, #8884); background: transparent; border-radius: 6px; padding: 0 5px; margin-left: 4px; font-size: 13px; line-height: 1.5; cursor: pointer; vertical-align: middle; }
+.say:hover { background: var(--line, #8882); }
 .mono { font-family: var(--mono); font-size: 13px; }
 .pill { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 0 8px; border-radius: 999px; border: 1px solid currentColor; color: var(--muted); }
 .pill.ok { color: var(--good); } .pill.no { color: var(--bad); }
@@ -270,13 +272,13 @@ function renderDict() {
     (!q || (e.f[br] || "").toLowerCase().includes(q) || e.g.toLowerCase().includes(q) || e.k.includes(q)));
   hits.sort((a, b) => q ? ((b.f[br] || "").toLowerCase() === q) - ((a.f[br] || "").toLowerCase() === q) || (a.g.toLowerCase() === q ? -1 : b.g.toLowerCase() === q ? 1 : 0) : 0);
   $("#dict").innerHTML = `<thead><tr><th>Word</th><th>Meaning</th><th>Part</th><th>Era</th><th>Built from</th></tr></thead><tbody>${
-    hits.slice(0, 300).map(e => `<tr class="click" data-k="${esc(e.k)}"><td class="w">${esc(e.f[br] || "–")}</td><td>${esc(e.g)}</td><td class="tag">${esc(e.p)}</td><td class="tag">${esc(e.e)}</td><td class="mono">${esc(e.parts)}</td></tr>`).join("")}</tbody>`;
+    hits.slice(0, 300).map(e => `<tr class="click" data-k="${esc(e.k)}"><td class="w">${esc(e.f[br] || "–")}${br === DATA.std && e.f[br] ? `<button class="say" data-say="${esc(e.f[br])}" title="Hear it" aria-label="Hear it">&#128264;</button>` : ""}</td><td>${esc(e.g)}</td><td class="tag">${esc(e.p)}</td><td class="tag">${esc(e.e)}</td><td class="mono">${esc(e.parts)}</td></tr>`).join("")}</tbody>`;
   $("#dict-count").textContent = `${hits.length.toLocaleString()} found${hits.length > 300 ? ", first 300 shown" : ""}.`;
 }
 function partsHtml(p) { return esc(p).replace(/\{([^}]+)\}/g, (m, k) => byKey[k] ? `<a href="#dict" data-k="${esc(k)}">${esc(byKey[k].f[DATA.std] || k)}</a> <span class="tag">(${esc(byKey[k].g)})</span>` : m); }
 function detail(k) {
   const e = byKey[k]; if (!e) return;
-  $("#detail").innerHTML = `<div class="w" style="font-size:26px">${esc(e.f[DATA.std])}</div><div>${esc(e.g)}</div>
+  $("#detail").innerHTML = `<div class="w" style="font-size:26px">${esc(e.f[DATA.std])}<button class="say" data-say="${esc(e.f[DATA.std])}" title="Hear it" aria-label="Hear it">&#128264;</button></div><div>${esc(e.g)}</div>
     <div class="tag">${esc([e.p, e.fd, e.e, e.rg].filter(Boolean).join(" · "))}</div>
     ${e.r ? `<div class="mono">/${esc(e.r)}/</div>` : ""}
     <table>${DATA.branches.map(b => `<tr><td class="tag">${esc(DATA.labels[b] || b)}</td><td class="w">${esc(e.f[b] || "–")}</td></tr>`).join("")}</table>

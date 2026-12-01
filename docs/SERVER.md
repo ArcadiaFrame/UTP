@@ -114,6 +114,15 @@ The volume is named after the folder that holds `docker-compose.yml`; `docker vo
 `config.json` holds API keys, so keep backups private. For the languages, commit and push the checkout:
 `git status` shows what linguists changed.
 
+## Speech (Kokoro)
+
+`docker-compose.yml` also starts Kokoro-FastAPI (`ghcr.io/remsky/kokoro-fastapi-cpu`). UTP reaches it at
+`http://kokoro:8880` on the Docker network; no port is published. Every role can use the speaker buttons and
+"Say it". Each word is spoken from the language's own reading (IPA) and kept in `/data/audio-cache` (the last
+500), so a word heard once plays again quickly. With Kokoro on another machine, set
+`UTP_KOKORO_URL=http://192.168.1.20:8880` in `.env` and remove the `kokoro` service. With an NVIDIA GPU, use the
+`kokoro-fastapi-gpu` image instead.
+
 ## Reaching a model server
 
 The app talks to models from inside the container, so `localhost` there means the container itself, not your

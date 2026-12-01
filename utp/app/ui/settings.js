@@ -70,7 +70,7 @@ async function renderSettings() {
         <div class="row"><button class="primary" data-lb-save>Save</button><span class="result" id="lb-result"></span></div></div>
     </section>
     <section>
-      <div><h2>Speech</h2><p class="lead">Kokoro-FastAPI, for hearing words in the tutor and <span class="mono">utp.py say</span>. Optional.</p></div>
+      <div><h2>Speech</h2><p class="lead">Kokoro-FastAPI reads words aloud: the speaker buttons in Labs and courses, "Say it" on any text you select in a language's page, the terminal tutor and <span class="mono">utp.py say</span>. Each language is spoken from its own reading (IPA), not English spelling. Run it with <span class="mono">docker run -d -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu</span>, or give the address of the machine that runs it. Optional.</p></div>
       <div class="form"><div class="grid2">
         <label>Kokoro address <input id="sp-url" value="${esc(SET.speech.url)}"></label>
         <label>Voice (blank: each language's own) <input id="sp-voice" value="${esc(SET.speech.voice || "")}" placeholder="bm_george"></label></div>

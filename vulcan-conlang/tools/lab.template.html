@@ -137,6 +137,8 @@ textarea.json { width: 100%; min-height: 160px; font-size: 12px; }
 .chart svg { width: 100%; height: auto; display: block; }
 .chart .caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 .form-cell { font-family: var(--mono); }
+.say { display: none; align-items: center; justify-content: center; border: 1px solid var(--line, #8884); background: transparent; border-radius: 6px; padding: 0 5px; margin-left: 4px; font-size: 13px; line-height: 1.5; cursor: pointer; vertical-align: middle; }
+.say:hover { background: var(--line, #8882); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; scroll-margin-top: 16px; }
 .card p { margin: 0; font-size: 14px; }
@@ -691,7 +693,7 @@ function renderLexicon() {
   const rows = LEX.filter(e => (!ff || e.field === ff) && (!fp || e.pos === fp) && (!fs || e.status === fs) &&
     (!q || [e.vulcan, e.romulan, e.ceremonial, e.proto, e.gloss].join(" ").toLowerCase().includes(q)));
   $("#lex-table").innerHTML = `<thead><tr><th>Standard</th><th>Sounds</th><th>Meaning</th><th>Part of speech</th><th>Ceremonial</th><th>Romulan</th><th>Proto</th><th>Origin</th><th>Notes</th></tr></thead><tbody>${
-    rows.map(e => `<tr><td class="form-cell"><strong>${esc(e.vulcan || "—")}</strong></td><td class="form-cell tag">${e.ipa ? "/" + esc(e.ipa) + "/" : ""}</td><td>${esc(e.gloss)}</td><td class="tag">${esc(e.pos)}<br>${esc(e.field)}</td><td class="form-cell" style="color:var(--cer)">${esc(e.ceremonial)}</td><td class="form-cell" style="color:var(--romulan)">${esc(e.romulan)}</td><td class="form-cell tag">${e.proto ? "*" + esc(e.proto) : esc(e.parts)}</td><td><span class="chip-s">${esc(STATUS_LABEL[e.status] || e.status)}</span>${e.source ? `<br><span class="tag">${esc(e.source)}</span>` : ""}</td><td class="tag">${esc(e.exception || e.notes)}</td></tr>`).join("")
+    rows.map(e => `<tr><td class="form-cell"><strong>${esc(e.vulcan || "—")}</strong>${e.vulcan ? `<button class="say" data-say="${esc(e.vulcan)}" title="Hear it" aria-label="Hear it">&#128264;</button>` : ""}</td><td class="form-cell tag">${e.ipa ? "/" + esc(e.ipa) + "/" : ""}</td><td>${esc(e.gloss)}</td><td class="tag">${esc(e.pos)}<br>${esc(e.field)}</td><td class="form-cell" style="color:var(--cer)">${esc(e.ceremonial)}</td><td class="form-cell" style="color:var(--romulan)">${esc(e.romulan)}</td><td class="form-cell tag">${e.proto ? "*" + esc(e.proto) : esc(e.parts)}</td><td><span class="chip-s">${esc(STATUS_LABEL[e.status] || e.status)}</span>${e.source ? `<br><span class="tag">${esc(e.source)}</span>` : ""}</td><td class="tag">${esc(e.exception || e.notes)}</td></tr>`).join("")
   }</tbody>`;
 }
 ["#lq", "#lf-field", "#lf-pos", "#lf-status"].forEach(sel => $(sel).addEventListener("input", renderLexicon));
@@ -823,7 +825,7 @@ function renderPhrasebook() {
   const rows = PB.map(p => {
     const keep = LANG; setLang(p.lang || "v"); const bad = phraseKnown(p.vulcan); setLang(keep); if (!bad.length) ok++;
     const head = p.category !== cat ? `<tr><th colspan="3">${esc(p.category)}</th></tr>` : ""; cat = p.category;
-    return head + `<tr data-pb="${esc(p.vulcan)}" data-lang="${esc(p.lang || "v")}" style="cursor:pointer"><td class="form-cell">${esc(p.vulcan)}</td><td>${esc(p.english)}</td><td class="muted">${bad.length ? `<span class="err">missing: ${esc(bad.join(", "))}</span>` : esc(p.notes || "")}</td></tr>`;
+    return head + `<tr data-pb="${esc(p.vulcan)}" data-lang="${esc(p.lang || "v")}" style="cursor:pointer"><td class="form-cell">${esc(p.vulcan)}${(p.lang || "v") === "v" ? `<button class="say" data-say="${esc(p.vulcan)}" title="Hear it" aria-label="Hear it">&#128264;</button>` : ""}</td><td>${esc(p.english)}</td><td class="muted">${bad.length ? `<span class="err">missing: ${esc(bad.join(", "))}</span>` : esc(p.notes || "")}</td></tr>`;
   }).join("");
   $("#pb-summary").innerHTML = `<span><strong>${ok}</strong> of <strong>${PB.length}</strong> phrases fully understood</span>`;
   $("#pb-out").innerHTML = `<thead><tr><th>Phrase</th><th>English</th><th>Note</th></tr></thead><tbody>${rows}</tbody>`;
