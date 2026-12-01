@@ -59,23 +59,23 @@ def dictionaries(rows):
     head = ("Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. "
             "Each entry: form, part of speech, meaning (era; register if not everyday; source type; parts if built).\n\n")
     (OUT / "dictionary-vulcan-english.md").write_text(
-        "# Vulcan–English dictionary\n\n" + head + by_letter(vul, lambda r: r["vulcan"].lstrip("'-"), lambda r: entry_line(r, "vulcan")) + "\n")
+        "# Vulcan–English dictionary\n\n" + head + by_letter(vul, lambda r: r["vulcan"].lstrip("'-"), lambda r: entry_line(r, "vulcan")) + "\n", encoding="utf-8")
     (OUT / "dictionary-english-vulcan.md").write_text(
         "# English–Vulcan dictionary\n\n" + head + by_letter(
             eng, lambda r: r["gloss"].lstrip("(-'"),
             lambda r: f"{r['gloss']} — **{r['vulcan']}** *{r['pos']}* ({r['era']}"
-                      + (f"; {r['register']}" if r['register'] != 'everyday' else "") + ")") + "\n")
+                      + (f"; {r['register']}" if r['register'] != 'everyday' else "") + ")") + "\n", encoding="utf-8")
     (OUT / "dictionary-romulan.md").write_text(
         "# Romulan dictionary (Romulan-only words)\n\n"
         "Every Vulcan entry also has an inherited Romulan form, shown in the Vulcan–English dictionary. "
         "These are the words coined or attested in Romulan after the Sundering.\n\n"
-        + by_letter(rom, lambda r: r["romulan"].lstrip("'-"), lambda r: entry_line(r, "romulan")) + "\n")
+        + by_letter(rom, lambda r: r["romulan"].lstrip("'-"), lambda r: entry_line(r, "romulan")) + "\n", encoding="utf-8")
     return len(vul), len(rom)
 
 
 def phrasebook(rows):
     fv, fr = form_map(rows), form_map(rows, "r")
-    pb = list(csv.DictReader(open(ROOT / "corpus" / "phrasebook.csv", newline="")))
+    pb = list(csv.DictReader(open(ROOT / "corpus" / "phrasebook.csv", newline="", encoding="utf-8")))
     out, cat = ["# Phrasebook\n", "Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it always matches the dictionary.\n"], None
     for p in pb:
         text = render(p["template"], fv) if p.get("template") else p["vulcan"]
@@ -87,7 +87,7 @@ def phrasebook(rows):
             cat = p["category"]
             out.append(f"\n## {cat}\n\n| {'Romulan' if p.get('lang') == 'r' else 'Vulcan'} | English | Note |\n|---|---|---|")
         out.append(f"| {text} | {p['english']} | {render(p['notes'], fv, sentence_case=False)} |")
-    (OUT / "phrasebook.md").write_text("\n".join(out) + "\n")
+    (OUT / "phrasebook.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     return len(pb)
 
 
@@ -97,12 +97,12 @@ def main():
     forms = form_map(rows)
     bad = []
     for src in sorted((ROOT / "docs_src").glob("*.md")):
-        text = src.read_text().replace("@STATS@", stats(rows))
+        text = src.read_text(encoding="utf-8").replace("@STATS@", stats(rows))
         done = render(text, forms, sentence_case=False)
         # an italic example that is a whole sentence starts with a capital
         done = re.sub(r"\*([a-z])([^*\n]*[.?!])\*", lambda m: "*" + m.group(1).upper() + m.group(2) + "*", done)
         bad += [f"{src.name}: {m}" for m in re.findall(r"\?[\w'-]+", done) if m[1:] not in forms and "?" + m[1:] == m]
-        (OUT / src.name).write_text(done)
+        (OUT / src.name).write_text(done, encoding="utf-8")
     nv, nr = dictionaries(rows)
     npb = phrasebook(rows)
     unresolved = [b for b in bad if re.search(r"\?[a-z]", b)]

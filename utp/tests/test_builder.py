@@ -54,10 +54,10 @@ def main():
     Builder(Pack(work)).build()
     check(digest() == first, "fresh build is byte-identical (deterministic)")
 
-    before = {r["key"]: r for r in csv.DictReader(open(lex, newline=""))}
+    before = {r["key"]: r for r in csv.DictReader(open(lex, newline="", encoding="utf-8"))}
     (work / "meanings.csv").write_text("key,gloss,pos,field,era,kind,parts\n"
                                        "sky-spirit,spirit of the sky,noun,religion-and-belief,Ancient,root,\n"
-                                       "star-road,road of stars,noun,the-physical-world,Middle,compound,{star}-{road}\n")
+                                       "star-road,road of stars,noun,the-physical-world,Middle,compound,{star}-{road}\n", encoding="utf-8")
     rows, errors, _ = Builder(Pack(work)).build()
     after = {r["key"]: r for r in rows}
     moved = [k for k in before if (before[k]["east"], before[k]["id"]) != (after[k]["east"], after[k]["id"])]
@@ -80,7 +80,7 @@ def main():
     check(all(len(v) == 1 for v in gloss.values()) and all(len(v) == 1 for v in spell.values() if v != [""]),
           "no meaning and no spelling listed twice")
 
-    era = {e["id"]: e["rank"] for e in json.loads((work / "pack.json").read_text())["eras"]}
+    era = {e["id"]: e["rank"] for e in json.loads((work / "pack.json").read_text(encoding="utf-8"))["eras"]}
     bad_era = [r["key"] for r in rows for k in re.findall(r"\{([^}]+)\}", r["parts"])
                if era[after[k]["era"]] > era[r["era"]]]
     unresolved = [r["key"] for r in rows if "?" in r["east"] or "?" in r["west"]]

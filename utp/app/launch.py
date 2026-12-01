@@ -98,18 +98,26 @@ def write_language_launchers(home, lang_id, label):
     repo_sh = f'"$(dirname "$0")/{rel}"' if inside else f'"{REPO}"'
     repo_bat = f"%~dp0{rel}" if inside else str(REPO)
     safe = "".join(ch for ch in label if ch.isalnum() or ch in " -_'") or lang_id
+    def write(path, text):                     # exactly these line endings, on every system
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
     cmd = home / f"Open {safe}.command"
-    cmd.write_text(f'#!/bin/bash\n# macOS: double-click to open the UTP app on {label}.\nREPO={repo_sh}\n'
-                   'PY="$(command -v python3 || command -v python)"\n'
-                   f'exec "$PY" "$REPO/utp/app/launch.py" --language {lang_id} "$@"\n')
+    write(cmd, f'#!/bin/bash\n# macOS: double-click to open the UTP app on {label}.\nREPO={repo_sh}\n'
+               'PY="$(command -v python3 || command -v python)"\n'
+               f'exec "$PY" "$REPO/utp/app/launch.py" --language {lang_id} "$@"\n')
     cmd.chmod(0o755)
-    (home / f"Open {safe}.bat").write_text(
-        f"@echo off\r\nrem Windows: double-click to open the UTP app on {label}.\r\ntitle UTP: {label}\r\n"
-        f'set "REPO={repo_bat}"\r\nwhere py >nul 2>nul\r\n'
-        f'if %errorlevel%==0 ( py -3 "%REPO%\\utp\\app\\launch.py" --language {lang_id} %* & goto :eof )\r\n'
-        f'python "%REPO%\\utp\\app\\launch.py" --language {lang_id} %*\r\n')
-    tpl = (HERE / "open_template.py").read_text().replace("__REPO__", str(REPO)).replace("__LANG__", lang_id)
-    (home / "open.py").write_text(tpl)
+    # "python" can be the Microsoft Store placeholder (it only prints "Python was not found"): check each one runs
+    write(home / f"Open {safe}.bat",
+          f"@echo off\r\nrem Windows: double-click to open the UTP app on {label}.\r\ntitle UTP: {label}\r\n"
+          f'set "REPO={repo_bat}"\r\nset PYTHONUTF8=1\r\n'
+          'py -3 -c "import sys" >nul 2>nul\r\n'
+          f'if %errorlevel%==0 ( py -3 "%REPO%\\utp\\app\\launch.py" --language {lang_id} %* & goto :eof )\r\n'
+          'python -c "import sys" >nul 2>nul\r\n'
+          f'if %errorlevel%==0 ( python "%REPO%\\utp\\app\\launch.py" --language {lang_id} %* & goto :eof )\r\n'
+          'echo UTP needs Python 3.8 or newer: https://www.python.org/downloads/ or  winget install Python.Python.3.12\r\n'
+          'pause\r\n')
+    tpl = (HERE / "open_template.py").read_text(encoding="utf-8").replace("__REPO__", str(REPO)).replace("__LANG__", lang_id)
+    (home / "open.py").write_text(tpl, encoding="utf-8")
     (home / "open.py").chmod(0o755)
     return [cmd, home / f"Open {safe}.bat", home / "open.py"]
 
@@ -126,7 +134,7 @@ def install_shortcuts():
                 continue
             folder.mkdir(parents=True, exist_ok=True)
             f = folder / "utp.desktop"
-            f.write_text(entry)
+            f.write_text(entry, encoding="utf-8")
             f.chmod(0o755)
             if shutil.which("gio"):
                 subprocess.run(["gio", "set", str(f), "metadata::trusted", "true"], capture_output=True)
@@ -141,9 +149,9 @@ def install_shortcuts():
             "<key>CFBundleName</key><string>UTP</string><key>CFBundleExecutable</key><string>UTP</string>"
             "<key>CFBundleIdentifier</key><string>io.github.arcadiaframe.utp.launcher</string>"
             "<key>CFBundlePackageType</key><string>APPL</string><key>CFBundleIconFile</key><string>icon.png</string>"
-            "</dict></plist>\n")
+            "</dict></plist>\n", encoding="utf-8")
         run = app / "Contents" / "MacOS" / "UTP"
-        run.write_text(f'#!/bin/bash\nexec "{py}" "{launcher}" "$@"\n')
+        run.write_text(f'#!/bin/bash\nexec "{py}" "{launcher}" "$@"\n', encoding="utf-8")
         run.chmod(0o755)
         if ICON.exists():
             shutil.copy(ICON, app / "Contents" / "Resources" / "icon.png")

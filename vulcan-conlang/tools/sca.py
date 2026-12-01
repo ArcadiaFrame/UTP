@@ -10,7 +10,7 @@ Classical laws, then its own 2240s smoothing). Replacements use $1-style groups.
 """
 import json, pathlib, re, sys
 
-RULES = json.loads((pathlib.Path(__file__).parent / "rules.json").read_text())
+RULES = json.loads((pathlib.Path(__file__).parent / "rules.json").read_text(encoding="utf-8"))
 BRANCHES = list(RULES["branches"])
 
 

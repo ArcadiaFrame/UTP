@@ -32,13 +32,13 @@ KINDS = {"word", "phrase", "name", "place", "title"}
 
 
 def method_rules():
-    m = re.search(r"^## For models\n(.*?)(?=^## |\Z)", METHOD.read_text(), re.S | re.M)
+    m = re.search(r"^## For models\n(.*?)(?=^## |\Z)", METHOD.read_text(encoding="utf-8"), re.S | re.M)
     return m.group(1).strip() if m else ""
 
 
 def question_bank():
     """The design questions from METHOD.md: [{id, question, angles}]."""
-    text = METHOD.read_text()
+    text = METHOD.read_text(encoding="utf-8")
     block = re.search(r"^## The design questions\n(.*?)(?=^## |\Z)", text, re.S | re.M).group(1)
     out = []
     for line in block.splitlines():
@@ -70,7 +70,7 @@ def read_attested(pack):
     p = attested_path(pack)
     if not p.exists():
         return []
-    with open(p, newline="") as f:
+    with open(p, newline="", encoding="utf-8") as f:
         return [{k: (r.get(k) or "") for k in ATTESTED} for r in csv.DictReader(f)]
 
 
@@ -78,7 +78,7 @@ def write_attested(pack, rows):
     p = attested_path(pack)
     p.parent.mkdir(parents=True, exist_ok=True)
     rows = sorted(rows, key=lambda r: (r["status"] == "rejected", r["kind"] != "word", _norm(r["form"])))
-    with open(p, "w", newline="") as f:
+    with open(p, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=ATTESTED, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
@@ -196,7 +196,7 @@ def decisions_path(pack):
 
 def read_decisions(pack):
     p = decisions_path(pack)
-    state = json.loads(p.read_text()) if p.exists() else {"questions": []}
+    state = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"questions": []}
     have = {q["id"] for q in state["questions"]}
     for b in question_bank():                 # every bank question is listed, drafted or not
         if b["id"] not in have:
@@ -209,7 +209,7 @@ def read_decisions(pack):
 def write_decisions(pack, state):
     p = decisions_path(pack)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n")
+    p.write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return p
 
 
@@ -319,7 +319,7 @@ def render_design(pack, state=None):
     """DESIGN.md: your own text stays; the decisions section below the marker is rewritten."""
     state = state or read_decisions(pack)
     p = pack.home / "DESIGN.md"
-    text = p.read_text() if p.exists() else f"# {pack.meta.get('language', pack.name)}: design notes\n"
+    text = p.read_text(encoding="utf-8") if p.exists() else f"# {pack.meta.get('language', pack.name)}: design notes\n"
     head = text.split(MARK)[0].rstrip() + "\n\n"
     done = [q for q in state["questions"] if q["status"] == "decided"]
     lines = [MARK, "", "## Decisions", ""]
@@ -338,7 +338,7 @@ def render_design(pack, state=None):
         if others:
             lines.append("\nConsidered and set aside: " + "; ".join(o["label"] for o in others) + ".")
         lines.append(f"\n<sub>{q['id']}, decided {q.get('decided', '')}</sub>\n")
-    p.write_text(head + "\n".join(lines).rstrip() + "\n")
+    p.write_text(head + "\n".join(lines).rstrip() + "\n", encoding="utf-8")
     return p
 
 
@@ -428,7 +428,7 @@ def _laws_file(pack):
 
 def propose_sounds(pack, model):
     """Ask for proto-forms and laws, run them, and save the proposal with its fit. Returns the proposal."""
-    current = json.loads(_laws_file(pack).read_text())
+    current = json.loads(_laws_file(pack).read_text(encoding="utf-8"))
     rows = [r for r in read_attested(pack) if r["status"] == "attested" and r["kind"] != "phrase"]
     decisions = [q for q in read_decisions(pack)["questions"] if q["status"] == "decided"]
     ans = model.chat_json(sounds_prompt(pack, current, rows, decisions))
@@ -454,13 +454,13 @@ def propose_sounds(pack, model):
             "fits": sum(r["ok"] for r in result), "total": len(result), "notes": str(ans.get("notes", ""))}
     p = proposal_path(pack)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(prop, indent=1, ensure_ascii=False) + "\n")
+    p.write_text(json.dumps(prop, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return prop
 
 
 def check_sounds(pack):
     """The current sound laws against every attested word that has a proto-form."""
-    laws = json.loads(_laws_file(pack).read_text())
+    laws = json.loads(_laws_file(pack).read_text(encoding="utf-8"))
     rows = [r for r in read_attested(pack) if r["status"] == "attested" and r["proto"]]
     return fit(laws, rows, pack.meta.get("phonotactics"))
 
@@ -478,11 +478,11 @@ def accept_sounds(pack, only_fitting=True, fresh=None):
     new proto-language cannot say are remade. Returns (words added, tests)."""
     if not pack.buildable:
         raise RuntimeError(f"{pack.id} keeps its own sound laws; change them with its own tools")
-    prop = json.loads(proposal_path(pack).read_text())
+    prop = json.loads(proposal_path(pack).read_text(encoding="utf-8"))
     laws, ok = prop["laws"], {(_norm(r["form"]), r["branch"]) for r in prop["fit"] if r["ok"]}
     words = [w for w in prop["words"] if w["proto"] and (not only_fitting or (_norm(w["form"]), w["branch"]) in ok)]
     laws["tests"] = [{"proto": w["proto"], w["branch"]: w["form"], "gloss": w.get("gloss") or w.get("kind", "")} for w in words]
-    _laws_file(pack).write_text(json.dumps(laws, indent=2, ensure_ascii=False) + "\n")
+    _laws_file(pack).write_text(json.dumps(laws, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     rows = read_attested(pack)
     by = {(_norm(w["form"]), w["branch"]): w for w in words}
     for r in rows:
@@ -509,7 +509,7 @@ def regenerate_roots(pack, laws, everything=False):
     lex = pack.dir / pack.meta["build"].get("out", "build") / "lexicon.csv"
     if not lex.exists():
         return 0
-    with open(lex, newline="") as f:
+    with open(lex, newline="", encoding="utf-8") as f:
         rd = csv.DictReader(f)
         fields, rows = rd.fieldnames, list(rd)
     n, policy = 0, pack.meta.get("phonotactics")
@@ -517,7 +517,7 @@ def regenerate_roots(pack, laws, everything=False):
         if r.get("status") == "generated" and r.get("proto") and (everything or legal(r["proto"], laws, policy)):
             r["proto"], r["status"] = "", ""
             n += 1
-    with open(lex, "w", newline="") as f:
+    with open(lex, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
@@ -528,8 +528,8 @@ def add_meanings(pack, entries):
     """Add or update rows in meanings.csv, widening its columns when a row needs a new one."""
     path = pack.dir / pack.meta["build"].get("meanings", "meanings.csv")
     rows, fields = [], ["key", "gloss", "pos", "field", "era", "kind", "parts", "notes"]
-    if path.exists() and path.read_text().strip():
-        with open(path, newline="") as f:
+    if path.exists() and path.read_text(encoding="utf-8").strip():
+        with open(path, newline="", encoding="utf-8") as f:
             rd = csv.DictReader(f)
             fields = list(rd.fieldnames)
             rows = list(rd)
@@ -543,7 +543,7 @@ def add_meanings(pack, entries):
         else:
             rows.append(e)
             by[e["key"]] = e
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)

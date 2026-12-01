@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def load_lex(path=None):
-    with open(path or ROOT / "lexicon" / "lexicon.csv", newline="") as f:
+    with open(path or ROOT / "lexicon" / "lexicon.csv", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 

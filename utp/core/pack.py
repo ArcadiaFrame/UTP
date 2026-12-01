@@ -41,10 +41,10 @@ class Pack:
                       if (base / str(name_or_dir) / "pack.json").exists()), PACKS / str(name_or_dir))
         self.dir = d.resolve()
         self.id = self.dir.name
-        self.meta = json.loads((self.dir / "pack.json").read_text())
+        self.meta = json.loads((self.dir / "pack.json").read_text(encoding="utf-8"))
         self.name = self.meta["name"]
         self.root = (self.dir / self.meta.get("root", ".")).resolve()
-        self.laws = SoundLaws(json.loads(self.path("sound_laws").read_text()))
+        self.laws = SoundLaws(json.loads(self.path("sound_laws").read_text(encoding="utf-8")))
         self.phonotactics = Phonotactics(self.laws.proto, self.meta.get("phonotactics"))
         self._helpers = {}
 
@@ -59,7 +59,7 @@ class Pack:
         return self._helpers[key]
 
     def rows(self, key="lexicon"):
-        with open(self.path(key), newline="") as f:
+        with open(self.path(key), newline="", encoding="utf-8") as f:
             return list(csv.DictReader(f))
 
     def deriver(self, rows=None):

@@ -181,7 +181,7 @@ def main():
     pub = M.public_config()
     chat = [c for c in pub["connections"] if c["id"] == pub["roles"]["chat"]][0]
     check(M.Model().provider == "anthropic" and chat["key_set"] is True and "sk-secret" not in json.dumps(pub)
-          and oct(os.stat(C.path()).st_mode)[-3:] == "600" and str(C.path()).startswith(str(TMP)),
+          and (os.name == "nt" or oct(os.stat(C.path()).st_mode)[-3:] == "600") and str(C.path()).startswith(str(TMP)),
           "settings file: provider and key saved (owner-only, in UTP_HOME), the key never shown")
     local = C.upsert_connection({"name": "Home box", "provider": "openai", "url": base + "/v1", "model": "mock-b"})
     C.update({"roles": {"build": local}})
@@ -193,7 +193,7 @@ def main():
     C.delete_connection(local)
     v1 = TMP / "home-v1"
     v1.mkdir()
-    (v1 / "config.json").write_text(json.dumps({"provider": "openai", "url": "http://x:1/v1", "model": "m1", "keys": {"openai": "k1"}}))
+    (v1 / "config.json").write_text(json.dumps({"provider": "openai", "url": "http://x:1/v1", "model": "m1", "keys": {"openai": "k1"}}), encoding="utf-8")
     os.environ["UTP_HOME"] = str(v1)
     old = C.load()
     os.environ["UTP_HOME"] = str(TMP / "home")
@@ -223,7 +223,7 @@ def main():
     rows_b = X.read_batch(path)
     for r in rows_b:
         r["approve"] = "yes" if r["key"] in ("star-river", "glimmerfrost") else r["approve"]
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=X.FIELDS)
         w.writeheader()
         w.writerows(rows_b)
@@ -240,7 +240,7 @@ def main():
     spath, n_added = X.add_sentences(Pack("testlang"), ok)
     from utp.core import learn
     learn.build_course(Pack("testlang"))
-    course = (home / "course" / "index.html").read_text()
+    course = (home / "course" / "index.html").read_text(encoding="utf-8")
     check(len(ok) == 2 and len(bad) == 1 and "unknown keys" in bad[0]["why"] and n_added == 2 and ok[0]["v"] in course,
           f"sentences: 2 rendered and read back ({ok[0]['v']}), 1 rejected, both in the course")
 
@@ -253,17 +253,17 @@ def main():
     wp = Pack("worklang")
     src = Sources(whome)
     note = TMP / "field-notes.md"
-    note.write_text("# Field notes\n\nIn the north they call ice kethra. The southern word for dawn is sora. A velan is a sled.")
+    note.write_text("# Field notes\n\nIn the north they call ice kethra. The southern word for dawn is sora. A velan is a sled.", encoding="utf-8")
     doc, n = src.own.add_file(note, "canon")
     again = src.own.add_file(note, "canon")
     (whome / "sources" / "public").mkdir(parents=True, exist_ok=True)
-    (whome / "sources" / "public" / "science-cold.md").write_text("# Cold\n\nIce forms when water freezes.")
+    (whome / "sources" / "public" / "science-cold.md").write_text("# Cold\n\nIce forms when water freezes.", encoding="utf-8")
     src.close()
     src = Sources(whome)
     hits = src.search("ice", k=5)
     check(doc == 1 and n == 1 and again == (1, 0) and {h["tier"] for h in hits} == {"canon", "science"}
           and src.passage("S1.1")["title"] == "field notes" and src.check_cites("S1.1 S7.7") == (["S1.1"], ["S7.7"])
-          and (whome / "sources" / "files" / "field-notes.md").exists() and "library.sqlite" in (whome / "sources" / ".gitignore").read_text(),
+          and (whome / "sources" / "files" / "field-notes.md").exists() and "library.sqlite" in (whome / "sources" / ".gitignore").read_text(encoding="utf-8"),
           "library: files indexed once, searchable across tiers, public/ indexed automatically, citations checked")
     src.close()
     added, rejected = W.audit(wp, model, log=lambda s: None)
@@ -278,7 +278,7 @@ def main():
           and q["options"][1]["invention"] and len(W.question_bank()) >= 10,
           "design: options drafted from METHOD.md's questions; invented citations dropped, uncited options marked invention")
     W.decide(wp, q["id"], "A", "the field notes say so")
-    design = (whome / "DESIGN.md").read_text()
+    design = (whome / "DESIGN.md").read_text(encoding="utf-8")
     src = Sources(whome)
     top = src.search("Ice people", k=3)
     src.close()
@@ -361,7 +361,7 @@ def main():
     post("/api/connections/delete", {"id": made["id"]}, origin)
     ws = TMP / "writing"
     ws.mkdir()
-    (ws / "notes.md").write_text("hello")
+    (ws / "notes.md").write_text("hello", encoding="utf-8")
     post("/api/settings", {"paths": {"workspaces": [{"name": "Writing", "path": str(ws)}]}}, origin)
     roots = [e["path"] for e in json.loads(get("/api/tree"))["entries"] if e["root"]]
     note = json.loads(get("/api/file?path=ws/writing/notes.md"))
@@ -463,7 +463,7 @@ lex = {r["key"]: r for r in Pack("vulcan").rows()}
 print(json.dumps({"added": added, "errs": len(errs), "star": lex.get("star-road", {}).get("vulcan"), "dawn": lex.get("dawnfrost", {}).get("vulcan"),
                   "status": [r["status"] for r in rows]}))
 '''
-    res = subprocess.run([sys.executable, "-c", code], cwd=copy, capture_output=True, text=True,
+    res = subprocess.run([sys.executable, "-c", code], cwd=copy, capture_output=True, text=True, encoding="utf-8",
                          env={**os.environ, "UTP_LANGUAGES": str(copy / "languages")})
     try:
         out = json.loads(res.stdout.strip().splitlines()[-1])

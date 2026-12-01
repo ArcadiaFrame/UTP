@@ -14,12 +14,12 @@ import lexicon as L  # noqa: E402
 
 
 def read_csv(name):
-    with open(ROOT / "corpus" / name, newline="") as f:
+    with open(ROOT / "corpus" / name, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
 def romulan_diphthong_share():
-    lines = [l for l in (ROOT / "corpus" / "duane_rombas_blocks.txt").read_text().splitlines()
+    lines = [l for l in (ROOT / "corpus" / "duane_rombas_blocks.txt").read_text(encoding="utf-8").splitlines()
              if l and not l.startswith("#")]
     toks = [t.strip("'-.,;! ").lower() for l in lines for t in l.split(":", 1)[1].split()]
     vowels = [t for t in toks if t and all(c in "aeiouy'" for c in t)]
@@ -41,7 +41,7 @@ def rendered(name):
 
 
 def read_lex():
-    with open(ROOT / "lexicon" / "lexicon.csv", newline="") as f:
+    with open(ROOT / "lexicon" / "lexicon.csv", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -83,14 +83,14 @@ data = {
     "gen": {"onset": L.ONSET_W, "medial": L.MED_W, "vowels": L.VOW_W, "finals": L.FIN_W,
             "harsh": sorted(L.HARSH), "soft": sorted(L.SOFT), "tones": L.FIELD_TONE,
             "shapes": L.SHAPES},
-    "rules": json.loads((ROOT / "tools" / "rules.json").read_text()),
+    "rules": json.loads((ROOT / "tools" / "rules.json").read_text(encoding="utf-8")),
     "romulanDiphthongShare": romulan_diphthong_share(),
     "built": datetime.date.today().strftime("%d %b %Y"),
 }
-page = (ROOT / "tools" / "lab.template.html").read_text().replace(
+page = (ROOT / "tools" / "lab.template.html").read_text(encoding="utf-8").replace(
     "__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 out = ROOT / "lab" / "vuhlkansu-lab.html"
 out.parent.mkdir(exist_ok=True)
-out.write_text(page)
+out.write_text(page, encoding="utf-8")
 print(f"wrote {out} ({len(page) // 1024} KB), {len(canon)} canon, {len(novel)} novel, "
       f"{len(romulan)} Romulan entries, {len(data['concepts'])} concepts, {len(data['idioms'])} idioms")

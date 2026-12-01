@@ -16,7 +16,7 @@ import os
 import pathlib
 import urllib.request
 
-VOCAB = set(json.loads((pathlib.Path(__file__).with_name("kokoro_vocab.json")).read_text())["symbols"])
+VOCAB = set(json.loads((pathlib.Path(__file__).with_name("kokoro_vocab.json")).read_text(encoding="utf-8"))["symbols"])
 # Kokoro's voices for the languages it speaks (Kokoro-82M v1.0); any other voice name can be passed
 LANGUAGE_VOICES = {"english": "af_heart", "british english": "bf_emma", "spanish": "ef_dora", "french": "ff_siwis",
                    "hindi": "hf_alpha", "italian": "if_sara", "japanese": "jf_alpha", "portuguese": "pf_dora",

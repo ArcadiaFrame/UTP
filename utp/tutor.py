@@ -39,7 +39,7 @@ def today():
 class Deck:
     def __init__(self, name):
         self.path = HOME / "progress" / f"{name}.json"
-        self.cards = json.loads(self.path.read_text()) if self.path.exists() else {}
+        self.cards = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
 
     def due(self, keys, n, new_limit):
         t = today().isoformat()
@@ -54,7 +54,7 @@ class Deck:
 
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.cards, indent=1))
+        self.path.write_text(json.dumps(self.cards, indent=1), encoding="utf-8")
 
 
 class Voice:

@@ -1,14 +1,15 @@
 {
   "name": "utp-desktop",
   "productName": "UTP",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "The UTP app in its own window: chat, languages, files, Labs and courses.",
-  "main": "main.js",
+  "main": "boot.js",
   "license": "Apache-2.0",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win --x64"
   },
   "devDependencies": {
     "electron": "^45.3.4",
@@ -18,12 +19,20 @@
     "appId": "io.github.arcadiaframe.utp",
     "productName": "UTP",
     "directories": { "output": "dist" },
-    "files": ["main.js", "preload.js", "package.json"],
+    "files": ["boot.js", "main.js", "preload.js", "icon.png", "package.json"],
     "extraResources": [
-      { "from": "..", "to": "repo", "filter": ["utp/**/*", "vulcan-conlang/**/*", "languages/**/*", "LICENSE", "NOTICE", "README.md", "!**/__pycache__/**", "!**/node_modules/**"] }
+      { "from": "..", "to": "repo", "filter": ["utp/**/*", "vulcan-conlang/**/*", "languages/**/*", "LICENSE", "NOTICE", "README.md", "!**/__pycache__/**", "!**/node_modules/**", "!**/sources/library.sqlite*", "!**/sources/files/**"] }
     ],
     "mac": { "category": "public.app-category.education" },
     "linux": { "target": ["AppImage"], "category": "Education" },
-    "win": { "target": ["nsis"] }
+    "win": { "target": ["nsis"], "icon": "icon.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "UTP",
+      "artifactName": "UTP-Setup-${version}.exe"
+    }
   }
 }

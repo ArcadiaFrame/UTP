@@ -24,7 +24,7 @@ def shape(segs):
 
 rows = []
 for name, layer_col in (("canon.csv", "maker_layer"), ("novel.csv", "tier")):
-    with open(ROOT / "corpus" / name, newline="") as f:
+    with open(ROOT / "corpus" / name, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             layer = r[layer_col] if name == "canon.csv" else "novels"
             if r.get("type") in ("name", "place"):
@@ -39,7 +39,7 @@ for name, layer_col in (("canon.csv", "maker_layer"), ("novel.csv", "tier")):
 # Drop English names that sit inside canon sentences (ENGLISH comes from phon.py).
 rows = [x for x in rows if x[2] not in ENGLISH]
 
-with open(OUT / "segments.csv", "w", newline="") as f:
+with open(OUT / "segments.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["entry", "layer", "word", "segments", "shape"])
     for eid, layer, word, segs in rows:
@@ -112,5 +112,5 @@ for l in layers:
     lg = sum(1 for s in segs if s in LONG)
     lines.append(f"| {l} | {100 * v / len(segs):.1f} | {100 * fr / len(segs):.1f} | {100 * lg / v:.1f} | {len(segs) / nwords:.1f} |")
 
-(OUT / "report.md").write_text("\n".join(lines) + "\n")
+(OUT / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))

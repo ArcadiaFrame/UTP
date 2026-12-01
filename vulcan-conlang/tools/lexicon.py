@@ -35,7 +35,7 @@ LEX = ROOT / "lexicon"
 P = RULES["proto"]
 UNITS = sorted(P["units"], key=len, reverse=True)
 VOW = set(P["vowels"])
-ENGLISH = set((LEX / "english_block.txt").read_text().split()) | {
+ENGLISH = set((LEX / "english_block.txt").read_text(encoding="utf-8").split()) | {
     "of", "to", "in", "it", "is", "be", "as", "at", "so", "we", "he", "by", "or", "on", "do", "if", "me", "my",
     "up", "an", "go", "no", "us", "am", "oh", "ok", "ma", "pa", "hi", "ha", "ah", "eh", "uh", "id", "ox", "ax"}
 def _reserved():
@@ -44,7 +44,7 @@ def _reserved():
     from phon import standardize, words as _words
     out = set()
     for name in ("canon.csv", "novel.csv"):
-        with open(ROOT / "corpus" / name, newline="") as f:
+        with open(ROOT / "corpus" / name, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 if r.get("type") in ("name", "place"):
                     continue
@@ -320,7 +320,7 @@ def read_existing():
     path = LEX / "lexicon.csv"
     if not path.exists():
         return {}
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         # a row without a proper id or key is a damaged line, never a word: skip it
         return {r["key"]: r for r in csv.DictReader(f) if r.get("id", "")[1:].isdigit() and r.get("key")}
 
@@ -333,7 +333,7 @@ def build():
     """Accepted words are frozen: a rebuild keeps every existing word's form and id,
     takes descriptive fields from meanings.csv, and generates only new meanings.
     An explicit proto in meanings.csv (a canon anchor) always wins."""
-    with open(LEX / "meanings.csv", newline="") as f:
+    with open(LEX / "meanings.csv", newline="", encoding="utf-8") as f:
         wants = list(csv.DictReader(f))
     existing = read_existing()
     next_id = max([int(r["id"][1:]) for r in existing.values()] + [0]) + 1
@@ -388,7 +388,7 @@ def build():
 
 
 def write(rows):
-    with open(LEX / "lexicon.csv", "w", newline="") as f:
+    with open(LEX / "lexicon.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS_OUT)
         w.writeheader()
         w.writerows(rows)
@@ -409,7 +409,7 @@ def report(rows, gen_log=None):
         tries = [a for _, _, a in gen_log]
         lines.append(f"Generator: {len(gen_log)} roots, {sum(tries)} candidates tried, "
                      f"{sum(tries) - len(gen_log)} rejected by the checks.")
-    (LEX / "check_report.md").write_text("\n".join(lines) + "\n")
+    (LEX / "check_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return errs
 
@@ -423,7 +423,7 @@ if __name__ == "__main__":
                 print(f"## {title}")
                 print("\n".join("- " + i for i in items))
         sys.exit(1 if report(rows, log) else 0)
-    with open(LEX / "lexicon.csv", newline="") as f:
+    with open(LEX / "lexicon.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     by_proto = {r["proto"] for r in rows if r["proto"]}
     KEY_PROTO.update({r["key"]: r["proto"] for r in rows if r["proto"]})   # compounds resolve {key} through this

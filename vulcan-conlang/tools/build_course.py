@@ -146,10 +146,10 @@ def item_id(template):
 
 
 def main():
-    with open(ROOT / "lexicon" / "lexicon.csv", newline="") as f:
+    with open(ROOT / "lexicon" / "lexicon.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     forms = form_map(rows)
-    plan = json.loads((ROOT / "corpus" / "course.json").read_text())
+    plan = json.loads((ROOT / "corpus" / "course.json").read_text(encoding="utf-8"))
     missing = []
 
     def check(t, where):
@@ -196,11 +196,11 @@ def main():
     data = {"levels": plan["levels"], "units": units_out, "stories": stories,
             "built": datetime.date.today().strftime("%d %b %Y"),
             "lexiconSize": len(rows)}
-    page = (ROOT / "tools" / "course.template.html").read_text().replace(
+    page = (ROOT / "tools" / "course.template.html").read_text(encoding="utf-8").replace(
         "__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     out = ROOT / "course" / "vuhlkansu-course.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(page)
+    out.write_text(page, encoding="utf-8")
     n = sum(len(u["items"]) for u in units_out)
     print(f"wrote {out} ({len(page) // 1024} KB): {len(units_out)} units, {n} items, {len(stories)} stories")
 

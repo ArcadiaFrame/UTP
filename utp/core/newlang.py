@@ -152,15 +152,15 @@ def create(name, language=None, order="SOV", branches=("standard",), eras=("Anci
     }
     for d in ("batches", "build", "docs", "lab", "course", "audit", "design", "sources/public"):
         (home / d).mkdir(parents=True, exist_ok=True)
-    (home / "batches" / ".gitkeep").write_text("")
-    (home / "sources" / "README.md").write_text(SOURCES_README.format(language=language, name=name))
-    (home / "sources" / ".gitignore").write_text("# the library and your files stay on this computer\nlibrary.sqlite*\nfiles/\n")
-    (home / "pack.json").write_text(json.dumps(pack, indent=2, ensure_ascii=False) + "\n")
-    (home / "sound_laws.json").write_text(json.dumps(laws, indent=2, ensure_ascii=False) + "\n")
-    (home / "meanings.csv").write_text("key,gloss,pos,field,era,kind,parts,notes\n")
+    (home / "batches" / ".gitkeep").write_text("", encoding="utf-8")
+    (home / "sources" / "README.md").write_text(SOURCES_README.format(language=language, name=name), encoding="utf-8")
+    (home / "sources" / ".gitignore").write_text("# the library and your files stay on this computer\nlibrary.sqlite*\nfiles/\n", encoding="utf-8")
+    (home / "pack.json").write_text(json.dumps(pack, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (home / "sound_laws.json").write_text(json.dumps(laws, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (home / "meanings.csv").write_text("key,gloss,pos,field,era,kind,parts,notes\n", encoding="utf-8")
     (home / "DESIGN.md").write_text(DESIGN.format(language=language, order=order, eras=", ".join(eras),
-                                                  branches=", ".join(branches)))
-    (home / "README.md").write_text(README.format(language=language, name=name))
+                                                  branches=", ".join(branches)), encoding="utf-8")
+    (home / "README.md").write_text(README.format(language=language, name=name), encoding="utf-8")
     from ..app.launch import write_language_launchers
     write_language_launchers(home, name, language)
     return home
@@ -174,7 +174,7 @@ def first_build(home):
     p = Pack(home)
     rows, errors, warnings = Builder(p).build()
     p = Pack(home)
-    (home / "docs" / "grammar-card.md").write_text(grammar_card(p))
+    (home / "docs" / "grammar-card.md").write_text(grammar_card(p), encoding="utf-8")
     learn.build_all(p)
     return rows, errors, warnings
 

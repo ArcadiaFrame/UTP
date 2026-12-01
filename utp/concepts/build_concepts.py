@@ -48,18 +48,18 @@ def slug(gloss):
 
 def main(cdir):
     cdir = pathlib.Path(cdir) / "concepticondata"
-    rows = [r for r in csv.DictReader(open(cdir / "concepticon.tsv", newline=""), delimiter="\t")
+    rows = [r for r in csv.DictReader(open(cdir / "concepticon.tsv", newline="", encoding="utf-8"), delimiter="\t")
             if not r["REPLACEMENT_ID"]]
     lists, core, basic, wold = Counter(), set(), set(), {}
     for p in sorted((cdir / "conceptlists").glob("*.tsv")):
-        ids = {r.get("CONCEPTICON_ID") for r in csv.DictReader(open(p, newline=""), delimiter="\t")} - {None, ""}
+        ids = {r.get("CONCEPTICON_ID") for r in csv.DictReader(open(p, newline="", encoding="utf-8"), delimiter="\t")} - {None, ""}
         lists.update(ids)
         if CORE_LISTS.match(p.name):
             core |= ids
         if p.name in BASIC_LISTS:
             basic |= ids
         if p.name == "Haspelmath-2009-1460.tsv":
-            for r in csv.DictReader(open(p, newline=""), delimiter="\t"):
+            for r in csv.DictReader(open(p, newline="", encoding="utf-8"), delimiter="\t"):
                 if r["CONCEPTICON_ID"]:
                     wold.setdefault(r["CONCEPTICON_ID"], r)
 
@@ -118,7 +118,7 @@ def main(cdir):
             o["rank"] = max(o["rank"], rank.get(k, 1))
     fields = ["cid", "key", "gloss", "pos", "field", "tier", "rank", "lists", "age", "kind", "parts", "head",
               "definition", "source"]
-    with open(HERE / "concepts.csv", "w", newline="") as f:
+    with open(HERE / "concepts.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=fields)
         wr.writeheader()
         wr.writerows(sorted(out, key=lambda o: o["cid"]))
@@ -128,11 +128,11 @@ def main(cdir):
     for g in [r["GLOSS"] for r in rows]:
         eng |= set(re.findall(r"[a-z]+", g.lower()))
     for p in sorted((cdir / "conceptlists").glob("*.tsv")):
-        for r in csv.DictReader(open(p, newline=""), delimiter="\t"):
+        for r in csv.DictReader(open(p, newline="", encoding="utf-8"), delimiter="\t"):
             for col in ("ENGLISH", "GLOSS"):
                 eng |= set(re.findall(r"[a-z]+", (r.get(col) or "").lower()))
     eng = sorted(w for w in eng if len(w) >= 2)
-    (HERE / "english_labels.txt").write_text("\n".join(eng) + "\n")
+    (HERE / "english_labels.txt").write_text("\n".join(eng) + "\n", encoding="utf-8")
     print(f"{len(eng)} English label words written to english_labels.txt")
     t = Counter(o["tier"] for o in out)
     print(f"{len(out)} meanings: tier 1 {t[1]}, tier 2 {t[2]}, tier 3 {t[3]}; "

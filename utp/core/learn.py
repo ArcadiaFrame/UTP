@@ -64,10 +64,10 @@ def build_lab(pack, rows=None):
         "proto": {"units": pack.laws.proto.get("units", []), "vowels": pack.laws.proto.get("vowels", [])},
         "buildable": pack.buildable, "built": datetime.date.today().strftime("%d %b %Y"),
     }
-    page = (APP / "lab.template.html").read_text().replace("__TITLE__", f"{data['language']} Lab").replace(
+    page = (APP / "lab.template.html").read_text(encoding="utf-8").replace("__TITLE__", f"{data['language']} Lab").replace(
         "__DATA__", _json_for_html(data))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page)
+    out.write_text(page, encoding="utf-8")
     return out
 
 
@@ -111,7 +111,7 @@ def course_data(pack, rows=None, per_unit=6, max_units=40):
                           "tip": "Each word comes back for review just before you would forget it.",
                           "items": [_item(pack, r[std], r["gloss"]) for r in chunk], "errors": []})
     sentences_path = pack.home / "course" / "sentences.json"
-    sentences = json.loads(sentences_path.read_text()) if sentences_path.exists() else []
+    sentences = json.loads(sentences_path.read_text(encoding="utf-8")) if sentences_path.exists() else []
     by_topic = {}
     for s in sentences:
         by_topic.setdefault(s.get("topic", "sentences"), []).append(s)
@@ -137,10 +137,10 @@ def build_course(pack, rows=None):
         return None                               # Vulcan has its own course (vulcan-conlang/tools/build_course.py)
     data = course_data(pack, rows)
     lang = pack.meta.get("language", pack.name)
-    page = (APP / "course.template.html").read_text().replace("__TITLE__", f"{lang} Course").replace(
+    page = (APP / "course.template.html").read_text(encoding="utf-8").replace("__TITLE__", f"{lang} Course").replace(
         "__STORE__", f"utp-course-{pack.id}-v1").replace("__DATA__", _json_for_html(data))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page)
+    out.write_text(page, encoding="utf-8")
     return out
 
 

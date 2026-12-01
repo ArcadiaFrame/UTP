@@ -93,7 +93,7 @@ def cmd_build(pack, a):
         from utp.core.llm import grammar_card
         pack = Pack(pack.dir)
         (pack.home / "docs").mkdir(exist_ok=True)
-        (pack.home / "docs" / "grammar-card.md").write_text(grammar_card(pack))
+        (pack.home / "docs" / "grammar-card.md").write_text(grammar_card(pack), encoding="utf-8")
         for p in learn.build_all(pack, rows):
             print(f"wrote {p}")
     return 1 if errors else 0
@@ -273,14 +273,14 @@ def cmd_workshop(a):
 def cmd_apply(pack, a):
     from utp.core.builder import Builder
     b = Builder(pack)                       # refuses packs that cannot be built (Vulcan)
-    rows = list(csv.DictReader(open(a.file, newline="")))
+    rows = list(csv.DictReader(open(a.file, newline="", encoding="utf-8")))
     yes = [r for r in rows if r.get("approve", "").strip().lower() in ("y", "yes", "1", "true")]
     if rows and "parts" in rows[0]:
         lex = {r["key"]: r for r in pack.rows()}
         path = pack.dir / b.cfg.get("meanings", "meanings.csv")
         fields = ["key", "gloss", "pos", "field", "era", "kind", "parts", "notes"]
         new = not path.exists()
-        with open(path, "a", newline="") as f:
+        with open(path, "a", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
             if new:
                 w.writeheader()
@@ -292,7 +292,7 @@ def cmd_apply(pack, a):
         print(f"{len(yes)} derivations added to {path.name}. Run: utp.py build {a.pack}")
     else:
         path = pack.dir / b.cfg.get("exclude", "exclude.txt")
-        with open(path, "a") as f:
+        with open(path, "a", encoding="utf-8") as f:
             f.writelines(r["key"] + "\n" for r in yes)
         print(f"{len(yes)} meanings added to {path.name}. Run: utp.py build {a.pack}")
 
@@ -433,7 +433,7 @@ def main(argv):
         return cmd_build(pack, a)
     elif a.cmd == "stats":
         from utp.core.builder import Builder
-        print((Builder(pack).out / "stats.json").read_text())
+        print((Builder(pack).out / "stats.json").read_text(encoding="utf-8"))
     elif a.cmd == "export":
         from utp.core.builder import write_dictionaries
         from utp.core.llm import grammar_card
@@ -448,10 +448,10 @@ def main(argv):
             return 1
         std = pack.meta["derivation"]["standard"]
         write_dictionaries(pack.rows(), std, pack.meta.get("language", pack.name), out)
-        (out / "grammar-card.md").write_text(grammar_card(pack))
+        (out / "grammar-card.md").write_text(grammar_card(pack), encoding="utf-8")
         (out / "README.md").write_text(f"# {pack.meta.get('language', pack.name)}: knowledge files\n\n"
                                        "Load these into a chat app's knowledge collection with the system prompt in "
-                                       "utp/LLM-INSTRUCTIONS.md (Translator and writer).\n")
+                                       "utp/LLM-INSTRUCTIONS.md (Translator and writer).\n", encoding="utf-8")
         print(f"wrote dictionary.md, english.md, grammar-card.md -> {out}")
     elif a.cmd == "context":
         from utp.core.llm import context
@@ -471,7 +471,7 @@ def main(argv):
             flags = L.curate(pack, pack.rows(), model, limit=a.n or 200, out=out)
             print(f"{len(flags)} meanings flagged -> {out}. Mark approve=yes, then: utp.py apply {a.pack} {out}")
     elif a.cmd == "apply":
-        head = open(a.file).readline()
+        head = open(a.file, encoding="utf-8").readline()
         if "status" in head and "kind" in head:          # a batch from utp.py expand
             from utp.core import expand as X
             added, errors = X.apply_batch(pack, a.file)
@@ -528,7 +528,7 @@ def main(argv):
     elif a.cmd in ("render", "parse"):
         from utp.core import interlingua as I
         if a.cmd == "render":
-            frame = json.loads(pathlib.Path(a.file).read_text()) if a.file and pathlib.Path(a.file).exists() else json.loads(text)
+            frame = json.loads(pathlib.Path(a.file).read_text(encoding="utf-8")) if a.file and pathlib.Path(a.file).exists() else json.loads(text)
             print(I.render(pack, frame))
         else:
             print(json.dumps(I.parse(pack, text), indent=2, ensure_ascii=False))

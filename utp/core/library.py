@@ -88,9 +88,9 @@ def read_text(path):
     path = pathlib.Path(path)
     ext = path.suffix.lower()
     if ext in (".html", ".htm", ".xhtml"):
-        return html_text(path.read_text(errors="replace"))
+        return html_text(path.read_text(errors="replace", encoding="utf-8"))
     if ext in (".srt", ".vtt"):
-        lines = [l for l in path.read_text(errors="replace").splitlines()
+        lines = [l for l in path.read_text(errors="replace", encoding="utf-8").splitlines()
                  if l.strip() and not re.match(r"^\d+$|^[\d:,.]+ --> |^WEBVTT", l.strip())]
         return "\n".join(re.sub(r"<[^>]+>", "", l) for l in lines)
     if ext == ".docx":
@@ -107,11 +107,11 @@ def read_text(path):
         except ImportError:
             import subprocess
             try:
-                return subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True,
+                return subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, encoding="utf-8", errors="replace",
                                       check=True).stdout
             except (OSError, subprocess.CalledProcessError):
                 raise ValueError("reading PDFs needs pypdf (pip install pypdf) or the pdftotext program") from None
-    return path.read_text(errors="replace")
+    return path.read_text(errors="replace", encoding="utf-8")
 
 
 def split(text, size=CHUNK):

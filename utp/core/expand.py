@@ -57,7 +57,7 @@ def design_notes(pack, limit=8000):
     for name in ("DESIGN.md", "README.md"):
         p = pack.home / name
         if p.exists():
-            return p.read_text()[:limit]
+            return p.read_text(encoding="utf-8")[:limit]
     return ""
 
 
@@ -191,7 +191,7 @@ def write_batch(pack, topic, rows):
     path, i = d / f"{stem}.csv", 2
     while path.exists():
         path, i = d / f"{stem}-{i}.csv", i + 1
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
@@ -213,7 +213,7 @@ def propose_batch(pack, topic, model, n=30, extra=""):
 
 
 def read_batch(path):
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -233,8 +233,8 @@ def apply_batch(pack, path, log=print):
     if pack.buildable:
         mpath = pack.dir / pack.meta["build"].get("meanings", "meanings.csv")
         fields = ["key", "gloss", "pos", "field", "era", "kind", "parts", "notes"]
-        new = not mpath.exists() or not mpath.read_text().strip()
-        with open(mpath, "a", newline="") as f:
+        new = not mpath.exists() or not mpath.read_text(encoding="utf-8").strip()
+        with open(mpath, "a", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
             if new:
                 w.writeheader()
@@ -252,17 +252,17 @@ def apply_batch(pack, path, log=print):
         roots = [r for r in yes if r["kind"] != "compound"]
         if comp:
             dpath = cwd / cfg["compounds"]
-            with open(dpath, newline="") as f:
+            with open(dpath, newline="", encoding="utf-8") as f:
                 dfields = next(csv.reader(f))
-            with open(dpath, "a", newline="") as f:
+            with open(dpath, "a", newline="", encoding="utf-8") as f:
                 w = csv.DictWriter(f, fieldnames=dfields, extrasaction="ignore")
                 for r in comp:
                     w.writerow({**r, "basis": f"{r.get('basis', '')} (batch {path.stem})".strip()})
         if roots:
             mpath = cwd / cfg["roots"]
-            with open(mpath, newline="") as f:
+            with open(mpath, newline="", encoding="utf-8") as f:
                 mfields = next(csv.reader(f))
-            with open(mpath, "a", newline="") as f:
+            with open(mpath, "a", newline="", encoding="utf-8") as f:
                 w = csv.DictWriter(f, fieldnames=mfields, extrasaction="ignore")
                 for r in roots:
                     w.writerow({"key": r["key"], "gloss": r["gloss"], "pos": r["pos"], "field": r["field"], "kind": "core",
@@ -272,7 +272,7 @@ def apply_batch(pack, path, log=print):
     for r in batch:
         if _approved(r):
             r["status"] = "applied"
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
         w.writeheader()
         w.writerows(batch)
@@ -289,12 +289,13 @@ def rebuild(pack, log=print):
         log(f"dictionary: {len(rows)} entries, {len(errors)} errors, {len(warnings)} warnings")
         pack = Pack(pack.dir)
         (pack.home / "docs").mkdir(exist_ok=True)
-        (pack.home / "docs" / "grammar-card.md").write_text(grammar_card(pack))
+        (pack.home / "docs" / "grammar-card.md").write_text(grammar_card(pack), encoding="utf-8")
     else:
         cfg = pack.meta["expand"]
         cwd = (pack.root / cfg["cwd"]).resolve()
         for step in cfg["rebuild"]:
-            res = subprocess.run([sys.executable, *step], cwd=cwd, capture_output=True, text=True)
+            res = subprocess.run([sys.executable, *step], cwd=cwd, capture_output=True, text=True,
+                                 encoding="utf-8", errors="replace")
             tail = (res.stdout.strip().splitlines() or [""])[-1]
             log(f"{' '.join(step)}: {'ok' if res.returncode == 0 else 'FAILED'} {tail}")
             if res.returncode != 0:
@@ -357,10 +358,10 @@ def propose_sentences(pack, topic, model, n=10):
 def add_sentences(pack, sentences):
     path = pack.home / "course" / "sentences.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    have = json.loads(path.read_text()) if path.exists() else []
+    have = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     seen = {s["v"] for s in have}
     new = [s for s in sentences if s["v"] not in seen]
-    path.write_text(json.dumps(have + new, indent=1, ensure_ascii=False))
+    path.write_text(json.dumps(have + new, indent=1, ensure_ascii=False), encoding="utf-8")
     return path, len(new)
 
 

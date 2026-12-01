@@ -364,7 +364,7 @@ def expand(parts, table, seen=()):
 
 def main():
     path = ROOT / "lexicon" / "meanings.csv"
-    rows = list(csv.DictReader(open(path, newline="")))
+    rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
     F = list(rows[0].keys())
     by = {r["key"]: r for r in rows}
     # new affixes
@@ -378,7 +378,7 @@ def main():
     # a key not yet in meanings.csv is added from that row
     extra = ROOT / "lexicon" / "derivations.csv"
     if extra.exists():
-        for d in csv.DictReader(open(extra, newline="")):
+        for d in csv.DictReader(open(extra, newline="", encoding="utf-8")):
             if d["key"] not in by:
                 r = {k: "" for k in F}
                 r.update(key=d["key"], gloss=d["gloss"], pos=d["pos"], field=d["field"], kind="core",
@@ -416,7 +416,7 @@ def main():
             r["era"] = new_era
         r.update(kind="compound", parts=full, proto="")
         r["notes"] = ("Built: " + basis) if basis else "Built from older words"
-    w = csv.DictWriter(open(path, "w", newline=""), fieldnames=F)
+    w = csv.DictWriter(open(path, "w", newline="", encoding="utf-8"), fieldnames=F)
     w.writeheader()
     w.writerows(rows)
     print(f"{len(D)} built meanings; {len(rows)} meanings in all")

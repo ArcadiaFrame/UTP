@@ -9,7 +9,8 @@
   speech        Kokoro-FastAPI address and default voice
   paths         where languages are kept, and extra folders to show in the app's file list
   app           port, and whether starting the app opens a browser or the desktop window
-  desktop       the Python the desktop window should run (blank: find it)
+  desktop       the Python the desktop window should run (blank: find it), and the repository it works in
+                (blank: the one it was started from, or the copy inside an installed app)
 
 Environment variables still win, for scripts and tests: UTP_LLM_PROVIDER, UTP_LLM_URL, UTP_LLM_MODEL,
 UTP_LLM_KEY (or ANTHROPIC_API_KEY / OPENAI_API_KEY), UTP_KOKORO_URL, UTP_LANGUAGES.
@@ -40,7 +41,7 @@ DEFAULTS = {
             "palette": "amber-blue", "shape": "cut"},           # the Terminal theme: amber-blue, amber, blue; cut, square, rounded
     "library": {"embed_connection": "", "embed_model": ""},     # meaning-based search for sources (optional)
     "search": {"searxng": ""},                                  # your SearXNG, for finding sources on the web (optional)
-    "desktop": {"python": ""},
+    "desktop": {"python": "", "repo": ""},                    # repo: a git checkout for the installed app to use
 }
 
 
@@ -82,7 +83,7 @@ def _migrate(old):
 
 def load():
     try:
-        raw = json.loads(path().read_text())
+        raw = json.loads(path().read_text(encoding="utf-8"))
     except Exception:
         raw = {}
     cfg = _merge(DEFAULTS, _migrate(raw))
@@ -98,7 +99,7 @@ def load():
 def save(cfg):
     path().parent.mkdir(parents=True, exist_ok=True)
     tmp = path().with_suffix(".tmp")
-    tmp.write_text(json.dumps(cfg, indent=1, ensure_ascii=False))
+    tmp.write_text(json.dumps(cfg, indent=1, ensure_ascii=False), encoding="utf-8")
     try:
         os.chmod(tmp, 0o600)
     except OSError:

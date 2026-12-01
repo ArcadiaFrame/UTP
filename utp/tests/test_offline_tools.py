@@ -104,16 +104,16 @@ def main():
 
     # apply an approved proposal and an approved drop, then rebuild
     import utp.utp as U
-    prop = list(csv.DictReader(open(tmp / "proposals.csv")))
+    prop = list(csv.DictReader(open(tmp / "proposals.csv", encoding="utf-8")))
     for p in prop:
         p["approve"] = "yes" if p["key"] == ASK["ok"] else "no"
-    with open(tmp / "proposals.csv", "w", newline="") as f:
+    with open(tmp / "proposals.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(prop[0]))
         w.writeheader()
         w.writerows(prop)
-    cur = list(csv.DictReader(open(tmp / "curation.csv")))
+    cur = list(csv.DictReader(open(tmp / "curation.csv", encoding="utf-8")))
     cur[0]["approve"] = "yes"
-    with open(tmp / "curation.csv", "w", newline="") as f:
+    with open(tmp / "curation.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(cur[0]))
         w.writeheader()
         w.writerows(cur)
@@ -149,7 +149,7 @@ def main():
             return "x"
         return inp
     right = T.drill(Pack(work), A, inp=inp_factory(), out=out.append)
-    deck = json.loads((tmp / ".utp" / "progress" / "sample.json").read_text())
+    deck = json.loads((tmp / ".utp" / "progress" / "sample.json").read_text(encoding="utf-8"))
     check(right == 0 and len(deck) == 4 and all(c["box"] == 0 for c in deck.values()),
           "drill: 4 cards graded wrong go back to box 0, progress saved")
     keys = list(deck)

@@ -122,7 +122,7 @@ def languages():
         if "utp_lab" not in pages and "lab" in pages and p.buildable:
             pages["utp_lab"] = pages["lab"]
         try:
-            n = sum(1 for _ in open(p.path("lexicon"))) - 1
+            n = sum(1 for _ in open(p.path("lexicon"), encoding="utf-8")) - 1
         except OSError:
             n = 0
         out.append({"id": name, "language": p.meta.get("language", p.name), "name": p.name, "buildable": p.buildable,
@@ -155,11 +155,11 @@ def system_prompt(language, mode, messages, files):
                      "vocabulary, suggest the Grow tool or `utp.py expand` rather than inventing words.")
         readme = REPO / "README.md"
         if readme.exists():
-            parts.append(readme.read_text()[:3000])
+            parts.append(readme.read_text(encoding="utf-8")[:3000])
     for rel in files or []:
         try:
             p = resolve(rel)
-            parts.append(f"File {rel}:\n```\n{p.read_text(errors='replace')[:20000]}\n```")
+            parts.append(f"File {rel}:\n```\n{p.read_text(errors='replace', encoding='utf-8')[:20000]}\n```")
         except Exception as e:
             parts.append(f"(could not read {rel}: {e})")
     return "\n\n".join(parts)
@@ -357,7 +357,7 @@ class Handler(BaseHTTPRequestHandler):
         p = resolve(b["path"])
         if p.suffix not in EDITABLE:
             raise PermissionError(f"only {', '.join(sorted(EDITABLE))} files can be edited here")
-        p.write_text(b["text"])
+        p.write_text(b["text"], encoding="utf-8")
         self._json({"saved": b["path"]})
 
     # ---------- model ----------
@@ -605,7 +605,7 @@ class Handler(BaseHTTPRequestHandler):
         from utp.core import workshop as W
         pack = Pack(q["language"])
         p = W.proposal_path(pack)
-        self._json({"proposal": json.loads(p.read_text()) if p.exists() else None, "current": W.check_sounds(pack),
+        self._json({"proposal": json.loads(p.read_text(encoding="utf-8")) if p.exists() else None, "current": W.check_sounds(pack),
                     "buildable": pack.buildable, "approved_words": pack.buildable and W.has_approved_words(pack)})
 
     def sounds_propose(self, b):
@@ -722,7 +722,7 @@ class Handler(BaseHTTPRequestHandler):
             for r in rows:
                 if r.get("status") == "proposed":
                     r["approve"] = "yes" if r["key"] in b["keys"] else ""
-            with open(path, "w", newline="") as f:
+            with open(path, "w", newline="", encoding="utf-8") as f:
                 w = csv.DictWriter(f, fieldnames=X.FIELDS, extrasaction="ignore")
                 w.writeheader()
                 w.writerows(rows)
@@ -769,8 +769,8 @@ class Handler(BaseHTTPRequestHandler):
                                   consonants=b.get("consonants") or newlang.DEFAULT_CONSONANTS,
                                   vowels=b.get("vowels") or newlang.DEFAULT_VOWELS, about=b.get("about", ""))
             if b.get("design"):
-                (home / "DESIGN.md").write_text((home / "DESIGN.md").read_text().replace(
-                    "## Who speaks it\n", "## Who speaks it\n\n" + b["design"].strip() + "\n", 1))
+                (home / "DESIGN.md").write_text((home / "DESIGN.md").read_text(encoding="utf-8").replace(
+                    "## Who speaks it\n", "## Who speaks it\n\n" + b["design"].strip() + "\n", 1), encoding="utf-8")
             self._sse({"line": f"created {relpath(home)}"})
             rows, errors, warnings = newlang.first_build(home)
             self._sse({"line": f"first build: {len(rows)} entries, {len(errors)} errors; Lab and course written"})
@@ -784,7 +784,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(f"not a UTP command (one of: {', '.join(sorted(RUNNABLE))})")
         self._sse_start()
         proc = subprocess.Popen([sys.executable, str(REPO / "utp" / "utp.py"), *args], cwd=REPO, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, text=True, bufsize=1)
+                                stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1)
         for line in proc.stdout:
             self._sse({"line": line.rstrip("\n")})
         self._sse({"done": True, "code": proc.wait()})

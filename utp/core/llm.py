@@ -27,7 +27,7 @@ LLM = Model          # the name the older tools use
 
 def section(name):
     """One section of LLM-INSTRUCTIONS.md, by its heading."""
-    text = INSTRUCTIONS.read_text()
+    text = INSTRUCTIONS.read_text(encoding="utf-8")
     m = re.search(rf"^## {re.escape(name)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     return m.group(1).strip() if m else ""
 
@@ -129,7 +129,7 @@ def propose(pack, rows, llm, limit=40, batch=20, out=None):
             (rejected if why else accepted).append({"key": k, "gloss": asked.get(k, {}).get("gloss", ""),
                                                     "parts": parts, "basis": p.get("basis", ""), "why": why})
     if out:
-        with open(out, "w", newline="") as f:
+        with open(out, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["key", "gloss", "parts", "basis", "why", "approve"])
             w.writeheader()
             w.writerows([dict(a, approve="") for a in accepted] + [dict(r, approve="no") for r in rejected])
@@ -152,7 +152,7 @@ def curate(pack, rows, llm, limit=200, batch=50, out=None):
         keys = {r["key"] for r in chunk}
         flags += [d for d in answer if d.get("key") in keys]
     if out:
-        with open(out, "w", newline="") as f:
+        with open(out, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["key", "why", "approve"])
             w.writeheader()
             w.writerows([{"key": d["key"], "why": d.get("why", ""), "approve": ""} for d in flags])
