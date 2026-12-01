@@ -151,7 +151,7 @@ def audit(pack, model, query=None, tiers=("canon", "licensed", "fan"), max_passa
         for i in range(0, len(group_from), per_call):
             group = group_from[i:i + per_call]
             ids = {g["id"]: g for g in group}
-            ans = model.chat_json(audit_prompt(pack, group))
+            ans = model.chat_json(audit_prompt(pack, group), schema="words")
             new = []
             for w in (ans.get("words", []) if isinstance(ans, dict) else []):
                 if not isinstance(w, dict) or not str(w.get("form", "")).strip():
@@ -252,7 +252,7 @@ def draft(pack, model, ids=None, n=3, log=print):
         lang = pack.meta.get("language", pack.name)
         for q in todo:
             hits = src.search(f"{lang} {q['question']}", k=8)
-            ans = model.chat_json(draft_prompt(pack, q, hits, attested))
+            ans = model.chat_json(draft_prompt(pack, q, hits, attested), schema="options")
             opts = []
             for i, o in enumerate((ans.get("options", []) if isinstance(ans, dict) else [])[:4]):
                 if not isinstance(o, dict) or not o.get("label"):

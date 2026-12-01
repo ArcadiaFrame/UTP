@@ -165,6 +165,8 @@ header:has(> .theme-toggle) > h1 { padding-right: 130px; }
       <p class="muted">Ask a model for sentences on a topic. It writes meaning frames, never words: the grammar renders them, the parser reads them back, and only sentences that survive go to the course.</p>
       <div class="row"><input id="s-topic" class="grow" placeholder="Topic, e.g. greetings at the door" aria-label="Topic"><input id="s-n" type="number" value="8" min="1" max="30" style="width:80px" aria-label="How many"><button class="primary" id="s-go">Write sentences</button></div>
       <div id="s-out"></div>
+      <h3 style="margin:14px 0 6px">Sentences it already has</h3>
+      <div id="s-have"></div>
     </div>
     <div class="card">
       <h2>One frame by hand</h2>
@@ -326,19 +328,27 @@ $("#render").onclick = async () => {
   try { const r = await api("/api/render", {language: DATA.id, frame: JSON.parse($("#frame").value)}); $("#render-out").textContent = r.text; }
   catch (e) { $("#render-out").textContent = e.message; }
 };
+const sayBtn = text => `<button class="say" data-say="${esc(text)}" title="Hear it" aria-label="Hear it">&#128264;</button>`;
+function drawHave(list) {
+  $("#s-have").innerHTML = list.length ? `<div class="table-wrap"><table><thead><tr><th>Sentence</th><th>English</th><th>Topic</th></tr></thead><tbody>${
+    list.map(s => `<tr><td class="w">${esc(s.v)}${sayBtn(s.v)}</td><td>${esc(s.en)}</td><td class="tag">${esc(s.topic || "")}</td></tr>`).join("")}</tbody></table></div>`
+    : '<p class="tag">None yet. Write some above; the ones you keep join the course and appear here.</p>';
+}
+drawHave(DATA.sentences || []);
 $("#s-go").onclick = async () => {
   const out = $("#s-out"); if (!ONLINE) return needsApp(out, "Writing sentences");
   out.innerHTML = '<p class="tag">Asking the model…</p>';
   try {
     const r = await api("/api/sentences", {language: DATA.id, topic: $("#s-topic").value, n: +$("#s-n").value});
     out.innerHTML = `<div class="table-wrap"><table><thead><tr><th></th><th>Sentence</th><th>English</th></tr></thead><tbody>${
-      r.ok.map((s, i) => `<tr><td><input type="checkbox" checked data-i="${i}" aria-label="keep"></td><td class="w">${esc(s.v)}</td><td>${esc(s.en)}</td></tr>`).join("")}${
+      r.ok.map((s, i) => `<tr><td><input type="checkbox" checked data-i="${i}" aria-label="keep"></td><td class="w">${esc(s.v)}${sayBtn(s.v)}</td><td>${esc(s.en)}</td></tr>`).join("")}${
       r.bad.map(s => `<tr class="rejected"><td></td><td class="tag">${esc(s.why)}</td><td>${esc(s.en)}</td></tr>`).join("")}</tbody></table></div>
       <div class="row"><button class="primary" id="s-add">Add ticked sentences to the course</button><span class="tag" id="s-msg"></span></div>`;
     $("#s-add").onclick = async () => {
       const keep = [...out.querySelectorAll("input[data-i]:checked")].map(c => r.ok[+c.dataset.i]);
       const a = await api("/api/sentences/add", {language: DATA.id, sentences: keep});
       $("#s-msg").textContent = `${a.added} added; the course was rebuilt.`;
+      drawHave([...(DATA.sentences || []), ...keep.map(s => ({v: s.v, en: s.en, topic: s.topic}))]);
     };
   } catch (e) { out.innerHTML = `<p class="tag">${esc(e.message)}</p>`; }
 };

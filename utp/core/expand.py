@@ -201,7 +201,7 @@ def write_batch(pack, topic, rows):
 def propose_batch(pack, topic, model, n=30, extra=""):
     from .library import Sources
     rows = pack.rows()
-    answer = model.chat_json(batch_prompt(pack, rows, topic, n, extra))
+    answer = model.chat_json(batch_prompt(pack, rows, topic, n, extra), schema="entries")
     entries = answer.get("entries", []) if isinstance(answer, dict) else []
     src = Sources(pack.home) if (pack.home / "sources").exists() else None
     try:
@@ -331,18 +331,19 @@ def check_frame(pack, frame):
         text = I.realize(pack, t)
         if "?" in text.rstrip("?"):
             missing = re.findall(r"\?([\w'\-]+)", text)
-            return t, text, "unknown keys: " + ", ".join(missing)
+            return t, text, ("unknown keys: " + ", ".join(missing) if missing else
+                             f"a part of the frame the grammar does not know rendered as ? ({text})")
         back = I.render(pack, I.parse(pack, text))
         if back != text:
             return t, text, f"does not read back the same ({back})"
         return t, text, ""
+    except KeyError as e:
+        return "", "", f'the frame is missing "{e.args[0]}"'
     except Exception as e:
         return "", "", f"{type(e).__name__}: {e}"
 
 
-def propose_sentences(pack, topic, model, n=10):
-    rows = pack.rows()
-    answer = model.chat_json(sentence_prompt(pack, rows, topic, n))
+def _check_sentences(pack, topic, answer, n):
     ok, bad = [], []
     for s in (answer.get("sentences", []) if isinstance(answer, dict) else [])[: n * 2]:
         frame = s.get("frame") if isinstance(s, dict) else None
@@ -352,6 +353,31 @@ def propose_sentences(pack, topic, model, n=10):
         t, text, why = check_frame(pack, frame)
         (bad if why else ok).append({"topic": topic, "en": s.get("en", ""), "frame": frame, "t": t, "v": text,
                                      **({"why": why} if why else {})})
+    return ok, bad
+
+
+def propose_sentences(pack, topic, model, n=10, repair=True):
+    """A model writes meaning frames; the grammar renders them and the parser reads them back. Frames that fail go
+    back to the model once, each with the reason it failed, and the corrected ones are checked again."""
+    rows = pack.rows()
+    ask = sentence_prompt(pack, rows, topic, n)
+    answer = model.chat_json(ask, schema="sentences")
+    ok, bad = _check_sentences(pack, topic, answer, n)
+    fix = [{"en": b["en"], "frame": b["frame"], "problem": b["why"]} for b in bad if b.get("frame")]
+    if repair and fix and len(ok) < n:
+        retry = ask + [{"role": "assistant", "content": json.dumps(answer, ensure_ascii=False)[:8000]},
+                       {"role": "user", "content": "These frames did not render cleanly in the grammar, or did not read "
+                        "back the same. Each has the reason:\n" + json.dumps(fix, ensure_ascii=False, indent=1) +
+                        "\n\nCorrect their frames, following the frame format and using only the dictionary keys given. "
+                        'Answer in JSON: {"sentences": [{"en": "English meaning", "frame": {...}}]}'}]
+        try:
+            again, still = _check_sentences(pack, topic, model.chat_json(retry, schema="sentences"), n)
+        except Exception:                                  # the repair round is a bonus: keep the first round's result
+            again, still = [], None
+        if still is not None:
+            seen = {s["v"] for s in ok}
+            ok += [s for s in again if s["v"] not in seen]
+            bad = [b for b in bad if not b.get("frame")] + still
     return ok, bad
 
 
@@ -382,5 +408,5 @@ def suggest_topics(pack, model=None, n=8):
            f"Words per field: {json.dumps(counts)}\nBatches already done: {', '.join(done) or 'none'}\n\n"
            f"Suggest the {n} most useful topics to add next, for this culture and for writers and learners. "
            'Answer in JSON: {"topics": ["...", ...]}')
-    ans = model.chat_json([{"role": "user", "content": msg}])
+    ans = model.chat_json([{"role": "user", "content": msg}], schema="topics")
     return [str(t) for t in (ans.get("topics", []) if isinstance(ans, dict) else [])][:n]

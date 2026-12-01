@@ -145,5 +145,8 @@ and test_app.py must still pass.
 - **Never expose a raw Ollama endpoint to the internet:** it has no authentication. If remote access is ever
   needed without the VPN, put an authenticating layer in front, or use a chat platform's key-checked
   OpenAI-compatible API.
-- Roles: a strong hosted model for **build** (dictionary quality), a local model for **chat**. The model clients
-  were tested against mock servers only; the first real connection may surface bugs.
+- Roles: a strong hosted model for **build** (dictionary quality), a local model for **chat**.
+- First real connection (1 Dec): Ollama at `192.168.1.143`, `qwen3.8:27b-mlx`. Ollama's MLX engine refuses structured
+  output (501), so `utp/core/structured.py` asks in plain text with the schema in the prompt, checks the JSON and asks
+  again with the problems; Write sentences sends rejected frames back once with their reasons (1 of 4 Vulcan
+  sentences passed before, 3 of 4 after; about 3.5 minutes on that model).

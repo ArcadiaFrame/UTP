@@ -30,7 +30,9 @@ THINK = re.compile(r"<think>.*?</think>", re.S)
 
 
 class ModelError(Exception):
-    pass
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status                  # the HTTP status the server answered with, if it answered
 
 
 def load_config():
@@ -91,7 +93,7 @@ class Model:
             return urllib.request.urlopen(req, timeout=self.timeout)
         except urllib.error.HTTPError as e:
             body = e.read().decode(errors="replace")[:500]
-            raise ModelError(f"{self.provider} answered {e.code}: {body}") from None
+            raise ModelError(f"{self.provider} answered {e.code}: {body}", status=e.code) from None
         except urllib.error.URLError as e:
             raise ModelError(f"no answer from {self.url}: {e.reason}") from None
         except (OSError, http.client.HTTPException) as e:
@@ -136,14 +138,17 @@ class Model:
             body["stream"] = True
         return body
 
-    def chat(self, messages, json_mode=False, temperature=0.3, max_tokens=4096):
-        """messages: [{"role": "system"|"user"|"assistant", "content": text}] -> reply text."""
+    def chat(self, messages, json_mode=False, temperature=0.3, max_tokens=4096, response_format=None):
+        """messages: [{"role": "system"|"user"|"assistant", "content": text}] -> reply text.
+        response_format: passed to an OpenAI-compatible server as is (structured.py chooses it)."""
         if self.provider == "anthropic":
             out = self._json("/v1/messages", self._anthropic_body(messages, temperature, max_tokens))
             text = "".join(b.get("text", "") for b in out.get("content", []) if b.get("type") == "text")
         else:
             payload = {"model": self.model, "messages": messages, "temperature": temperature, "stream": False}
-            if json_mode:
+            if response_format:
+                payload["response_format"] = response_format
+            elif json_mode:
                 payload["response_format"] = {"type": "json_object"}
             out = self._json("/chat/completions", payload)
             text = out["choices"][0]["message"]["content"] or ""
@@ -195,12 +200,9 @@ class Model:
         out = self._json("/embeddings", {"model": model or self.model, "input": list(texts)})
         return [d["embedding"] for d in sorted(out.get("data", []), key=lambda d: d.get("index", 0))]
 
-    def chat_json(self, messages):
-        text = self.chat(messages, json_mode=True, temperature=0.2)
-        m = re.search(r"\{.*\}", text, re.S)
-        if not m:
-            return {}
-        try:
-            return json.loads(m.group(0))
-        except ValueError:
-            return {}
+    def chat_json(self, messages, schema=None):
+        """A JSON object from the model, checked against schema (a JSON Schema, or a name in structured.SCHEMAS).
+        Works with servers that have no JSON mode; see utp/core/structured.py. Raises ModelError with the reason
+        when the model cannot give a usable answer."""
+        from . import structured
+        return structured.ask(self, messages, schema)

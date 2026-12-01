@@ -113,7 +113,7 @@ def propose(pack, rows, llm, limit=40, batch=20, out=None):
                {"role": "user", "content": f"Older meanings (key=gloss): {vocab}\n\nMeanings to build:\n{ask}\n\n"
                                            "Answer in JSON: {\"proposals\": [{\"key\": ..., \"parts\": \"{a}-{b}\", \"basis\": ...}]}"}]
         try:
-            answer = llm.chat_json(msg).get("proposals", [])
+            answer = llm.chat_json(msg, schema="proposals").get("proposals", [])
         except Exception as e:                      # a model that will not answer in JSON: skip the batch
             rejected.append({"key": "(batch)", "parts": "", "basis": "", "why": f"no JSON: {e}"})
             continue
@@ -146,7 +146,7 @@ def curate(pack, rows, llm, limit=200, batch=50, out=None):
         msg = [{"role": "system", "content": section("Builder: curating template meanings")},
                {"role": "user", "content": f"{ask}\n\nAnswer in JSON: {{\"drop\": [{{\"key\": ..., \"why\": ...}}]}}"}]
         try:
-            answer = llm.chat_json(msg).get("drop", [])
+            answer = llm.chat_json(msg, schema="drop").get("drop", [])
         except Exception:
             continue
         keys = {r["key"] for r in chunk}

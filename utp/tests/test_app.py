@@ -132,6 +132,12 @@ class Mock(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         CALLS.append(("POST", self.path, dict(self.headers), body))
+        if body.get("model") == "mlx-like" and body.get("response_format"):   # a server with no structured output
+            self.send_response(501)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"error":{"message":"structured output is unavailable","type":"api_error"}}')
+            return
         if self.path == "/dev/generate_from_phonemes":                    # Kokoro-FastAPI
             return self._send(b"RIFF\x24\x00\x00\x00WAVEmock:" + body["phonemes"].encode("utf-8"), "audio/wav")
         if self.path == "/v1/messages":                                   # Anthropic
@@ -245,6 +251,22 @@ def main():
     course = (home / "course" / "index.html").read_text(encoding="utf-8")
     check(len(ok) == 2 and len(bad) == 1 and "unknown keys" in bad[0]["why"] and n_added == 2 and ok[0]["v"] in course,
           f"sentences: 2 rendered and read back ({ok[0]['v']}), 1 rejected, both in the course")
+
+    # a model whose server has no structured output (Ollama's MLX engine: 501 "structured output is unavailable")
+    from utp.core import structured as T
+    mlx = M.Model(provider="ollama", url=base + "/v1", model="mlx-like", key=None)
+    ok_m, bad_m = X.propose_sentences(Pack("testlang"), "basics", mlx, n=3)
+    asked = [c[3].get("response_format", {}).get("type") for c in CALLS if c[1] == "/v1/chat/completions"
+             and c[3].get("model") == "mlx-like"]
+    ok_again, _ = X.propose_sentences(Pack("testlang"), "basics", mlx, n=3)
+    asked_again = [c[3].get("response_format", {}).get("type") for c in CALLS if c[1] == "/v1/chat/completions"
+                   and c[3].get("model") == "mlx-like"][len(asked):]
+    check(len(ok_m) == 2 and asked == ["json_schema", "json_object", None, None] and asked_again == [None, None] and len(ok_again) == 2,
+          f"structured: refused json_schema and json_object (501), asked in plain text (and once more to repair), same sentences; remembered {asked}")
+    bad_json = T.problems({"sentences": [{"en": "x"}]}, T.SCHEMAS["sentences"])
+    check(T.extract('<think>x</think>Sure:\n```json\n{"a": [1, 2,],}\n```') == {"a": [1, 2]}
+          and bad_json == ['answer.sentences[0] is missing "frame"'],
+          "structured: JSON pulled out of thinking, fences and trailing commas; schema problems named for the retry")
 
     # 4b. the workshop: sources, audit, design, sound laws (utp/METHOD.md)
     from utp.core import workshop as W

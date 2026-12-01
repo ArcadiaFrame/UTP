@@ -9,6 +9,7 @@ internet. The tools that need the engine or a model (word builder, glosser, tuto
 expansion) light up when the page is opened through the UTP app (utp/app/server.py),
 which serves it on this machine.
 """
+import csv
 import datetime
 import hashlib
 import json
@@ -48,6 +49,24 @@ def _json_for_html(data):
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
+def known_sentences(pack, limit=40):
+    """Sentences the language already has, for the Lab's sentence panel: the course's (written with the Lab),
+    else a phrasebook in the language's own folder (Vulcan's corpus/phrasebook.csv, its standard lines)."""
+    have = pack.home / "course" / "sentences.json"
+    if have.exists():
+        try:
+            rows = json.loads(have.read_text(encoding="utf-8"))
+            return [{"v": s["v"], "en": s.get("en", ""), "topic": s.get("topic", "")} for s in rows if s.get("v")][-limit:]
+        except (ValueError, KeyError, TypeError):
+            pass
+    book = (pack.root / pack.meta["expand"]["cwd"] / "corpus" / "phrasebook.csv") if "expand" in pack.meta else None
+    if book and book.exists():
+        with open(book, newline="", encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if (r.get("lang") or "v") == "v" and r.get("vulcan")]
+        return [{"v": r["vulcan"], "en": r.get("english", ""), "topic": r.get("category", "")} for r in rows][:limit]
+    return []
+
+
 def build_lab(pack, rows=None):
     from .llm import grammar_card
     out = pack.learning("utp_lab") or pack.learning("lab") or (pack.home / "lab" / "index.html")
@@ -63,6 +82,7 @@ def build_lab(pack, rows=None):
                      for x in pack.laws.data["branches"].get(b, {}).get("rules", [])] for b in pack.laws.branches},
         "proto": {"units": pack.laws.proto.get("units", []), "vowels": pack.laws.proto.get("vowels", [])},
         "buildable": pack.buildable, "built": datetime.date.today().strftime("%d %b %Y"),
+        "sentences": known_sentences(pack),
     }
     page = (APP / "lab.template.html").read_text(encoding="utf-8").replace("__TITLE__", f"{data['language']} Lab").replace(
         "__DATA__", _json_for_html(data))
