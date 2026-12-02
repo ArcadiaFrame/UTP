@@ -76,4 +76,3 @@ Sound-law test cases: all pass.
 - V3473 X: accepted exception: Fandom spelling kept: tonk'peh, as fans write it
 - V3817 X: accepted exception: Sacred word kept in its Classical sound: law C1 (ai > ei) would give t'sei-vel, but the esoteric tradition preserves the old pronunciation, as liturgical words resist sound change
 
-Generator: 1 roots, 2 candidates tried, 1 rejected by the checks.

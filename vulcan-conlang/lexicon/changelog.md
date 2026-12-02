@@ -437,8 +437,8 @@ the coverage list now has a word (tobacco is skipped as Earth-only), and tier 2 
 
 - **One proposed root: boat** *feira* (Tribal). The compound *ekas-shelesowash* read "water-transporter" and made
   every boat word six to eight syllables. With the root: canoe *feira-kam*, dugout *shaka-feira*, raft
-  *shaka-feik-feira*, mast *feira-shaka*, rudder, anchor, sand sled *mazhiv-feira*, aircraft *khin-feira*. **Awaiting
-  Arcadia's approval**; if refused, the compound returns and the boat words are rebuilt on it.
+  *shaka-feik-feira*, mast *feira-shaka*, rudder, anchor, sand sled *mazhiv-feira*, aircraft *khin-feira*. Approved by
+  Arcadia, 2 Dec 2026.
 - **Tier 1:** wood *shaka-feik* "tree-bone", stick, firewood, axe, hammer, chisel, awl, leather "oiled hide", hat,
   paddle, row, fire drill, turn around, thigh, left and right hand, grind, suck, blunt, hook *shok-kam* "little
   claw", fishhook, quiver, shoot, berry *valan-kam*, stupid *nirakuk*, tidal creek *lokh-sisir-kam*.
