@@ -2,7 +2,7 @@
 
 A complete, historically layered Vulcan language built from canon: Proto-Vulcan → Classical and Ceremonial → Unified → Federation Standard Vulcan, with Romulan splitting away at the Sundering. Sound laws derive every form, a checker prevents duplicates, and every sentence in these files renders from the dictionary.
 
-**Status:** 3,800 dictionary entries, 0 errors. Batch 26 added logic, games, science, technology and the starship; batch 25 finished the number system, with a ritual count by sevens beside base ten.
+**Status:** 3,808 dictionary entries, 0 errors. The open items are closed: Falor's Journey rewritten around its canon anchors, poetics written, t'sai-vel added. Batch 26 added logic, games, science, technology and the starship; batch 25 finished the number system, with a ritual count by sevens beside base ten.
 - A 306-line phrasebook in 29 scenes, plus three sets of sayings and the tale formulas.
 - Three tales and lessons 1 to 8.
 - An interactive course: Foundations, Conversation and the first Literary units.
@@ -32,6 +32,7 @@ Seventeen VLD and fandom words were added as variants, among them *ashayam*, *k'
 | Write romance, flirting or a quarrel, in any era | `docs/emotive.md` (emotive endings and their fates; frank vs reserved words). The fandom endearments (*ashayam*, *k'diwa*, *taluhk*, *tal-kam*) are in the dictionary as intimate variants |
 | Write hospitality, confiding and courting, life between bondmates, desert survival, the war-Houses or a martial school | `docs/social-life.md` (the heart-whisper, life in the bond, the water-first, survival craft, rank in the Houses and the training hall, sayings) |
 | Tell a Vulcan story, or have a character tell one | `docs/tales.md` (the tale form from canon, and three tales with English: the sehlat who ate its tail, Falor's Journey, the kahs-wan) |
+| Write a Vulcan poem, song or formal speech | `docs/poetics.md` (counting syllables, the sung epic with its refrain, the two-line compressed verse that ends on the cut, and the five-move oration of the Council) |
 | Write the body, medicine, pon farr and plak tow clinically (anatomy, blood, breath, reproduction, the fever threshold, the healer's link) | `docs/anatomy.md` |
 | Write meditation, Surakian sayings, or the 22nd-century High Command | `docs/after-surak.md` (contemplative terms, the code of conduct, sayings, surveillance words, the sanctioned-speech particle) |
 | Write or translate Vulcan in fiction | `docs/style-guide.md` (voice by character, glossing, untranslatables, workflow) |

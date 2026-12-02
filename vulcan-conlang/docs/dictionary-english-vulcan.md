@@ -504,6 +504,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 - cloth, fabric — **teik** *noun* (Classical)
 - clothing, garments — **talmilot** *noun* (Classical)
 - cloud — **lenzhal** *noun* (Tribal)
+- clouded, cloudy — **lenzhaluk** *adjective* (Classical)
 - co-regulate, steady another's body through contact — **er-shimyak-tor** *verb* (Standard; clinical)
 - co-regulation — **er-shimyak-toruth** *noun* (Standard; clinical)
 - coast, shore — **tenur** *noun* (Tribal)
@@ -551,6 +552,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 - compose — **usish** *verb* (Classical)
 - composure, outward calm — **vikfoshol** *noun* (Unified)
 - compound (chemical) — **spush-k'unal** *noun* (Unified; technical)
+- compressed verse: two lines of seven syllables, one image and a turn, ending on the cut (Surakian) — **kut-kukon** *noun* (Unified)
 - computer — **sermuhsowash** *noun* (Standard)
 - conceal — **itar** *verb* (Classical)
 - concede (a bout or challenge) — **kal-vrek** *verb* (Classical)
@@ -931,6 +933,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 - envoy — **suluvik-veh** *noun* (Classical)
 - envy — **hunauk** *noun* (Tribal)
 - epic — **vat'es** *noun* (Classical)
+- epic song: a long tale sung in numbered verses with a refrain — **vat'es-sefik** *noun* (Classical)
 - epididymis — **unak-virvu** *noun* (Standard; clinical)
 - equal — **yakuh** *adjective* (Classical)
 - equality — **yakuhhol** *noun* (Classical)
@@ -1073,6 +1076,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 - finish — **kari** *verb* (Classical)
 - finished — **kariik** *adjective* (Classical)
 - fire and sand! (an old oath) — **far eh mazhiv** *interjection* (Classical; vulgar)
+- fire plain, a plain of lava and vents — **far-shefi** *noun* (Classical)
 - fire, burning — **far** *noun* (Tribal)
 - firepot, meditation flame — **far-volkis** *noun* (Classical)
 - first — **vauksakh** *adjective* (Classical)
@@ -1171,6 +1175,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 ## G
 
 - gain, earn — **yeev** *verb* (Tribal)
+- gained, earned — **yeevik** *adjective* (Classical)
 - galaxy — **kaunuzh** *noun* (Standard)
 - gambit — **krokh-motol** *noun* (Classical)
 - game — **sikil** *noun* (Classical)
@@ -2182,6 +2187,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 - optional — **toruuk** *adjective* (Classical)
 - or — **os** *conjunction* (Tribal)
 - orange — **khinuk** *adjective* (Classical)
+- oration, a formal speech in Council or Academy — **he'i-staribenuth** *noun* (Unified; formal)
 - orbit — **ro-khakik** *noun* (Classical)
 - orbit (verb) — **ro-khakik-tor** *verb* (Standard; technical)
 - ordeal, trial — **kas** *noun* (Tribal)
@@ -2821,6 +2827,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 - sleeve — **kur** *noun* (Classical)
 - slide — **lokhi** *verb* (Tribal)
 - slow — **yeikuf** *adjective* (Tribal)
+- slowed perceiving: heightened perception in which time is felt to slow (the plain word; t'sai-vel in the sacred register) — **yeikuf-vunin** *noun* (Classical)
 - slowness — **yeikufhol** *noun* (Classical)
 - small — **hik'ak** *adjective* (Tribal)
 - smallness — **hik'akhol** *noun* (Classical)
@@ -3008,6 +3015,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 
 ## T
 
+- t'sai-vel, the liminal state of heightened perception in which time is felt to slow — **t'sai-vel** *noun* (Classical; sacred)
 - table — **sasheish** *noun* (Tribal)
 - tactic — **tish-motol** *noun* (Classical)
 - tag (sentence-final: is it not so? surely) — **sheil** *particle* (Classical)

@@ -2188,32 +2188,32 @@
    "id": "falor",
    "title": "Falor's Journey",
    "after": "l-verse",
-   "setting": "A parent sings the opening verses of Falor's Journey, a tale of enlightenment in 348 verses, the tale Tuvok sings to frightened children in VOY \"Innocence\". A few verses are sung each night, closing with the night verse.",
+   "setting": "A parent sings Falor's Journey, a tale of enlightenment in 348 verses, the tale Tuvok sings to frightened children in VOY \"Innocence\": the opening verses, the night verse that closes each sitting, and the last verse. Then the parent asks, and the child concludes.",
    "lines": [
     {
      "who": "Verse 1",
-     "t": "Falor {home} {his-her}-{object-wizh} {depart}-{past-un}. {path} {long}, {night} {long}. Falor {walk}-{ongoing}.",
-     "en": "Falor left his home. The path was long, the night was long. Falor walks on."
+     "t": "{long-ago} Falor {in} {coast}-{plural} {clouded} t'Raal {live}-{past-un} {ev-reported}.",
+     "en": "Long ago, it is told, Falor lived on the clouded shores of Raal."
     },
     {
      "who": "Verse 2",
-     "t": "Falor {desert}-{object-wizh} {cross}-{past-un}. {sand} {hot}, {water-skin} {empty}. Falor {walk}-{ongoing}.",
-     "en": "Falor crossed the desert. The sand was hot, the water-skin empty. Falor walks on."
+     "t": "Falor {coast}-{plural} {clouded}-{object-wizh} {depart}-{past-un}. {path} {long}, {night} {long}. Falor {walk}-{ongoing}.",
+     "en": "Falor left the clouded shores. The path was long, the night was long. Falor walks on."
     },
     {
      "who": "Verse 3",
-     "t": "Falor {heya}-{object-wizh} {climb}-{past-un}. {wind} {cold}, {star}-{plural} {near}. Falor {walk}-{ongoing}.",
-     "en": "Falor climbed the mountain. The wind was cold, the stars near. Falor walks on."
+     "t": "Falor {fire-plain}-{plural} {barren}-{object-wizh} {cross}-{past-un}. {sand} {hot}, {water-skin} {empty}. Falor {walk}-{ongoing}.",
+     "en": "Falor crossed the barren Fire Plains. The sand was hot, the water-skin empty. Falor walks on."
     },
     {
      "who": "Verse 4",
-     "t": "Falor {fear} {his-her}-{object-wizh} {meet}-{past-un}. {fear}-{object-wizh} {look}-{past-un}, {set-aside}-{past-un}. Falor {walk}-{ongoing}.",
-     "en": "Falor met his fear. He looked at it, and set it aside. Falor walks on."
+     "t": "Falor {sage} T'Para-{object-wizh} {meet}-{past-un}. T'Para Falor{toward} {knowledge} {his-her}-{object-wizh} {give}-{past-un}. Falor {walk}-{ongoing}.",
+     "en": "Falor met the sage T'Para. T'Para gave Falor her knowledge. Falor walks on."
     },
     {
      "who": "Verse 5",
-     "t": "Falor {teacher}-{object-wizh} {ask}-{past-un}: {where} {truth}? {teacher} {answer}-{past-un}: {walk}. Falor {walk}-{ongoing}.",
-     "en": "Falor asked a teacher: \"Where is truth?\" The teacher answered: \"Walk.\" Falor walks on."
+     "t": "Falor {ascetic}-{plural} t'Kir{toward} {come}-{past-un}. {ascetic}-{plural} {knowledge}-{object-wizh} {keep}-{past-un}; {not} {speak}-{past-un}. Falor {walk}-{ongoing}.",
+     "en": "Falor came to the silent monks of Kir. The monks kept their knowledge; they did not speak. Falor walks on."
     },
     {
      "who": "Night verse",
@@ -2222,33 +2222,43 @@
     },
     {
      "who": "Verse 348",
-     "t": "Falor {home}{toward} {return}-{past-un}. {home} {same}; Falor {not} {same}. {journey} {end}.",
-     "en": "Falor returned home. The home was the same; Falor was not. The journey ends."
+     "t": "Falor {coast}-{plural} {clouded}{toward} {return}-{past-un}. {coast}-{plural} {same}; Falor {not} {same}. Falor {wan}-{plural}{toward} {knowledge} {his-her}-{object-wizh} {give}-{past-un}. {journey} {end}.",
+     "en": "Falor returned to the clouded shores. The shores were the same; Falor was not. Falor gave his knowledge to the children. The journey ends."
+    },
+    {
+     "who": "Teller",
+     "t": "{story} {end}. {what} {tu} {conclude}?",
+     "en": "The tale ends. What do you conclude?"
+    },
+    {
+     "who": "Child",
+     "t": "{knowledge} {shared}, {knowledge} {gained} {than} {more} {taluhk}, {ev-inferred}.",
+     "en": "Knowledge shared is more precious than knowledge gained. I conclude."
     }
    ],
    "questions": [
     {
-     "q": "What does Falor do after every trial?",
-     "right": "He walks on",
+     "q": "What did T'Para do with her knowledge?",
+     "right": "She gave it to Falor",
      "wrong": [
-      "He returns home",
-      "He rests"
+      "She kept it",
+      "She hid it"
      ]
     },
     {
-     "q": "What does Falor do with his fear?",
-     "right": "He looks at it and sets it aside",
+     "q": "What did the monks of Kir do with theirs?",
+     "right": "They kept it and did not speak",
      "wrong": [
-      "He runs from it",
-      "He fights it"
+      "They gave it to Falor",
+      "They lost it"
      ]
     },
     {
-     "q": "In the last verse, what has changed?",
-     "right": "Falor, not his home",
+     "q": "Who says what the tale means?",
+     "right": "The child, with aukh",
      "wrong": [
-      "His home",
-      "Nothing"
+      "The teller",
+      "No one"
      ]
     }
    ]

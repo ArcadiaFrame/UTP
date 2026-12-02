@@ -410,3 +410,21 @@ navigation *vikezhuth*, warp drive *gar-toos* and others) and were reused rather
   "focused light", interface *khi-itat* "between-face", device, alert, evacuate, orbit, ensign, mission, ship's
   log, stardate *mune-tanakh* "star-day", quarters, airlock *funa-sral* "breath-lock", curriculum, data file.
 - **Medicine:** vaccine *pu-nazhe* "fore-cure", surgery, physician, sickbay.
+
+## Open items: poetics, Falor's Journey, t'sai-vel (3,808 entries, 2 Dec 2026)
+
+The items left open before the push to 12,000. 8 new entries; 0 errors; no earlier form or id changed.
+
+- **IPA of a final glottal stop.** The ipa column dropped a word-final apostrophe, so *pok'* read as *pok*. The
+  stop is now kept (*pokʔ*). Only the ipa column changed, in 24 rows; no spelling changed.
+- **t'sai-vel** (sacred, Classical, an anchor from Arcadia): kept in its Classical sound as an accepted exception,
+  because law C1 (*ai > ei*) would give *t'sei-vel* and liturgical words resist sound change. With it, the general
+  term *yeikuf-vunin* "slow perception".
+- **Falor's Journey** rewritten around its canon landmarks (VOY "Innocence"): the clouded shores of Raal, the barren
+  Fire Plains, the sage T'Para, the silent monks of Kir, and the lesson that knowledge shared outweighs knowledge
+  gained. New words for it: *yeevik* "gained", *lenzhaluk* "clouded", *far-shefi* "Fire Plains". The refrain is
+  *Falor sil-pil* "Falor walks on". No line sung on screen is used. The course story follows the new text.
+- **Poetics** (`docs/poetics.md`): the sung epic *vat'es-sefik*, the two-line compressed verse *kut-kukon* (Unified;
+  seven and seven, ending on the cut *kut-khi*), and the five-move oration *he'i-staribenuth* (Unified), built on the
+  existing *staribenuth* "the act of speaking". Every line's syllables were counted and every word is in the
+  dictionary.

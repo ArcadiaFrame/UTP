@@ -1885,3 +1885,10 @@ quarters,"quarters, crew lodging",noun,making,Standard,everyday,{crew}-{home},cr
 airlock,airlock,noun,making,Standard,technical,{breath}-{lock},breath-lock (batch 26)
 curriculum,curriculum,noun,making,Classical,everyday,{lesson}-{path},lesson-path (batch 26)
 data-file,file (of data),noun,making,Standard,technical,{record}-{scroll},record-scroll (batch 26)
+slow-perception,slowed perceiving: heightened perception in which time is felt to slow (the plain word; t'sai-vel in the sacred register),noun,mind,Classical,everyday,{slow}-{perception},"the state's two marks, time slowed and the senses widened, in plain Classical words; not a calque of English 'flow' or 'zone'"
+gained,"gained, earned",adjective,quality,Classical,everyday,{gain}+{participle-ik},"participle in canon -ik (seheik ""declared""), as shared tooveethik"
+clouded,"clouded, cloudy",adjective,nature,Classical,everyday,{cloud}+{adjectival},"having clouds: the clouded shores of Raal (canon VOY ""Innocence"")"
+fire-plain,"fire plain, a plain of lava and vents",noun,nature,Classical,everyday,{far}-{plain},"the Fire Plains of Falor's Journey (canon VOY ""Innocence""), as the salt flats are sasar-shefi 'salt plain'"
+epic-song,epic song: a long tale sung in numbered verses with a refrain,noun,speech,Classical,everyday,{epic}-{song},the oldest verse form (poetics.md); Falor's Journey is its model
+silence-poem,"compressed verse: two lines of seven syllables, one image and a turn, ending on the cut (Surakian)",noun,speech,Unified,everyday,{silence}-{poem},Surak's verse ends in silence: an evidential or kon closes it as a cutting word closes a haiku
+oration,"oration, a formal speech in Council or Academy",noun,speech,Unified,formal,{council}-{speak-act},"council-speaking: Latin oratio, Japanese enzetsu; the Roman order of a speech (poetics.md)"

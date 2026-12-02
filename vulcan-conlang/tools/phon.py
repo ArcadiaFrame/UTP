@@ -26,7 +26,7 @@ ENGLISH = {"spock", "spohkh", "saavik", "michael", "tucker"}
 
 def words(form):
     text = re.sub(r"[^a-z' ]", " ", form.lower().replace("-", " ").replace("...", " "))
-    return [w.strip("'") for w in text.split() if w.strip("'")]
+    return [w.lstrip("'") for w in text.split() if w.strip("'")]     # a final ' is a glottal stop (pok'): keep it
 
 
 def segment(word):

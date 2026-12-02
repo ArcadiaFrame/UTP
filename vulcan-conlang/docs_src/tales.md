@@ -53,17 +53,21 @@ The saying: *{sehlat} {relative} {tail} {his-her}-{object-wizh} {eat}-{past-un}*
 
 ## 2. Falor's Journey (opening verses and the last)
 
-Sung to children at night (design; canon gives only the title, the subject and the number of verses). Each verse is a trial in two clauses and the refrain *Falor {walk}-{ongoing}*, "Falor walks on." The refrain stays in the ongoing present, so the journey is never finished until verse 348.
+Sung to children at night. Canon (VOY "Innocence") gives the title, the subject (a tale of enlightenment), 348 verses, and its landmarks: the clouded shores of Raal, the barren Fire Plains, the sage T'Para and the silent monks of Kir, with the lesson that knowledge shared is worth more than knowledge gained. The words are design, and none of the lines sung on screen is used. One *{ev-reported}* opens the telling. Each verse is a trial in two clauses and the refrain *Falor {walk}-{ongoing}*, "Falor walks on," kept in the ongoing present so the journey is never finished until verse 348. The tale is a ring: it leaves the clouded shores and comes back to them. T'Para gives what she knows; the monks of Kir keep theirs; the teller never says which is better. The child says it.
 
 | | Vulcan | English |
 |---|---|---|
-| Verse 1 | *Falor {home} {his-her}-{object-wizh} {depart}-{past-un}.* *{path} {long}, {night} {long}.* *Falor {walk}-{ongoing}.* | Falor left his home. The path was long, the night was long. Falor walks on. |
-| Verse 2 | *Falor {desert}-{object-wizh} {cross}-{past-un}.* *{sand} {hot}, {water-skin} {empty}.* *Falor {walk}-{ongoing}.* | Falor crossed the desert. The sand was hot, the water-skin empty. Falor walks on. |
-| Verse 3 | *Falor {heya}-{object-wizh} {climb}-{past-un}.* *{wind} {cold}, {star}-{plural} {near}.* *Falor {walk}-{ongoing}.* | Falor climbed the mountain. The wind was cold, the stars near. Falor walks on. |
-| Verse 4 | *Falor {fear} {his-her}-{object-wizh} {meet}-{past-un}.* *{fear}-{object-wizh} {look}-{past-un}, {set-aside}-{past-un}.* *Falor {walk}-{ongoing}.* | Falor met his fear. He looked at it, and set it aside. Falor walks on. |
-| Verse 5 | *Falor {teacher}-{object-wizh} {ask}-{past-un}:* *{where} {truth}?* *{teacher} {answer}-{past-un}:* *{walk}.* *Falor {walk}-{ongoing}.* | Falor asked a teacher: "Where is truth?" The teacher answered: "Walk." Falor walks on. |
+| Verse 1 | *{long-ago} Falor {in} {coast}-{plural} {clouded} t'Raal {live}-{past-un} {ev-reported}.* | Long ago, it is told, Falor lived on the clouded shores of Raal. |
+| Verse 2 | *Falor {coast}-{plural} {clouded}-{object-wizh} {depart}-{past-un}.* *{path} {long}, {night} {long}.* *Falor {walk}-{ongoing}.* | Falor left the clouded shores. The path was long, the night was long. Falor walks on. |
+| Verse 3 | *Falor {fire-plain}-{plural} {barren}-{object-wizh} {cross}-{past-un}.* *{sand} {hot}, {water-skin} {empty}.* *Falor {walk}-{ongoing}.* | Falor crossed the barren Fire Plains. The sand was hot, the water-skin empty. Falor walks on. |
+| Verse 4 | *Falor {sage} T'Para-{object-wizh} {meet}-{past-un}.* *T'Para Falor{toward} {knowledge} {his-her}-{object-wizh} {give}-{past-un}.* *Falor {walk}-{ongoing}.* | Falor met the sage T'Para. T'Para gave Falor her knowledge. Falor walks on. |
+| Verse 5 | *Falor {ascetic}-{plural} t'Kir{toward} {come}-{past-un}.* *{ascetic}-{plural} {knowledge}-{object-wizh} {keep}-{past-un}; {not} {speak}-{past-un}.* *Falor {walk}-{ongoing}.* | Falor came to the silent monks of Kir. The monks kept their knowledge; they did not speak. Falor walks on. |
 | Night verse | *{night} {come}-{past-un}.* *{rest}, {wan}-{kam}.* *Falor {tomorrow} {dungi} {walk}.* | Night has come. Rest, little one. Falor will walk tomorrow. |
-| Verse 348 | *Falor {home}{toward} {return}-{past-un}.* *{home} {same}; Falor {not} {same}.* *{journey} {end}.* | Falor returned home. The home was the same; Falor was not. The journey ends. |
+| Verse 348 | *Falor {coast}-{plural} {clouded}{toward} {return}-{past-un}.* *{coast}-{plural} {same}; Falor {not} {same}.* *Falor {wan}-{plural}{toward} {knowledge} {his-her}-{object-wizh} {give}-{past-un}.* *{journey} {end}.* | Falor returned to the clouded shores. The shores were the same; Falor was not. Falor gave his knowledge to the children. The journey ends. |
+| Teller | *{story} {end}.* *{what} {tu} {conclude}?* | The tale ends. What do you conclude? |
+| Child | *{knowledge} {shared}, {knowledge} {gained} {than} {more} {taluhk}, {ev-inferred}.* | Knowledge shared is more precious than knowledge gained. I conclude. |
+
+The saying: *Falor {walk}-{ongoing}*, "Falor walks on": said to one who has not yet arrived, and does not need to.
 
 ## 3. The kahs-wan
 

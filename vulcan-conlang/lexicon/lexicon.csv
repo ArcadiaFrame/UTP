@@ -51,7 +51,7 @@ V0049,ut,ut,ut,ut,ut,ut,"rite, observance",noun,ritual,anchor,Tribal,everyday,,,
 V0050,kal,kal,kal,kal,kal,kal,"challenge, contest",noun,conflict,anchor,Tribal,everyday,,,,,"in kal-if-fee, kal-toh",reconstructed,,
 V0051,ifee,ifee,ifee,ifee,ifee,ifiː,"summons, call",noun,speech,anchor,Tribal,ceremonial,,,,,in kal-if-fee,reconstructed,,
 V0052,i,i,i,i,i,i,of the (linker in compounds),particle,function,anchor,Tribal,everyday,,,,,in kar-i-far,reconstructed,,
-V0053,t',t',t',t',t',t,"of, belonging to; later the female name prefix",particle,function,anchor,Tribal,everyday,,,,,"in t'Kolinahr; T'Pau, T'Pol",reconstructed,,
+V0053,t',t',t',t',t',tʔ,"of, belonging to; later the female name prefix",particle,function,anchor,Tribal,everyday,,,,,"in t'Kolinahr; T'Pau, T'Pol",reconstructed,,
 V0054,nash,nash,nash,nash,nash,naʃ,this,determiner,function,anchor,Tribal,everyday,,,,,VLI-compatible (Golic nash),reconstructed,,Adopted from the VLI with credit
 V0055,toward,fi,fi,fi,fi,fi,"toward, to (suffix)",particle,function,anchor,Classical,everyday,,,,,"ENT ""Home"" (Vulkanfi)",reconstructed,,Bound suffix: Vulkanfi to Vulcan
 V0056,komihn,,komihn,,,komihn,Human,noun,kin,loan,Standard,everyday,,komihn,,,Star Trek II,loan,,Federation-era loan from English 'human'
@@ -197,7 +197,7 @@ V0199,now,tir,tir,tir,tir,tir,now,adverb,time,core,Tribal,everyday,,,,,,generate
 V0200,one,vauk,vauk,vauk,vauk,vauk,one,number,number,core,Tribal,everyday,,,,,,generated,,
 V0201,two,yik,yik,yik,yik,jik,two,number,number,core,Tribal,everyday,,,,,,generated,,
 V0202,three,veet,veet,veet,viet,viːt,three,number,number,core,Tribal,everyday,,,,,,generated,,
-V0203,many,okʼ,ok',ok',okh,ok,many,determiner,number,core,Tribal,everyday,,,,,,generated,,
+V0203,many,okʼ,ok',ok',okh,okʔ,many,determiner,number,core,Tribal,everyday,,,,,,generated,,
 V0204,koon-ut,,koon-ut,koon-ut,koon-ut,kuːn ut,marriage,noun,bond,compound,Tribal,everyday,koon-ut,,,,"VOY ""Blood Fever""",compound,,
 V0205,koon-ut-kalifee,,koon-ut-kal-if-fee,koon-ut-kalifee,koon-ut-kalifee,kuːn ut kalifiː,marriage or challenge (the rite),noun,ritual,compound,Tribal,ceremonial,koon-ut-kal+ifee,koon-ut-kal-if-fee,koon-ut-kalifee,,"TOS ""Amok Time""",compound,"Screen spelling kept: koon-ut-kal-if-fee, as heard on screen (audit, Nov 2026)",Sound law alone gives vulcan 'koon-ut-kalifee'.
 V0206,kaswan,,kahs-wan,kaswan,kaswan,kaswan,maturity ordeal,noun,ritual,compound,Tribal,everyday,kas+wan,kahs-wan,,,"TAS ""Yesteryear""",compound,"Screen spelling kept: kahs-wan, as heard on screen (audit, Nov 2026)",'child's ordeal' Sound law alone gives vulcan 'kaswan'.
@@ -318,7 +318,7 @@ V0322,dif-tor e smusma,,dif-tor he smusma,dif-tor he smusma,nif-tor hi smusma,di
 V0323,eat,sokzha,sokzha,sokzha,rokzha,sokʒa,eat,verb,food,core,Tribal,everyday,,,,,,generated,,Regenerated in batch 2: its batch 1 form *kam clashed with the canon diminutive -kam
 V0324,six,seesh,seesh,seesh,riesh,siːʃ,six,number,number,core,Tribal,everyday,,,,,,generated,,"Regenerated: law C1 was narrowed to keep canon aifa, which turned *air into the English word air"
 V0325,past-un,un,un,un,un,un,-un (past tense suffix),suffix,grammar,aligned,Classical,everyday,,,,,"ENT ""Home"" (lorun ""brought"")",aligned,,Medium confidence
-V0326,perfect-ki,ki',ki',ki',ki',ki,ki'- (completed action: has done),prefix,grammar,aligned,Classical,everyday,,,,,"Star Trek III (ki'sarlah ""it has come"")",aligned,,Medium confidence
+V0326,perfect-ki,ki',ki',ki',ki',kiʔ,ki'- (completed action: has done),prefix,grammar,aligned,Classical,everyday,,,,,"Star Trek III (ki'sarlah ""it has come"")",aligned,,Medium confidence
 V0327,object-wizh,wizh,wizh,wizh,wizh,wiʒ,-wizh (object marker),suffix,grammar,aligned,Classical,everyday,,,,,"ENT ""Home"" (valdewizh, colleague as object)",aligned,,Medium confidence
 V0328,them-bi,mpi,bi,bi,mni,bi,"-bi (it, them: object attached to a verb)",suffix,grammar,aligned,Classical,everyday,,,,,"Star Trek: TMP (hif-bi ""give them"")",aligned,,mp > b
 V0329,participle-ik,ik,ik,ik,ik,ik,"-ik (participle: -ed, having been)",suffix,grammar,aligned,Tribal,everyday,,,,,"The Romulan Way (seheik ""declared"")",aligned,,"Romulan -ann (Rihann-su ""the Declared""); frees ik from the batch 1 word for yes"
@@ -354,7 +354,7 @@ V0360,ship,shelek,shelek,shelek,rhelik,ʃelek,ship; later also starship,noun,mak
 V0361,engine,toos,toos,toos,toos,tuːs,engine,noun,making,core,Standard,everyday,,,,,,generated,,
 V0362,signal,skak,skak,skak,skann,skak,"signal, transmission",noun,speech,core,Classical,everyday,,,,,,generated,,
 V0363,transmit,lhauqli,laukli,lhauqli,llauqhli,laukli,transmit,verb,speech,core,Classical,everyday,,,,,,generated,,
-V0364,receive,klekʼ,klek',klek',klekh,klek,receive,verb,making,core,Tribal,everyday,,,,,,generated,,
+V0364,receive,klekʼ,klek',klek',klekh,klekʔ,receive,verb,making,core,Tribal,everyday,,,,,,generated,,
 V0365,sensor,,nalsowash,nalsowash,nalrowash,nalsowaʃ,sensor,noun,perception,compound,Classical,everyday,{feel}+{instrument},,,,,compound,,Built: LA sensorium
 V0366,shield,haushmik,haushmik,haushmik,haushmik,hauʃmik,"shield, barrier",noun,conflict,core,Classical,everyday,,,,,,generated,,
 V0367,course,zhalhuk,zhaluk,zhalhuk,zhalluk,ʒaluk,"course, heading",noun,motion,core,Classical,everyday,,,,,,generated,,
@@ -419,7 +419,7 @@ V0425,drink-hon,sesar,sesar,sesar,risar,sesar,drink,verb,food,core,Classical,hon
 V0426,come-hon,krom,krom,krom,krom,krom,"come, go, be present",verb,motion,core,Classical,honorific,,,,,,generated,,
 V0427,say-hon,ulat,ulat,ulat,ulat,ulat,"say, speak",verb,speech,core,Classical,honorific,,,,,,generated,,
 V0428,say-hum,momi,momi,momi,momi,momi,"say, report",verb,speech,core,Classical,humble,,,,,,generated,,
-V0429,see-hon,kukʼ,kuk',kuk',kukh,kuk,"see, look upon",verb,perception,core,Classical,honorific,,,,,,generated,,
+V0429,see-hon,kukʼ,kuk',kuk',kukh,kukʔ,"see, look upon",verb,perception,core,Classical,honorific,,,,,,generated,,
 V0430,give-hum,orer,orer,orer,oraer,orer,"offer up, give",verb,making,core,Classical,humble,,,,,,generated,,
 V0431,receive-hum,kilash,kilash,kilash,kilash,kilaʃ,receive,verb,making,core,Classical,humble,,,,,,generated,,
 V0432,die-hon,kleen,kleen,kleen,kleen,kliːn,"pass on, die",verb,death,core,Classical,honorific,,,,,,generated,,
@@ -627,7 +627,7 @@ V0633,ozh'esta,ozh'esta,ozh'esta,ozh'esta,ozh'esta,oʒʔesta,"ozh'esta, the two-
 V0634,ongoing,pil,pil,pil,pil,pil,"ongoing (verb suffix: is doing, was doing)",suffix,grammar,core,Classical,everyday,,,,,,generated,,Progressive aspect
 V0635,comp,meen,meen,meen,mien,miːn,"that (particle introducing what is said, known or thought)",particle,grammar,core,Classical,everyday,,,,,,generated,,Starts a reported clause
 V0636,hortative,thu,thu,thu,thu,θu,let us (particle: shall we),particle,grammar,core,Classical,everyday,,,,,,generated,,
-V0637,would,akʼ,ak',ak',akh,ak,"would (particle: hypothetical, contrary to fact)",particle,grammar,core,Unified,everyday,,,,,,generated,,
+V0637,would,akʼ,ak',ak',akh,akʔ,"would (particle: hypothetical, contrary to fact)",particle,grammar,core,Unified,everyday,,,,,,generated,,
 V0638,most,nit,nit,nit,nit,nit,most (superlative),adverb,function,core,Classical,everyday,,,,,,generated,,
 V0639,ordinal,sakh,sakh,sakh,rakh,sax,"ordinal (number suffix: -th, -st)",suffix,grammar,core,Classical,everyday,,,,,,generated,,
 V0640,adverbial,fu,fu,fu,fu,fu,"adverbial (suffix: -ly, in that manner)",suffix,grammar,core,Classical,everyday,,,,,,generated,,Productive from the Classical era; Surak-era philosophy multiplied its use
@@ -637,7 +637,7 @@ V0643,it,shu,shu,shu,rhu,ʃu,"it (thing, standing alone)",pronoun,function,core,
 V0644,our,thit,thit,thit,thit,θit,our,determiner,function,core,Classical,everyday,,,,,,generated,,Everyday form; dakh is liturgical
 V0645,which,nuh,nuh,nuh,nuh,nə,which,pronoun,function,core,Classical,everyday,,,,,,generated,,
 V0646,whose,lau,lau,lau,lau,lau,whose,pronoun,function,core,Classical,everyday,,,,,,generated,,
-V0647,how-many,,ar-ok',ar-ok',ar-okh,arok,"how many, how much",adverb,function,compound,Classical,everyday,{how}-{many},,,,,compound,,Built: how + many: JA iku-tsu
+V0647,how-many,,ar-ok',ar-ok',ar-okh,arokʔ,"how many, how much",adverb,function,compound,Classical,everyday,{how}-{many},,,,,compound,,Built: how + many: JA iku-tsu
 V0648,while,khuk,khuk,khuk,khuk,xuk,while (conjunction),conjunction,function,core,Classical,everyday,,,,,,generated,,
 V0649,until,kil,kil,kil,kil,kil,until,particle,grammar,core,Classical,everyday,,,,,,generated,,
 V0650,although,eet,eet,eet,eit,iːt,although,conjunction,function,core,Unified,everyday,,,,,,generated,,
@@ -656,7 +656,7 @@ V0662,indeed,tei,tei,tei,tii,tei,"indeed, it is so",adverb,speech,core,Classical
 V0663,of-course,uhk,uhk,uhk,uhk,ək,"of course, naturally",adverb,speech,core,Classical,everyday,,,,,,generated,,
 V0664,agreed,el,el,el,el,el,agreed (reply),interjection,speech,core,Unified,everyday,,,,,,generated,,
 V0665,understood,ush,ush,ush,ush,uʃ,understood (reply),interjection,speech,core,Unified,everyday,,,,,,generated,,
-V0666,pardon,pokʼ,pok',pok',pokh,pok,"pardon, excuse me",interjection,speech,core,Classical,formal,,,,,,generated,,
+V0666,pardon,pokʼ,pok',pok',pokh,pokʔ,"pardon, excuse me",interjection,speech,core,Classical,formal,,,,,,generated,,
 V0667,farewell,ook,ook,ook,ook,uːk,farewell,interjection,speech,core,Classical,everyday,,,,,,generated,,
 V0668,welcome,ev,ev,ev,ev,ev,welcome (greeting a guest),interjection,speech,core,Classical,everyday,,,,,,generated,,
 V0669,apologize,keshir,keshir,keshir,kishir,keʃir,apologize,verb,speech,core,Classical,everyday,,,,,,generated,,
@@ -735,7 +735,7 @@ V0741,hard,pluk,pluk,pluk,pluk,pluk,hard,adjective,quality,core,Tribal,everyday,
 V0742,soft,selha,sela,selha,rilla,sela,soft,adjective,quality,core,Tribal,everyday,,,,,,generated,,
 V0743,quiet,ketor,ketor,ketor,kitoar,ketor,quiet,adjective,quality,core,Classical,everyday,,,,,,generated,,
 V0744,loud,shate,shate,shate,rhatae,ʃate,loud,adjective,quality,core,Classical,everyday,,,,,,generated,,
-V0745,simple,kinkekʼ,kingek',kingek',kinhaekh,kiŋek,simple,adjective,quality,core,Classical,everyday,,,,,,generated,,
+V0745,simple,kinkekʼ,kingek',kingek',kinhaekh,kiŋekʔ,simple,adjective,quality,core,Classical,everyday,,,,,,generated,,
 V0746,strange,spaul,spaul,spaul,spaul,spaul,strange,adjective,quality,core,Classical,everyday,,,,,,generated,,
 V0747,familiar,,wasamuk,wasamuk,wasamuk,wasamuk,familiar,adjective,quality,compound,Classical,everyday,{family}+{adjectival},,,,,compound,,"Built: LA familiaris < familia, EN familiar"
 V0748,different,saro,saro,saro,raroa,saro,different,adjective,quality,core,Classical,everyday,,,,,,generated,,
@@ -803,7 +803,7 @@ V0809,illogical,,suhk-kthiauk,suhk-kthiauk,ruhk-kthiauk,səkθiauk,illogical,adj
 V0810,kitchen,,meiwipuhl,meiwipuhl,miiwipuhl,meiwipəl,kitchen,noun,artifact,compound,Classical,everyday,{cook}+{place-suf},,,,,compound,,"Built: LA coquina < coquere, JA dai-dokoro"
 V0811,chair,spev,spev,spev,spev,spev,chair,noun,artifact,core,Classical,everyday,,,,,,generated,,
 V0812,mat,kekʼthaf,kek'thaf,kek'thaf,kikhthaf,kekʔθaf,"mat, floor cushion",noun,artifact,core,Classical,everyday,,,,,,generated,,
-V0813,blanket,koovekʼ,koovek',koovek',koovaekh,kuːvek,blanket,noun,artifact,core,Classical,everyday,,,,,,generated,,
+V0813,blanket,koovekʼ,koovek',koovek',koovaekh,kuːvekʔ,blanket,noun,artifact,core,Classical,everyday,,,,,,generated,,
 V0814,shelf,srak,srak,srak,hrann,srak,shelf,noun,artifact,core,Classical,everyday,,,,,,generated,,
 V0815,box,shara,shara,shara,rhara,ʃara,box,noun,artifact,core,Classical,everyday,,,,,,generated,,
 V0816,bag,shalash,shalash,shalash,rhalash,ʃalaʃ,bag,noun,artifact,core,Classical,everyday,,,,,,generated,,
@@ -812,7 +812,7 @@ V0818,lock,sral,sral,sral,hral,sral,lock,noun,artifact,core,Classical,everyday,,
 V0819,stairs,stel,stel,stel,stel,stel,"stairs, steps",noun,artifact,core,Classical,everyday,,,,,,generated,,
 V0820,floor,vrar,vrar,vrar,vrar,vrar,floor,noun,artifact,core,Classical,everyday,,,,,,generated,,
 V0821,ceiling,qowai,kowei,qowei,qhowa,kowei,ceiling,noun,artifact,core,Classical,everyday,,,,,,generated,,
-V0822,courtyard,uh'okʼ,uh'ok',uh'ok',uh'okh,əʔok,courtyard,noun,artifact,core,Classical,everyday,,,,,,generated,,
+V0822,courtyard,uh'okʼ,uh'ok',uh'ok',uh'okh,əʔokʔ,courtyard,noun,artifact,core,Classical,everyday,,,,,,generated,,
 V0823,gate,kosul,kosul,kosul,kosul,kosul,gate,noun,artifact,core,Tribal,everyday,,,,,,generated,,
 V0824,fountain,fot,fot,fot,fot,fot,fountain,noun,artifact,core,Classical,everyday,,,,,,generated,,
 V0825,bath,,kizhnupuhl,kizhnupuhl,kizhnupuhl,kiʒnupəl,"bath, bathing room",noun,artifact,compound,Classical,everyday,{wash}+{place-suf},,,,,compound,,"Built: LA balneum, JA fu-ro-ba"
@@ -945,7 +945,7 @@ V0951,north,krut,krut,krut,krut,krut,north,noun,place,core,Tribal,everyday,,,,,,
 V0952,south,shat'ak,shat'ak,shat'ak,rhat'ann,ʃatʔak,south,noun,place,core,Tribal,everyday,,,,,,generated,,
 V0953,east,,vran-skur,vran-skur,vran-skur,vranskur,east,noun,place,compound,Tribal,everyday,{sun}-{rise},,,,,compound,,Built: LA oriens 'rising'
 V0954,west,,vran-kener,vran-kener,vran-kinaer,vrankener,west,noun,place,compound,Tribal,everyday,{sun}-{fall},,,,,compound,,Built: LA occidens 'falling'
-V0955,left,steikʼ,steik',steik',steikh,steik,left,noun,place,core,Tribal,everyday,,,,,,generated,,
+V0955,left,steikʼ,steik',steik',steikh,steikʔ,left,noun,place,core,Tribal,everyday,,,,,,generated,,
 V0956,right-side,piluf,piluf,piluf,piluf,piluf,right (side),noun,place,core,Tribal,everyday,,,,,,generated,,
 V0957,inside,khat,khat,khat,khat,xat,"inside, within",particle,function,core,Tribal,everyday,,,,,,generated,,
 V0958,outside,tol,tol,tol,tol,tol,outside,particle,function,core,Tribal,everyday,,,,,,generated,,
@@ -988,7 +988,7 @@ V0994,date,kʼut,k'ut,k'ut,khut,kʔut,date,noun,time,core,Classical,everyday,,,,
 V0995,deck,kitki,kitki,kitki,kitki,kitki,deck,noun,making,core,Classical,everyday,,,,,,generated,,
 V0996,corridor,wauqa,wauka,wauqa,wauqha,wauka,"corridor, passage",noun,making,core,Standard,everyday,,,,,,generated,,
 V0997,hull,sanuhsh,sanuhsh,sanuhsh,ranuhsh,sanəʃ,hull,noun,making,core,Classical,everyday,,,,,,generated,,
-V0998,hatch,luhfokʼ,luhfok',luhfok',luhfoakh,ləfok,hatch,noun,making,core,Classical,everyday,,,,,,generated,,
+V0998,hatch,luhfokʼ,luhfok',luhfok',luhfoakh,ləfokʔ,hatch,noun,making,core,Classical,everyday,,,,,,generated,,
 V0999,console,toror,toror,toror,toroar,toror,console,noun,making,core,Standard,everyday,,,,,,generated,,
 V1000,screen,sairlen,seirlen,seirlen,rarlaen,seirlen,"viewscreen, screen",noun,making,core,Standard,everyday,,,,,,generated,,
 V1001,weapon,uhvuht,uhvuht,uhvuht,uhvuht,əvət,weapon,noun,making,core,Tribal,everyday,,,,,,generated,,
@@ -1004,7 +1004,7 @@ V1010,alarm,,keshilsowash,keshilsowash,kishilrowash,keʃilsowaʃ,alarm,noun,maki
 V1011,ship-bridge,,harikpuhl,harikpuhl,harikpuhl,harikpəl,"ship's bridge, command deck",noun,making,compound,Standard,everyday,{command-v}+{place-suf},,,,,compound,,Built: the command place
 V1012,cargo,naka,naka,naka,naka,naka,cargo,noun,making,core,Classical,everyday,,,,,,generated,,
 V1013,fuel,,k'i'o-wul,k'i'o-wul,khi'o-wul,kʔiʔowul,fuel,noun,making,compound,Standard,everyday,{burn}-{thing},,,,,compound,,Built: JA nen-ryou 'burning material'
-V1014,scan,vinikʼ,vinik',vinik',vinikh,vinik,scan,verb,making,core,Standard,everyday,,,,,,generated,,
+V1014,scan,vinikʼ,vinik',vinik',vinikh,vinikʔ,scan,verb,making,core,Standard,everyday,,,,,,generated,,
 V1015,dock,kof,kof,kof,kof,kof,"dock, moor",verb,making,core,Classical,everyday,,,,,,generated,,
 V1016,launch,veit,veit,veit,viit,veit,launch,verb,making,core,Standard,everyday,,,,,,generated,,
 V1017,land-v,sak,sak,sak,rann,sak,"land, set down",verb,making,core,Standard,everyday,,,,,,generated,,
@@ -1062,7 +1062,7 @@ V1068,call-on,keivlee,keivlee,keivlee,kiivlee,keivliː,"call on, pay a visit",ve
 V1069,receive-guest,nalot,nalot,nalot,naloat,nalot,"welcome in, take in as a guest",verb,making,core,Classical,everyday,,,,,,generated,,
 V1070,wet,kles,kles,kles,kles,kles,wet,adjective,quality,core,Tribal,everyday,,,,,,generated,,
 V1071,sharp,valek,valek,valek,valik,valek,sharp,adjective,quality,core,Tribal,everyday,,,,,,generated,,
-V1072,dull,tikhtʼokʼ,tikht'ok',tikht'ok',tikhthoakh,tixtʔok,dull,adjective,quality,core,Classical,everyday,,,,,,generated,,
+V1072,dull,tikhtʼokʼ,tikht'ok',tikht'ok',tikhthoakh,tixtʔokʔ,dull,adjective,quality,core,Classical,everyday,,,,,,generated,,
 V1073,bright,kathek,kathek,kathek,kathik,kaθek,bright,adjective,quality,core,Tribal,everyday,,,,,,generated,,
 V1074,dark,sotit,sotit,sotit,rotit,sotit,dark,adjective,quality,core,Tribal,everyday,,,,,,generated,,
 V1075,deep,tʼesh,t'esh,t'esh,thesh,tʔeʃ,deep,adjective,quality,core,Tribal,everyday,,,,,,generated,,
@@ -1299,7 +1299,7 @@ V1306,tolerate,vauf,vauf,vauf,vauf,vauf,tolerate,verb,mind,core,Classical,everyd
 V1307,respect-v,,fo'ri-tor,fo'ri-tor,fo'ri-tor,foʔritor,respect (verb),verb,mind,compound,Classical,everyday,{respect}-{tor},,,,,compound,,Built: JA son-kei suru
 V1308,heed,nawon,nawon,nawon,nawoan,nawon,"heed, take counsel",verb,mind,core,Classical,everyday,,,,,,generated,,
 V1309,forbid,faresh,faresh,faresh,faraesh,fareʃ,forbid,verb,mind,core,Classical,everyday,,,,,,generated,,
-V1310,reveal,nuwekʼ,nuwek',nuwek',nuwaekh,nuwek,reveal,verb,mind,core,Classical,everyday,,,,,,generated,,
+V1310,reveal,nuwekʼ,nuwek',nuwek',nuwaekh,nuwekʔ,reveal,verb,mind,core,Classical,everyday,,,,,,generated,,
 V1311,conceal,itar,itar,itar,itar,itar,conceal,verb,mind,core,Classical,everyday,,,,,,generated,,
 V1312,witness,khufuh,khufuh,khufuh,khufuh,xufə,witness,verb,mind,core,Classical,everyday,,,,,,generated,,
 V1313,investigate,nev,nev,nev,niv,nev,investigate,verb,mind,core,Classical,everyday,,,,,,generated,,
@@ -1545,7 +1545,7 @@ V1552,appointment,pulailh,puleil,puleilh,pulall,puleil,appointment,noun,speech,c
 V1553,schedule,unok,unok,unok,unoak,unok,schedule,noun,speech,core,Classical,everyday,,,,,,generated,,
 V1554,routine,thurok,thurok,thurok,thuroak,θurok,routine,noun,speech,core,Classical,everyday,,,,,,generated,,
 V1555,habit,molwa,molwa,molwa,molwa,molwa,habit,noun,speech,core,Classical,everyday,,,,,,generated,,
-V1556,chore,shlakʼ,shlak',shlak',rhlakh,ʃlak,chore,noun,speech,core,Classical,everyday,,,,,,generated,,
+V1556,chore,shlakʼ,shlak',shlak',rhlakh,ʃlakʔ,chore,noun,speech,core,Classical,everyday,,,,,,generated,,
 V1557,rest-day,nisrir,nisrir,nisrir,nisrir,nisrir,day of rest,noun,speech,core,Classical,everyday,,,,,,generated,,
 V1558,ceremony,tafol,tafol,tafol,tafoal,tafol,ceremony,noun,speech,core,Classical,everyday,,,,,,generated,,
 V1559,greeting,,kasheiuth,kasheiuth,kasheiuth,kaʃeiuθ,greeting,noun,speech,compound,Classical,everyday,{greet}+{action},,,,,compound,,"Built: EN greet-ing, JA aisatsu"
@@ -1705,7 +1705,7 @@ V1712,kick,paima,peima,peima,pama,peima,kick,verb,body,core,Tribal,everyday,,,,,
 V1713,lick,kuf,kuf,kuf,kuf,kuf,lick,verb,body,core,Tribal,everyday,,,,,,generated,,Basic vocabulary (Swadesh / Leipzig-Jakarta): a root
 V1714,blow,neer,neer,neer,nier,niːr,blow (of wind or breath),verb,sky,core,Tribal,everyday,,,,,,generated,,Basic vocabulary (Swadesh / Leipzig-Jakarta): a root
 V1715,warm,eekhikh,eekhikh,eekhikh,eikhikh,iːxix,warm,adjective,quality,core,Tribal,everyday,,,,,,generated,,Basic vocabulary (Swadesh / Leipzig-Jakarta): a root
-V1716,cool,inikʼ,inik',inik',inikh,inik,cool,adjective,quality,core,Tribal,everyday,,,,,,generated,,Basic vocabulary (Swadesh / Leipzig-Jakarta): a root
+V1716,cool,inikʼ,inik',inik',inikh,inikʔ,cool,adjective,quality,core,Tribal,everyday,,,,,,generated,,Basic vocabulary (Swadesh / Leipzig-Jakarta): a root
 V1717,rotten,tekhat,tekhat,tekhat,tikhat,texat,rotten,adjective,quality,core,Tribal,everyday,,,,,,generated,,Basic vocabulary (Swadesh / Leipzig-Jakarta): a root
 V1718,aunt-uncle,,zheenak-khano,zheenak-khano,zheenann-khanoa,ʒiːnaxano,aunt or uncle (a parent's sibling),noun,kin,compound,Tribal,everyday,{parent}-{sibling},,,,,compound,,"Built: descriptive: Swedish far-bror ""father-brother"""
 V1719,cousin,,ketol-khano,ketolh-khano,kitoall-khanoa,ketolxano,cousin (a clan-sibling),noun,kin,compound,Classical,everyday,{clan}-{sibling},,,,,compound,,Built: clan societies class cousins as siblings (Hawaiian and Iroquois systems)
@@ -2078,7 +2078,7 @@ V2086,gain,yeev,yeev,yeev,yiev,jiːv,"gain, earn",verb,rank,core,Tribal,everyday
 V2087,lack,natnu,natnu,natnu,natnu,natnu,"lack, be without",verb,making,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
 V2088,era,talhook,talook,talhook,talloaok,taluːk,"era, age (of history)",noun,time,core,Classical,everyday,,,,,,generated,,Basic vocabulary: a root
 V2089,middle,ku'u,ku'u,ku'u,ku'u,kuʔu,"middle, center",noun,place,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
-V2090,edge,shukʼ,shuk',shuk',rhukh,ʃuk,edge,noun,place,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
+V2090,edge,shukʼ,shuk',shuk',rhukh,ʃukʔ,edge,noun,place,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
 V2091,corner,yife,yife,yife,yifae,jife,corner,noun,place,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
 V2092,side,paisat,peisat,peisat,pasat,peisat,side,noun,place,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
 V2093,surface,toli,toli,toli,toli,toli,surface,noun,place,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
@@ -3112,7 +3112,7 @@ V3121,attune,,toonlei-kau-tor,toonlhei-kau-tor,toonllei-kau-tor,tuːnleikautor,a
 V3122,meld-point-touch,,a'ek-nakan,a'ek-nakan,a'ik-nakan,aʔeknakan,placing the fingertips on the meld points,noun,mind,compound,Classical,everyday,{meld-point}-{touch},,,,,compound,,Built: canon: fingertips at key points on the face
 V3123,receptive,,klek'uk,klek'uk,klekhuk,klekʔuk,"receptive, open to another mind",adjective,mind,compound,Classical,everyday,{receive}+{adjectival},,,,,compound,,Built from older words
 V3124,projective,,suluvuk,suluvuk,ruluvuk,suluvuk,"projective, sending outward",adjective,mind,compound,Classical,everyday,{send}+{adjectival},,,,,compound,,Built from older words
-V3125,mind-receive,,kash-klek',kash-klek',kash-klekh,kaʃklek,receive another mind's contents,verb,mind,compound,Classical,everyday,{kash}-{receive},,,,,compound,,Built: the receptive act
+V3125,mind-receive,,kash-klek',kash-klek',kash-klekh,kaʃklekʔ,receive another mind's contents,verb,mind,compound,Classical,everyday,{kash}-{receive},,,,,compound,,Built: the receptive act
 V3126,mind-send,,kash-suluv,kash-suluv,kash-ruluv,kaʃsuluv,send one's mind into another,verb,mind,compound,Classical,everyday,{kash}-{send},,,,,compound,,Built: the projective act
 V3127,mind-voice,,kash-star,kash-star,kash-star,kaʃstar,"the mind's voice: speech without words, mind to mind",noun,mind,compound,Classical,everyday,{kash}-{voice},,,,,compound,,"Built: canon star ""voice"""
 V3128,surface-read,,toli-pini,toli-pini,toli-pini,tolipini,read the surface of a mind (passing thought),verb,mind,compound,Classical,everyday,{surface}-{touch-read},,,,,compound,,Built from older words
@@ -3166,7 +3166,7 @@ V3175,smile,fe'an,fe'an,fe'an,fi'an,feʔan,smile,verb,emotion,core,Tribal,everyd
 V3176,sigh,sakuk,sakuk,sakuk,rakuk,sakuk,sigh,verb,emotion,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
 V3177,gaze,puhti,puhti,puhti,puhti,pəti,gaze,verb,perception,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
 V3178,scold,tilhi,tili,tilhi,tilli,tili,scold,verb,speech,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
-V3179,defy,krekʼ,krek',krek',krekh,krek,defy,verb,conflict,core,Classical,everyday,,,,,,generated,,Basic vocabulary: a root
+V3179,defy,krekʼ,krek',krek',krekh,krekʔ,defy,verb,conflict,core,Classical,everyday,,,,,,generated,,Basic vocabulary: a root
 V3180,retort,fuqil,fukil,fuqil,fuqhil,fukil,retort,verb,speech,core,Classical,everyday,,,,,,generated,,Basic vocabulary: a root
 V3181,sulk,loluh,loluh,loluh,loluh,lolə,sulk,verb,emotion,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
 V3182,sneer,tesol,tesol,tesol,tisoal,tesol,sneer,verb,emotion,core,Tribal,everyday,,,,,,generated,,Basic vocabulary: a root
@@ -3563,7 +3563,7 @@ V3577,brainstem,,nuvra-ishuk,nuvra-ishuk,nuvra-ishuk,nuvraiʃuk,brainstem,noun,b
 V3578,cerebellum,,nuvra-kam,nuvra-kam,nuvra-kam,nuvrakam,cerebellum,noun,body,compound,Standard,clinical,{brain}-{kam},,,,,compound,,Built: little brain: LA cerebellum is the same
 V3579,synapse,,fuve-khi,fuve-khi,fuvae-khi,fuvexi,synapse,noun,body,compound,Standard,clinical,{nerve}-{between},,,,,compound,,Built from older words
 V3580,reflex,,fuve-kelet,fuve-kelet,fuvae-kilaet,fuvekelet,reflex,noun,body,compound,Classical,everyday,{nerve}-{answer},,,,,compound,,Built from older words
-V3581,receptor,,fuve-klek',fuve-klek',fuvae-klekh,fuveklek,receptor (sensory),noun,body,compound,Standard,clinical,{nerve}-{receive},,,,,compound,,Built from older words
+V3581,receptor,,fuve-klek',fuve-klek',fuvae-klekh,fuveklekʔ,receptor (sensory),noun,body,compound,Standard,clinical,{nerve}-{receive},,,,,compound,,Built from older words
 V3582,numb,,uhf-nal,uhf-nal,uhf-nal,əfnal,numb,adjective,body,compound,Classical,everyday,{without}-{feel},,,,,compound,,Built from older words
 V3583,numbness,,uhf-nalhol,uhf-nalhol,uhf-nalhol,əfnaɬol,numbness,noun,body,compound,Classical,everyday,{without}-{feel}+{abstract},,,,,compound,,Built from older words
 V3584,proprioception,,lu-naluth,lhu-naluth,llu-naluth,lunaluθ,"proprioception, the body's sense of itself",noun,body,compound,Standard,clinical,{self}-{feel}+{action},,,,,compound,,Built from older words
@@ -3618,8 +3618,8 @@ V3632,first-time,,vauksakh-pon,vauksakh-pon,vaukrakh-pon,vauksaxpon,the first ti
 V3633,long-cycle,,silukh-takhar-pon,silukh-takhar-pon,rilukh-takhar-pon,siluxtaxarpon,"the long cycle, the roughly seven-year reproductive cycle",noun,body,compound,Standard,clinical,{long}-{round}-{pon},,,,,compound,,Built: long round-time
 V3634,cycle-gland,,pon-fulo,pon-fulo,pon-fuloa,ponfulo,"the cycle gland, the specialized reproductive gland (location open)",noun,body,compound,Standard,clinical,{pon}-{gland},,,,,compound,,Built: VOY 'Nothing Human' names a Vulcan reproductive gland; its role here is setting design (REP-05)
 V3635,prodrome,,pu-tow-skak,pu-tow-skak,pu-tow-skann,putowskak,"prodrome, the first signs of an approaching cycle",noun,body,compound,Standard,clinical,{before}-{tow}-{signal},,,,,compound,,Built: fore-fever sign
-V3636,fever-threshold,,tow-lee'il-shuk',tow-lee'il-shuk',tow-lie'il-rhukh,towliːʔilʃuk,"the fever threshold, past which self-regulation fails",noun,body,compound,Standard,clinical,{tow}-{door}-{edge},,,,,compound,,Built: (CRISIS-01)
-V3637,threshold,,lee'il-shuk',lee'il-shuk',lie'il-rhukh,liːʔilʃuk,"threshold, sill",noun,place,compound,Classical,everyday,{door}-{edge},,,,,compound,,"Built: door-edge: LA limen, JA shikii are both a door-sill"
+V3636,fever-threshold,,tow-lee'il-shuk',tow-lee'il-shuk',tow-lie'il-rhukh,towliːʔilʃukʔ,"the fever threshold, past which self-regulation fails",noun,body,compound,Standard,clinical,{tow}-{door}-{edge},,,,,compound,,Built: (CRISIS-01)
+V3637,threshold,,lee'il-shuk',lee'il-shuk',lie'il-rhukh,liːʔilʃukʔ,"threshold, sill",noun,place,compound,Classical,everyday,{door}-{edge},,,,,compound,,"Built: door-edge: LA limen, JA shikii are both a door-sill"
 V3638,decompensation,,k'ak-keneruth,k'ak-keneruth,khann-kinaeruth,kʔakeneruθ,"decompensation, the failing of control",noun,body,compound,Standard,clinical,{master}-{fall}+{action},,,,,compound,,Built: control-fall
 V3639,fever-spiral,,tow-e'os-e'os,tow-e'os-e'os,tow-e'os-e'os,toweʔoseʔos,"the fever spiral, runaway escalation in plak tow",noun,body,compound,Standard,clinical,{tow}-{turn}-{turn},,,,,compound,,Built from older words
 V3640,stabilize,,veekh-tor,veekh-tor,viekh-tor,viːxtor,stabilize,verb,life,compound,Classical,everyday,{constant-a}-{tor},,,,,compound,,Built: make steady
@@ -3799,3 +3799,11 @@ V3813,quarters,,sath-suk,sath-suk,rath-ruk,saθsuk,"quarters, crew lodging",noun
 V3814,airlock,,funa-sral,funa-sral,funa-hral,funasral,airlock,noun,making,compound,Standard,technical,{breath}-{lock},,,,,compound,,Built: breath-lock (batch 26)
 V3815,curriculum,,airek-khakik,aireq-khakik,araeqh-khakik,airexakik,curriculum,noun,making,compound,Classical,everyday,{lesson}-{path},,,,,compound,,Built: lesson-path (batch 26)
 V3816,data-file,,veinush-t'ehen,veinush-t'ehen,viinush-thehaen,veinuʃtʔehen,file (of data),noun,making,compound,Standard,technical,{record}-{scroll},,,,,compound,,Built: record-scroll (batch 26)
+V3817,t'sai-vel,t'sai-vel,t'sai-vel,t'sai-vel,t'sa-vel,tʔsaivel,"t'sai-vel, the liminal state of heightened perception in which time is felt to slow",noun,mind,anchor,Classical,sacred,,t'sai-vel,t'sai-vel,,"Arcadia (author), 1 Dec 2026",reconstructed,"Sacred word kept in its Classical sound: law C1 (ai > ei) would give t'sei-vel, but the esoteric tradition preserves the old pronunciation, as liturgical words resist sound change","Classical, esoteric, near-mythological: a waking state like Buddhist enlightenment (satori), the senses wide and time slowed. Its standing is like t'hy'la's. The plain word is yeikuf-vunin 'slowed perceiving' Sound law alone gives vulcan 't'sei-vel'. Sound law alone gives ceremonial 't'sei-vel'."
+V3818,slow-perception,,yeikuf-vunin,yeikuf-vunin,yakuf-vunin,jeikufvunin,slowed perceiving: heightened perception in which time is felt to slow (the plain word; t'sai-vel in the sacred register),noun,mind,compound,Classical,everyday,{slow}-{perception},,,,,compound,,"Built: the state's two marks, time slowed and the senses widened, in plain Classical words; not a calque of English 'flow' or 'zone'"
+V3819,gained,,yeevik,yeevik,yievik,jiːvik,"gained, earned",adjective,quality,compound,Classical,everyday,{gain}+{participle-ik},,,,,compound,,"Built: participle in canon -ik (seheik ""declared""), as shared tooveethik"
+V3820,clouded,,lenzhaluk,lenzhalhuk,linzhalluk,lenʒaluk,"clouded, cloudy",adjective,nature,compound,Classical,everyday,{cloud}+{adjectival},,,,,compound,,"Built: having clouds: the clouded shores of Raal (canon VOY ""Innocence"")"
+V3821,fire-plain,,far-shefi,far-shefi,far-rhefi,farʃefi,"fire plain, a plain of lava and vents",noun,nature,compound,Classical,everyday,{far}-{plain},,,,,compound,,"Built: the Fire Plains of Falor's Journey (canon VOY ""Innocence""), as the salt flats are sasar-shefi 'salt plain'"
+V3822,epic-song,,vat'es-sefik,vat'es-sefik,vathaes-rifik,vatʔesefik,epic song: a long tale sung in numbered verses with a refrain,noun,speech,compound,Classical,everyday,{epic}-{song},,,,,compound,,Built: the oldest verse form (poetics.md); Falor's Journey is its model
+V3823,silence-poem,,kut-kukon,kut-kukon,kut-kukoan,kutkukon,"compressed verse: two lines of seven syllables, one image and a turn, ending on the cut (Surakian)",noun,speech,compound,Unified,everyday,{silence}-{poem},,,,,compound,,Built: Surak's verse ends in silence: an evidential or kon closes it as a cutting word closes a haiku
+V3824,oration,,he'i-staribenuth,he'i-staribenuth,hi'i-starimnenuth,heʔistaribenuθ,"oration, a formal speech in Council or Academy",noun,speech,compound,Unified,formal,{council}-star+i+mpen+{action},,,,,compound,,"Built: council-speaking: Latin oratio, Japanese enzetsu; the Roman order of a speech (poetics.md)"

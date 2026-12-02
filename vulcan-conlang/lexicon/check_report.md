@@ -1,6 +1,6 @@
 # Dictionary check
 
-3800 entries. 0 errors, 65 warnings or accepted exceptions.
+3808 entries. 0 errors, 67 warnings or accepted exceptions.
 
 Sound-law test cases: all pass.
 
@@ -18,6 +18,7 @@ Sound-law test cases: all pass.
 - V3326 W3: 'action' on a adjective (empty): check the morphology spec
 - V3401 W3: 'action' on a noun (kal): check the morphology spec
 - V3749 W3: 'action' on a noun (reason): check the morphology spec
+- V3824 W3: 'action' on a noun (council): check the morphology spec
 - V0002 X: accepted exception: Canon spelling kept: sehlat, as in TOS and every later source
 - V0008 X: accepted exception: Screen spelling kept: kroykah, as heard on screen (audit, Nov 2026)
 - V0010 X: accepted exception: Screen spelling kept: ahn-woon, as heard on screen (audit, Nov 2026)
@@ -73,4 +74,5 @@ Sound-law test cases: all pass.
 - V3471 X: accepted exception: Fandom spelling kept: lok, as fans write it
 - V3472 X: accepted exception: Fandom spelling kept: sa-mekh, as fans write it
 - V3473 X: accepted exception: Fandom spelling kept: tonk'peh, as fans write it
+- V3817 X: accepted exception: Sacred word kept in its Classical sound: law C1 (ai > ei) would give t'sei-vel, but the esoteric tradition preserves the old pronunciation, as liturgical words resist sound change
 
