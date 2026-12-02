@@ -428,3 +428,35 @@ The items left open before the push to 12,000. 8 new entries; 0 errors; no earli
   seven and seven, ending on the cut *kut-khi*), and the five-move oration *he'i-staribenuth* (Unified), built on the
   existing *staribenuth* "the act of speaking". Every line's syllables were counted and every word is in the
   dictionary.
+
+## Batch 27: tier 1 complete; the Vulcan kinds, the body, kin, farm, house and tools (4,201 entries, 2 Dec 2026)
+
+393 new entries, all but one built from older words; 0 errors; no earlier form or id changed. Every tier-1 meaning in
+the coverage list now has a word (tobacco is skipped as Earth-only), and tier 2 rose from 598 to 1,059 of 1,219.
+`tools/coverage.py` now maps each concept to its Vulcan word where the keys differ (wolf is *wild-hound*).
+
+- **One proposed root: boat** *feira* (Tribal). The compound *ekas-shelesowash* read "water-transporter" and made
+  every boat word six to eight syllables. With the root: canoe *feira-kam*, dugout *shaka-feira*, raft
+  *shaka-feik-feira*, mast *feira-shaka*, rudder, anchor, sand sled *mazhiv-feira*, aircraft *khin-feira*. **Awaiting
+  Arcadia's approval**; if refused, the compound returns and the boat words are rebuilt on it.
+- **Tier 1:** wood *shaka-feik* "tree-bone", stick, firewood, axe, hammer, chisel, awl, leather "oiled hide", hat,
+  paddle, row, fire drill, turn around, thigh, left and right hand, grind, suck, blunt, hook *shok-kam* "little
+  claw", fishhook, quiver, shoot, berry *valan-kam*, stupid *nirakuk*, tidal creek *lokh-sisir-kam*.
+- **The Vulcan kinds** (each glossed with the Earth creature whose place it fills): wild hound (wolf), small burrower
+  (mouse), honey insect and hive, shelled beast, light insect, pool singer, night bird, reed bird, fleece beast with
+  its young, male and female, riding beast, herd beast, draught beast, long-ear, sand runner, sand hound, yard fowl,
+  water fowl, wood ant, dark bird; the grains (desert, water, hill), needle tree, hardwood tree, fan tree, sweet fruit,
+  vine fruit, oil fruit, pod seed, fibre plant. New *wild* "beast-like" and *tame* "house-like" (Latin *domesticus*).
+- **The body:** earlobe, earwax, gums *sanozh-vuk* "tooth-bed", beak, udder, hiccup "breath-jump", shoulder blade,
+  calf of the leg, ankle, molar "flat tooth", nostril, nape, eyelash, temples "head-side, where the meld points lie",
+  armpit "arm-cave", bruise *sotit-plak* "dark blood" (green under Vulcan skin), and more.
+- **Kin:** step-kin by *koon* "bond" (*koon-mamweekh* stepmother), child- and sibling-in-law, blood kin, and the
+  father's and mother's sibling (like Latin *patruus* and *avunculus*, Vulcan names the side, not the sex).
+- **Farm, house, food and tools:** thresh, threshing floor, hoe, rake "soil-comb", sickle, furrow, fence, hay; post,
+  rafter "roof-bone", brick, adobe "sun-brick", chimney, tent "cloth-house", hut; mill, mortar, pestle, dough, knead,
+  sugar "sweet salt", butter, cheese "hard milk", yolk "egg-heart", breakfast, supper; saw "tooth-blade", anvil,
+  whetstone, glue, chain, wheel "round-foot", cart, axle, sail, net "hole-cloth", sword, helmet.
+- **The world, time and mind:** air *khin-funa* "sky-breath" (as Japanese *kuuki*), colour *troos-khasni* "light-part",
+  thunder "sky-voice", rainbow, aurora "night-dawn", tide "sea-breath", ocean, bay, reef, lagoon, waterfall; afternoon,
+  rain season, harvest season, at once *tir-tir*; hatred "long anger", proud, greedy, stingy, clever, mad; condemn,
+  acquit, murder, perjury, arson; worship, bless, altar, ghost *shaulik-katra* "a lost katra", initiation.

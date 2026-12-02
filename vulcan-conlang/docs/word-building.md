@@ -1,6 +1,6 @@
 # Word-building
 
-Vulcan has a small stock of old roots and builds everything else from them. A student is a "learning one" (*haumok-veh*), a school a "learning place" (*haumokpuhl*), and the Federation is "worlds joined" (*spak-kau*), on the pattern of canon *kash-kau*, "minds joined." The dictionary has 3,808 entries: 212 canon words, 1,278 roots, 2244 words built from older ones, 72 designed words and 2 loan; 99 of the entries are Romulan only.
+Vulcan has a small stock of old roots and builds everything else from them. A student is a "learning one" (*haumok-veh*), a school a "learning place" (*haumokpuhl*), and the Federation is "worlds joined" (*spak-kau*), on the pattern of canon *kash-kau*, "minds joined." The dictionary has 4,201 entries: 212 canon words, 1,279 roots, 2636 words built from older ones, 72 designed words and 2 loan; 99 of the entries are Romulan only.
 
 ## Where the rules come from
 

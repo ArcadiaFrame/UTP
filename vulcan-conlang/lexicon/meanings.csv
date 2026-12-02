@@ -3807,3 +3807,396 @@ fire-plain,"fire plain, a plain of lava and vents",noun,nature,compound,,{far}-{
 epic-song,epic song: a long tale sung in numbered verses with a refrain,noun,speech,compound,,{epic}-{song},,,,everyday,Classical,,,Built: the oldest verse form (poetics.md); Falor's Journey is its model
 silence-poem,"compressed verse: two lines of seven syllables, one image and a turn, ending on the cut (Surakian)",noun,speech,compound,,{silence}-{poem},,,,everyday,Unified,,,Built: Surak's verse ends in silence: an evidential or kon closes it as a cutting word closes a haiku
 oration,"oration, a formal speech in Council or Academy",noun,speech,compound,,{council}-star+i+mpen+{action},,,,formal,Unified,,,"Built: council-speaking: Latin oratio, Japanese enzetsu; the Roman order of a speech (poetics.md)"
+boat,boat,noun,motion,core,,,,,,everyday,Tribal,,,"Proposed root (batch 27): a basic word wherever there is a shore (Latin navis, Japanese fune are roots). The compound ekas-shelesowash was five syllables and read 'water-transporter'; every boat word built on it ran to six or eight. Awaiting Arcadia's approval"
+stupid,"stupid, foolish",adjective,mind,compound,,{nirak}+{adjectival},,,,everyday,Classical,,,"Built: fool-like: built from the word for a fool, where Latin stultus and Japanese baka are roots of their own"
+berry,"berry, small fruit",noun,plant,compound,,{fruit}-{kam},,,,everyday,Classical,,,"Built: little fruit, with the diminutive -kam as in sisir-kam 'stream'"
+wild,"wild, untamed",adjective,nature,compound,,{beast}+{adjectival},,,,everyday,Classical,,,"Built: beast-like: what lives as the wild beasts live (Latin ferus, from fera 'wild beast')"
+wild-hound,wild hound: a pack-hunting desert canid (the Vulcan kind in the wolf's place),noun,desert,compound,,{beast}+{adjectival}-{hound},,,,everyday,Classical,,,"Built: a hound that was never kept; Japanese ookami is 'great god', a different road"
+small-burrower,small burrower: a seed-eating desert rodent (the Vulcan kind in the mouse's place),noun,desert,compound,,{dig}-{beast}-{kam},,,,everyday,Classical,,,"Built: little burrower, from tuhmke-zhikzhil 'burrowing animal'"
+sea-stream,"tidal creek, an inlet the sea fills and empties",noun,nature,compound,,{sea}-{river}-{kam},,,,everyday,Classical,,,Built: sea-stream: a creek that runs both ways with the tide
+wood,"wood, timber",noun,nature,compound,,{tree}-{bone},,,,everyday,Tribal,,,"Built: tree-bone: the hard part of a tree, as bone is of a body; Japanese ki and Latin lignum are roots"
+stick,"stick, staff",noun,nature,compound,,{dry}-{branch},,,,everyday,Tribal,,,Built: dry branch: the desert's walking stick
+firewood,firewood,noun,fire,compound,,{far}-{tree}-{bone},,,,everyday,Tribal,,,Built: fire-wood
+axe,axe,noun,making,compound,,{tree}-{cut}+{instrument},,,,everyday,Classical,,,"Built: tree-cutting tool (Latin securis, from secare 'cut')"
+hammer,hammer,noun,making,compound,,{strike}+{instrument},,,,everyday,Classical,,,Built: striking tool
+chisel,chisel,noun,making,compound,,{carve}+{instrument},,,,everyday,Classical,,,Built: carving tool
+awl,awl,noun,making,compound,,{pierce}+{instrument},,,,everyday,Classical,,,Built: piercing tool
+leather,leather,noun,making,compound,,{oil}-{hide-n},,,,everyday,Tribal,,,"Built: oiled hide: hide cured with oil, as desert peoples cure it"
+hat,"hat, head covering",noun,making,compound,,{head}-{cover},,,,everyday,Classical,,,Built: head-cover
+paddle,"paddle, oar",noun,motion,compound,,{water}-{push}+{instrument},,,,everyday,Classical,,,Built: water-pushing tool
+row-v,"row, paddle (a boat)",verb,motion,compound,,{water}-{push},,,,everyday,Tribal,,,Built: push the water
+canoe,"canoe, light paddled boat",noun,motion,compound,,{boat}-{kam},,,,everyday,Classical,,,Built: little boat
+dugout,dugout (a boat hollowed from one trunk),noun,motion,compound,,{tree}-{boat},,,,everyday,Tribal,,,"Built: tree-boat: one trunk, hollowed"
+firedrill,fire drill (spun to light a fire),noun,fire,compound,,{far}-{turn}+{instrument},,,,everyday,Classical,,,Built: fire-turning tool
+turn-around,"turn around, turn back",verb,motion,compound,,{turn}-{around},,,,everyday,Tribal,,,Built: turn-around
+thigh,thigh,noun,body,compound,,{hip}-{leg},,,,everyday,Tribal,,,"Built: hip-leg: the leg's upper part, from the hip down"
+left-hand,left hand,noun,body,compound,,{left}-{hand},,,,everyday,Tribal,,,Built: left-hand
+right-hand,right hand,noun,body,compound,,{right-side}-{hand},,,,everyday,Tribal,,,Built: right-hand
+grind,grind (grain),verb,food,compound,,{grain}-{dust}-{tor},,,,everyday,Tribal,,,Built: make flour
+suck,suck,verb,body,compound,,{lip}-{pull},,,,everyday,Tribal,,,Built: pull with the lips
+blunt,"blunt, without an edge",adjective,quality,compound,,{without}-{edge},,,,everyday,Classical,,,"Built: edgeless, as careless is uhf-attention"
+hook,hook,noun,making,compound,,{claw}-{kam},,,,everyday,Classical,,,Built: little claw: a hook holds as a claw does
+fishhook,fishhook,noun,making,compound,,{fish}-{claw}-{kam},,,,everyday,Classical,,,Built: fish-hook
+quiver,quiver (for arrows),noun,conflict,compound,,{arrow}-{bag},,,,everyday,Classical,,,Built: arrow-bag
+shoot,shoot (an arrow or a beam),verb,conflict,compound,,{arrow}-{send},,,,everyday,Classical,,,Built: send an arrow
+honey-insect,honey insect (the Vulcan kind in the bee's place),noun,animal,compound,,{honey}-{insect},,,,everyday,Classical,,,Built: honey-insect
+hive,hive (of honey insects),noun,animal,compound,,{honey}-{nest},,,,everyday,Classical,,,Built: honey-nest
+sand-insect,"sandfly, small biting insect of the sands",noun,animal,compound,,{sand}-{insect},,,,everyday,Tribal,,,Built: sand-insect
+shell,"shell (of an egg, a nut or a beast)",noun,nature,compound,,{stone}-{skin},,,,everyday,Tribal,,,Built: stone-skin
+shelled-beast,shelled beast (the Vulcan kind in the turtle's place),noun,animal,compound,,{stone}-{skin}-{beast},,,,everyday,Tribal,,,Built: shell-beast
+light-insect,light insect (the Vulcan kind in the firefly's place),noun,animal,compound,,{light}-{insect},,,,everyday,Tribal,,,Built: light-insect
+fin,fin,noun,animal,compound,,{fish}-{wing},,,,everyday,Tribal,,,"Built: fish-wing (Japanese hire, Latin pinna 'feather, wing')"
+biting-insect,biting insect (the Vulcan kind in the flea's place),noun,animal,compound,,{bite}-{insect},,,,everyday,Tribal,,,Built: bite-insect
+herder,"herder, keeper of a herd",noun,kin,compound,,{herd}-{ve},,,,everyday,Tribal,,,Built: herd-one
+nit,"nit, louse egg",noun,animal,compound,,{louse}-{egg},,,,everyday,Tribal,,,Built: louse-egg
+pool-singer,pool singer: a small croaking amphibian of oases (the Vulcan kind in the frog's place),noun,animal,compound,,{pool}-{sing}-{ve},,,,everyday,Tribal,,,"Built: pool-singer, for its night calls"
+tame,"tame, domestic",adjective,animal,compound,,{house}+{adjectival},,,,everyday,Classical,,,Built: house-like (Latin domesticus from domus 'house')
+livestock,livestock,noun,animal,compound,,{house}+{adjectival}-{beast}+{collective},,,,everyday,Classical,,,Built: a body of tame beasts
+pasture,pasture,noun,animal,compound,,{grass}+{place-suf},,,,everyday,Classical,,,Built: grass-place
+night-bird,night bird (the Vulcan kind in the owl's place),noun,animal,compound,,{night}-{bird},,,,everyday,Tribal,,,Built: night-bird
+reed-bird,"reed bird, a long-legged wader (the Vulcan kind in the heron's place)",noun,animal,compound,,{reed}-{bird},,,,everyday,Tribal,,,Built: reed-bird
+wool,"wool, fleece",noun,animal,compound,,{herd}-{hair},,,,everyday,Tribal,,,Built: herd-hair
+wool-beast,fleece beast (the Vulcan kind in the sheep's place),noun,animal,compound,,{herd}-{hair}-{beast},,,,everyday,Tribal,,,Built: wool-beast
+wool-beast-young,"lamb, young fleece beast",noun,animal,compound,,{herd}-{hair}-{beast}-{kam},,,,everyday,Classical,,,"Built: little fleece beast, as sehlat-cub"
+wool-beast-male,"ram, male fleece beast",noun,animal,compound,,{male}-{herd}-{hair}-{beast},,,,everyday,Tribal,,,Built: male fleece beast
+wool-beast-female,"ewe, female fleece beast",noun,animal,compound,,{female}-{herd}-{hair}-{beast},,,,everyday,Tribal,,,Built: female fleece beast
+wood-ant,wood ant (the Vulcan kind in the termite's place),noun,animal,compound,,{tree}-{bone}-{ant},,,,everyday,Tribal,,,Built: wood-ant
+dark-bird,dark bird: a black carrion bird (the Vulcan kind in the crow's place),noun,animal,compound,,{dark}-{bird},,,,everyday,Tribal,,,Built: dark-bird
+riding-beast,riding beast (the Vulcan kind in the horse's place),noun,animal,compound,,{ride}-{beast},,,,everyday,Tribal,,,Built: ride-beast
+riding-beast-male,"stallion, male riding beast",noun,animal,compound,,{male}-{ride}-{beast},,,,everyday,Tribal,,,Built: male riding beast
+riding-beast-female,"mare, female riding beast",noun,animal,compound,,{female}-{ride}-{beast},,,,everyday,Tribal,,,Built: female riding beast
+riding-beast-young,"foal, young riding beast",noun,animal,compound,,{ride}-{beast}-{kam},,,,everyday,Classical,,,Built: little riding beast
+herd-beast,herd beast: a milk and draught beast (the Vulcan kind in the cow's place),noun,animal,compound,,{herd}-{beast},,,,everyday,Tribal,,,Built: herd-beast
+herd-beast-male,"bull, male herd beast",noun,animal,compound,,{male}-{herd}-{beast},,,,everyday,Tribal,,,Built: male herd beast
+herd-beast-young,young herd beast,noun,animal,compound,,{herd}-{beast}-{kam},,,,everyday,Classical,,,Built: little herd beast
+cattle,"cattle, herd beasts",noun,animal,compound,,{herd}-{beast}+{collective},,,,everyday,Classical,,,Built: a body of herd beasts
+draught-beast,draught beast (the Vulcan kind in the ox's place),noun,animal,compound,,{pull}-{beast},,,,everyday,Tribal,,,Built: pull-beast
+spider-web,spider's web,noun,animal,compound,,{spider}-{rope},,,,everyday,Tribal,,,Built: spider-rope
+long-ear,long-ear: a long-eared burrower (the Vulcan kind in the rabbit's place),noun,animal,compound,,{long}-{ear},,,,everyday,Tribal,,,Built: long-ear
+sand-runner,sand runner: a long-eared runner of the open sands (the Vulcan kind in the hare's place),noun,animal,compound,,{sand}-{run}-{ve},,,,everyday,Tribal,,,Built: sand-run-one
+water-fowl,water fowl (the Vulcan kind in the duck's place),noun,animal,compound,,{water}-{bird},,,,everyday,Tribal,,,Built: water-bird
+great-water-fowl,great water fowl (the Vulcan kind in the goose's place),noun,animal,compound,,{big}-{water}-{bird},,,,everyday,Tribal,,,Built: big water-bird
+house-cat,"house cat, a tame desert cat",noun,animal,compound,,{house}+{adjectival}-{desert-cat},,,,everyday,Classical,,,Built: tame desert cat
+sand-hound,sand hound: a small desert hunter (the Vulcan kind in the fox's place),noun,desert,compound,,{sand}-{hound},,,,everyday,Tribal,,,Built: sand-hound
+yard-fowl,yard fowl (the Vulcan kind in the chicken's place),noun,animal,compound,,{house}-{bird},,,,everyday,Classical,,,Built: house-bird
+yard-fowl-female,"hen, female yard fowl",noun,animal,compound,,{female}-{house}-{bird},,,,everyday,Classical,,,Built: female yard fowl
+yard-fowl-male,"rooster, male yard fowl",noun,animal,compound,,{male}-{house}-{bird},,,,everyday,Classical,,,Built: male yard fowl
+low-ear,earlobe,noun,body,compound,,{low}-{ear},,,,everyday,Tribal,,,Built: low-ear
+wax,wax,noun,making,compound,,{honey}-{fat},,,,everyday,Classical,,,Built: honey-fat (the wax of honey insects)
+earwax,earwax,noun,body,compound,,{ear}-{honey}-{fat},,,,everyday,Classical,,,Built: ear-wax
+groin-hair,pubic hair,noun,body,compound,,{groin}-{hair},,,,clinical,Standard,,,Built: groin-hair
+shiver,"shiver, shudder with cold",verb,body,compound,,{cold}-{tremble},,,,everyday,Tribal,,,Built: cold-tremble
+beak,beak,noun,animal,compound,,{bird}-{mouth},,,,everyday,Tribal,,,Built: bird-mouth
+nose-sickness,"a cold, a running nose",noun,life,compound,,{nose}-{ill}+{abstract},,,,everyday,Classical,,,Built: nose-illness
+gums,gums,noun,body,compound,,{tooth}-{bed},,,,everyday,Tribal,,,"Built: tooth-bed (German Zahnfleisch 'tooth-flesh', Japanese haguki 'tooth-stem')"
+udder,udder,noun,animal,compound,,{milk}-{bag},,,,everyday,Classical,,,Built: milk-bag
+hiccup,hiccup,noun,body,compound,,{breath}-{jump},,,,everyday,Tribal,,,Built: breath-jump
+shoulder-plate,shoulder blade,noun,body,compound,,{shoulder}-{plate},,,,everyday,Classical,,,"Built: shoulder-plate (Japanese kenkoukotsu, 'shoulder-armour bone')"
+snot,"snot, mucus from the nose",noun,body,compound,,{nose}-{water},,,,colloquial,Tribal,,,Built: nose-water
+drool,"drool, dribble",verb,body,compound,,{mouth}-{water}-{flow},,,,everyday,Tribal,,,Built: saliva-flow
+footprint,footprint,noun,body,compound,,{foot}-{sign},,,,everyday,Classical,,,Built: foot-sign
+lame,lame,adjective,body,compound,,{weak}-{leg}+{adjectival},,,,everyday,Classical,,,Built: weak-legged
+calf-of-leg,calf (of the leg),noun,body,compound,,{leg}-{belly},,,,everyday,Tribal,,,Built: leg-belly (Latin sura; Japanese fukurahagi 'swelling shin')
+dandruff,dandruff,noun,body,compound,,{head}-{dust},,,,everyday,Tribal,,,Built: head-dust
+beard,beard,noun,body,compound,,{chin}-{hair},,,,everyday,Tribal,,,Built: chin-hair
+ankle,ankle,noun,body,compound,,{foot}-{bone}-{kau},,,,everyday,Tribal,,,Built: foot-joint
+yawn,yawn,verb,body,compound,,{mouth}-{open},,,,everyday,Tribal,,,Built: mouth-open
+molar,molar,noun,body,compound,,{flat}-{tooth},,,,everyday,Tribal,,,"Built: flat tooth, for its grinding face (Latin molaris from mola, mill)"
+bald,bald,adjective,body,compound,,{without}-{hair},,,,everyday,Classical,,,"Built: hairless, as careless"
+bruise,bruise,noun,body,compound,,{dark}-{plak},,,,everyday,Tribal,,,"Built: dark blood: a Vulcan bruise shows green-dark, the copper blood under the skin"
+beget,"beget, father or mother a child",verb,kin,compound,,{life}-{give},,,,formal,Classical,,,Built: give life
+nostril,nostril,noun,body,compound,,{nose}-{hole},,,,everyday,Tribal,,,Built: nose-hole
+nape,nape (of the neck),noun,body,compound,,{neck}-{back},,,,everyday,Tribal,,,Built: neck-back
+eyelash,eyelash,noun,body,compound,,{eyelid}-{hair},,,,everyday,Tribal,,,Built: eyelid-hair
+lazy,lazy,adjective,mind,compound,,{work}+{action}-{avoid}+{participle-ik},,,,everyday,Classical,,,Built: work-avoiding
+blister,blister,noun,body,compound,,{skin}-{swell}+{action},,,,everyday,Classical,,,Built: skin-swelling
+temples,temples (of the head),noun,body,compound,,{head}-{side},,,,everyday,Tribal,,,Built: head-side: the meld points lie here
+blink,blink,verb,body,compound,,{eyelid}-{drop},,,,everyday,Tribal,,,Built: eyelid-drop
+mute,"mute, without a voice",adjective,body,compound,,{without}-{voice},,,,everyday,Classical,,,Built: voiceless
+waist,waist,noun,body,compound,,{body}-{middle},,,,everyday,Tribal,,,Built: body-middle
+carcass,carcass,noun,animal,compound,,{dead}-{beast},,,,everyday,Classical,,,Built: dead beast
+grave,"grave, a single burial",noun,death,compound,,{dead}-{hole},,,,everyday,Classical,,,Built: hole of the dead; burial ground is the place of many
+pus,pus,noun,body,compound,,{wound}-{water},,,,everyday,Tribal,,,Built: wound-water
+armpit,armpit,noun,body,compound,,{arm}-{cave},,,,everyday,Tribal,,,"Built: arm-cave (Latin ala 'wing', Japanese waki 'side')"
+drown,drown,verb,death,compound,,{water}-{die},,,,everyday,Tribal,,,Built: water-die
+drowned,drowned,adjective,death,compound,,{water}-{die}+{participle-ik},,,,everyday,Tribal,,,Built: water-died
+snore,snore,verb,body,compound,,{sleep}-{breathe},,,,everyday,Tribal,,,Built: sleep-breathe
+collarbone,collarbone,noun,body,compound,,{neck}-{bone},,,,everyday,Tribal,,,Built: neck-bone (Latin clavicula 'little key')
+young-man,young man,noun,kin,compound,,{young}-{man},,,,everyday,Tribal,,,Built: young man
+young-woman,young woman,noun,kin,compound,,{young}-{woman},,,,everyday,Tribal,,,Built: young woman
+old-man,old man,noun,kin,compound,,{old}-{man},,,,everyday,Tribal,,,Built: old man
+old-woman,old woman,noun,kin,compound,,{old}-{woman},,,,everyday,Tribal,,,Built: old woman
+step-mother,stepmother,noun,kin,compound,,{koon}-{mother},,,,everyday,Classical,,,"Built: bond-mother: a mother by the bond, not by birth"
+step-father,stepfather,noun,kin,compound,,{koon}-{father},,,,everyday,Classical,,,Built: bond-father
+step-daughter,stepdaughter,noun,kin,compound,,{koon}-{daughter},,,,everyday,Classical,,,Built: bond-daughter
+step-son,stepson,noun,kin,compound,,{koon}-{son},,,,everyday,Classical,,,Built: bond-son
+child-in-law,child-in-law (a child's bondmate),noun,kin,compound,,{koon}-{family}-{wan},,,,everyday,Classical,,,Built: in-law child
+sibling-in-law,sibling-in-law,noun,kin,compound,,{koon}-{family}-{sibling},,,,everyday,Classical,,,Built: in-law sibling
+blood-kin,"relative, kin by blood",noun,kin,compound,,{plak}-{koon},,,,everyday,Tribal,,,"Built: blood-bond (as Latin consanguineus, 'of one blood')"
+fathers-sibling,"father's sibling, an aunt or uncle on the father's side",noun,kin,compound,,{father}-{sibling},,,,everyday,Tribal,,,"Built: father-sibling: like Latin patruus and amita, Vulcan names the side, not the sex"
+mothers-sibling,"mother's sibling, an aunt or uncle on the mother's side",noun,kin,compound,,{mother}-{sibling},,,,everyday,Tribal,,,"Built: mother-sibling (Latin avunculus, matertera)"
+desert-grain,desert grain: the hardy staple grain of the dry plains (the Vulcan kind in the wheat's place),noun,plant,compound,,{desert}-{grain},,,,everyday,Tribal,,,Built: desert-grain
+water-grain,water grain: a grain grown in flooded fields by the seas (the Vulcan kind in rice's place),noun,plant,compound,,{wet}-{grain},,,,everyday,Tribal,,,Built: wet-grain
+hill-grain,hill grain: a small hardy grain of the uplands (the Vulcan kind in millet's and barley's place),noun,plant,compound,,{hill}-{grain},,,,everyday,Tribal,,,Built: hill-grain
+burn-leaf,stinging plant (the Vulcan kind in the nettle's place),noun,plant,compound,,{burn}-{leaf},,,,everyday,Tribal,,,Built: burn-leaf
+mow,"mow, cut grass",verb,plant,compound,,{grass}-{cut},,,,everyday,Tribal,,,Built: grass-cut
+thresh,thresh,verb,plant,compound,,{grain}-{strike},,,,everyday,Tribal,,,Built: grain-strike
+threshing-floor,threshing floor,noun,plant,compound,,{grain}-{strike}+{place-suf},,,,everyday,Classical,,,Built: threshing place
+tree-stump,tree stump,noun,plant,compound,,{tree}-{foot},,,,everyday,Tribal,,,Built: tree-foot
+hoe,hoe,noun,plant,compound,,{soil}-{strike}+{instrument},,,,everyday,Classical,,,Built: soil-striking tool
+needle-tree,needle tree: a resinous upland tree (the Vulcan kind in the pine's place),noun,plant,compound,,{needle}-{tree},,,,everyday,Tribal,,,Built: needle-tree
+cone,cone (of a needle tree),noun,plant,compound,,{tree}-{egg},,,,everyday,Tribal,,,Built: tree-egg
+sweet-fruit,sweet fruit: a soft dark desert fruit (the Vulcan kind in the fig's place),noun,plant,compound,,{sweet}-{fruit},,,,everyday,Tribal,,,Built: sweet-fruit
+hay,hay,noun,plant,compound,,{dry}-{grass},,,,everyday,Tribal,,,Built: dry grass
+pitchfork,pitchfork,noun,plant,compound,,{grass}-{lift}+{instrument},,,,everyday,Classical,,,Built: grass-lifting tool
+rake,rake,noun,plant,compound,,{soil}-{comb},,,,everyday,Classical,,,Built: soil-comb
+digging-stick,digging stick,noun,plant,compound,,{dig}-{dry}-{branch},,,,everyday,Tribal,,,Built: dig-stick
+lasso,lasso,noun,animal,compound,,{throw}-{rope},,,,everyday,Tribal,,,Built: throw-rope
+tree-trunk,tree trunk,noun,plant,compound,,{tree}-{body},,,,everyday,Tribal,,,"Built: tree-body (Japanese miki, Latin truncus)"
+forked-branch,forked branch,noun,plant,compound,,{two}-{branch},,,,everyday,Tribal,,,Built: two-branch
+gourd,"gourd, a hard-rinded fruit dried for a vessel",noun,plant,compound,,{vessel}-{fruit},,,,everyday,Classical,,,Built: vessel-fruit
+hard-tree,hardwood tree (the Vulcan kind in the oak's place),noun,plant,compound,,{hard}-{tree},,,,everyday,Tribal,,,Built: hard-tree
+hard-tree-nut,"acorn, nut of the hardwood tree",noun,plant,compound,,{hard}-{tree}-{nut},,,,everyday,Tribal,,,Built: hardwood nut
+pod-seed,"bean, pod seed (the Vulcan kind in the bean's place)",noun,plant,compound,,{pod}-{seed},,,,everyday,Tribal,,,Built: pod-seed
+vine-fruit,vine fruit (the Vulcan kind in the grape's place),noun,plant,compound,,{vine}-{fruit},,,,everyday,Tribal,,,Built: vine-fruit
+oil-fruit,oil fruit (the Vulcan kind in the olive's place),noun,plant,compound,,{oil}-{fruit},,,,everyday,Tribal,,,Built: oil-fruit
+spade,"spade, shovel",noun,plant,compound,,{hand}-{dig}+{instrument},,,,everyday,Classical,,,"Built: hand-plough: the plough is the digging tool, the spade the one held in the hands"
+fan-tree,fan tree: a desert palm (the Vulcan kind in the palm's place),noun,plant,compound,,{wind}+{instrument}-{tree},,,,everyday,Classical,,,"Built: fan-tree, for its fan of leaves"
+cultivate,"cultivate, grow (crops)",verb,plant,compound,,{soil}-{grow}+{causative},,,,everyday,Classical,,,Built: make the soil grow; raising a child is the same verb without soil
+fence,fence,noun,plant,compound,,{garden}-{wall},,,,everyday,Tribal,,,Built: garden-wall
+furrow,furrow,noun,plant,compound,,{dig}+{instrument}-{line},,,,everyday,Classical,,,Built: plough-line
+unripe,unripe,adjective,food,compound,,{without}-{ripe},,,,everyday,Classical,,,"Built: not ripe, as unlawful"
+ditch,"ditch, channel",noun,plant,compound,,{water}-{path},,,,everyday,Tribal,,,Built: water-path
+sickle,"sickle, scythe",noun,plant,compound,,{grain}-{cut}+{instrument},,,,everyday,Classical,,,Built: grain-cutting tool
+fibre-plant,fibre plant: the plant spun for linen (the Vulcan kind in flax's place),noun,plant,compound,,{cloth}-{plant},,,,everyday,Classical,,,Built: cloth-plant
+color,"colour, hue",noun,perception,compound,,{light}-{part},,,,everyday,Classical,,,"Built: light-part: a colour is one part of the light, as a prism shows; Latin color and Japanese iro are roots"
+dye-n,dye,noun,making,compound,,{light}-{part}-{water},,,,everyday,Classical,,,Built: colour-water
+dye,dye (verb),verb,making,compound,,{light}-{part}-{tor},,,,everyday,Classical,,,Built: make colour
+pin,pin (for cloth),noun,making,compound,,{hold}-{needle},,,,everyday,Classical,,,Built: hold-needle
+tattoo,tattoo,noun,making,compound,,{skin}-{paint}+{action},,,,everyday,Classical,,,Built: skin-painting
+scrape,scrape,verb,making,compound,,{edge}-{rub},,,,everyday,Tribal,,,Built: edge-rub
+shave,shave,verb,body,compound,,{hair}-{edge}-{rub},,,,everyday,Classical,,,Built: hair-scrape
+razor,razor,noun,making,compound,,{hair}-{blade},,,,everyday,Classical,,,Built: hair-blade
+spin-thread,"spin thread, make yarn",verb,making,compound,,{thread}-{turn},,,,everyday,Tribal,,,Built: thread-turn
+spindle,spindle,noun,making,compound,,{thread}-{turn}+{instrument},,,,everyday,Classical,,,Built: spinning tool
+foot-cloth,"stocking, sock",noun,making,compound,,{foot}-{cloth},,,,everyday,Classical,,,Built: foot-cloth
+rag,rag,noun,making,compound,,{old}-{cloth},,,,everyday,Classical,,,Built: old cloth
+earring,earring,noun,making,compound,,{ear}-{ring},,,,everyday,Classical,,,Built: ear-ring
+soap,soap,noun,making,compound,,{wash}-{fat},,,,everyday,Classical,,,"Built: wash-fat: soap is boiled from fat (Japanese sekken, Latin sapo)"
+trousers,trousers,noun,making,compound,,{leg}-{cloth},,,,everyday,Classical,,,Built: leg-cloth
+shoemaker,"bootmaker, shoemaker",noun,kin,compound,,{boot}-{ve},,,,everyday,Classical,,,Built: boot-one
+jewel,"jewel, gem",noun,making,compound,,{shine}-{stone},,,,everyday,Classical,,,Built: shining stone
+adornment,"adornment, ornament",noun,making,compound,,{beautiful}-{tor}+{action},,,,everyday,Classical,,,Built: a making beautiful
+towel,towel,noun,making,compound,,{dry}-{cloth},,,,everyday,Classical,,,Built: dry-cloth
+braid,"braid, plait (of hair)",noun,body,compound,,{hair}-{rope},,,,everyday,Tribal,,,Built: hair-rope
+veil,veil,noun,making,compound,,{face}-{cloth},,,,everyday,Classical,,,Built: face-cloth
+skirt,skirt,noun,making,compound,,{body}-{middle}-{cloth},,,,everyday,Classical,,,Built: waist-cloth
+shirt,"shirt, tunic",noun,making,compound,,{chest}-{cloth},,,,everyday,Classical,,,Built: chest-cloth
+silk,silk,noun,making,compound,,{insect}-{thread},,,,everyday,Classical,,,Built: insect-thread
+bracelet,bracelet,noun,making,compound,,{wrist}-{ring},,,,everyday,Classical,,,Built: wrist-ring
+pocket,pocket,noun,making,compound,,{robe}-{bag},,,,everyday,Classical,,,Built: robe-bag
+bead,bead,noun,making,compound,,{thread}-{stone},,,,everyday,Tribal,,,Built: thread-stone
+ointment,"ointment, salve",noun,life,compound,,{skin}-{oil},,,,everyday,Classical,,,Built: skin-oil
+necklace,necklace,noun,making,compound,,{neck}-{ring},,,,everyday,Classical,,,Built: neck-ring
+collar,collar,noun,making,compound,,{neck}-{cloth},,,,everyday,Classical,,,Built: neck-cloth
+headband,headband,noun,making,compound,,{head}-{ring},,,,everyday,Classical,,,Built: head-ring
+post,"pillar, post (upright)",noun,making,compound,,{stand}-{tree},,,,everyday,Tribal,,,Built: standing tree
+doorpost,doorpost,noun,making,compound,,{door}-{stand}-{tree},,,,everyday,Classical,,,Built: door-post
+trough,"trough, feeding trough",noun,animal,compound,,{beast}-{bowl},,,,everyday,Classical,,,Built: beast-bowl
+tan,tan (hides),verb,making,compound,,{oil}-{hide-n}-{tor},,,,everyday,Classical,,,Built: make leather
+thatch,thatch,noun,making,compound,,{grass}-{roof},,,,everyday,Tribal,,,Built: grass-roof
+meeting-house,"meeting house, assembly hall",noun,making,compound,,{meet}+{place-suf},,,,everyday,Classical,,,Built: meeting place
+rafter,rafter,noun,making,compound,,{roof}-{bone},,,,everyday,Classical,,,Built: roof-bone
+stove,stove,noun,food,compound,,{cook}-{far},,,,everyday,Classical,,,Built: cook-fire
+arch,arch,noun,making,compound,,{round}-{gate},,,,everyday,Classical,,,Built: round gate
+mason,mason,noun,kin,compound,,{stone}-{build}-{ve},,,,everyday,Classical,,,Built: stone-builder
+brick,brick,noun,making,compound,,{clay}-{stone},,,,everyday,Classical,,,Built: clay-stone
+adobe,"mud brick, adobe",noun,making,compound,,{sun}-{clay}-{stone},,,,everyday,Tribal,,,"Built: sun-brick, dried and not fired"
+latch,latch,noun,making,compound,,{door}-{claw}-{kam},,,,everyday,Classical,,,Built: door-hook
+pillow,pillow,noun,making,compound,,{head}-{mat},,,,everyday,Classical,,,Built: head-mat
+board,"board, plank",noun,making,compound,,{flat}-{tree}-{bone},,,,everyday,Tribal,,,Built: flat wood
+chimney,"chimney, smoke-hole",noun,making,compound,,{smoke}-{path},,,,everyday,Classical,,,Built: smoke-path
+tent,tent,noun,desert,compound,,{cloth}-{house},,,,everyday,Classical,,,"Built: cloth-house, the nomads' dwelling"
+hut,"hut, mud hut",noun,making,compound,,{mud}-{house},,,,everyday,Classical,,,Built: mud-house; a cottage is the small house of a town
+hammock,hammock,noun,making,compound,,{rope}-{bed},,,,everyday,Classical,,,Built: rope-bed
+air,air,noun,sky,compound,,{sky}-{breath},,,,everyday,Classical,,,"Built: sky-breath (Japanese kuuki 'sky-breath', the same road)"
+grassland,"grassland, savanna",noun,nature,compound,,{grass}-{plain},,,,everyday,Tribal,,,Built: grass-plain
+aurora,"aurora, the night lights in the sky",noun,sky,compound,,{night}-{dawn},,,,everyday,Classical,,,Built: night-dawn (Latin aurora is 'dawn')
+tide,tide,noun,nature,compound,,{sea}-{breath},,,,everyday,Classical,,,Built: sea-breath: the sea breathes in and out
+high-tide,high tide,noun,nature,compound,,{high}-{sea}-{breath},,,,everyday,Classical,,,Built: high tide
+low-tide,low tide,noun,nature,compound,,{low}-{sea}-{breath},,,,everyday,Classical,,,Built: low tide
+lagoon,lagoon,noun,nature,compound,,{sea}-{pool},,,,everyday,Classical,,,Built: sea-pool
+ocean,"ocean, open sea",noun,nature,compound,,{big}-{sea},,,,everyday,Classical,,,Built: big sea
+reef,reef,noun,nature,compound,,{sea}-{ridge},,,,everyday,Classical,,,Built: sea-ridge
+bay,"bay, gulf",noun,nature,compound,,{sea}-{bowl},,,,everyday,Classical,,,Built: sea-bowl
+waterfall,waterfall,noun,nature,compound,,{fall}-{water},,,,everyday,Tribal,,,Built: falling water
+swamp,"swamp, marsh",noun,nature,compound,,{wet}-{ground},,,,everyday,Tribal,,,Built: wet ground
+thunder,thunder,noun,sky,compound,,{sky}-{voice},,,,everyday,Classical,,,Built: sky-voice
+charcoal,charcoal,noun,fire,compound,,{black}-{ember},,,,everyday,Classical,,,Built: black ember
+rainbow,rainbow,noun,sky,compound,,{rain}-{light}-{part},,,,everyday,Classical,,,Built: rain-colour
+foam,"foam, froth",noun,nature,compound,,{white}-{wave},,,,everyday,Classical,,,Built: white wave
+whirlpool,whirlpool,noun,nature,compound,,{water}-{turn}-{turn},,,,everyday,Classical,,,Built: water-spin
+long-while,"for a long time, long",adverb,time,compound,,{long}+{adverbial},,,,everyday,Classical,,,Built: long-ly
+day-after-tomorrow,the day after tomorrow,adverb,time,compound,,{after}-{tomorrow},,,,everyday,Classical,,,Built: after tomorrow
+day-before-yesterday,the day before yesterday,adverb,time,compound,,{before}-{yesterday},,,,everyday,Classical,,,Built: before yesterday
+rain-season,"the rain season, the brief wet season",noun,time,compound,,{rain}-{pon},,,,everyday,Classical,,,Built: rain-season
+harvest-season,the harvest season,noun,time,compound,,{harvest}-{pon},,,,everyday,Classical,,,Built: harvest-season
+beginning,beginning,noun,time,compound,,{start}+{action},,,,everyday,Classical,,,Built: the act of starting
+afternoon,afternoon,noun,time,compound,,{after}-{noon},,,,everyday,Classical,,,Built: after noon
+at-once,"at once, immediately",adverb,time,compound,,{now}-{now},,,,everyday,Classical,,,"Built: now-now: doubling for insistence, as in Japanese ima-sugu"
+mortar-bowl,mortar (for pounding grain),noun,food,compound,,{stone}-{strike}-{bowl},,,,everyday,Tribal,,,Built: pound-bowl
+pestle,pestle,noun,food,compound,,{stone}-{strike}+{instrument},,,,everyday,Classical,,,Built: pounding tool
+jug,"jug, pitcher",noun,food,compound,,{water}-{jar},,,,everyday,Classical,,,Built: water-jar
+saucer,saucer,noun,food,compound,,{cup}-{plate},,,,everyday,Classical,,,Built: cup-plate
+tongs,tongs,noun,making,compound,,{hold}-{strong}+{instrument},,,,everyday,Classical,,,Built: gripping tool
+dough,dough,noun,food,compound,,{raw}-{bread},,,,everyday,Tribal,,,Built: raw bread
+knead,knead,verb,food,compound,,{bread}-{rub},,,,everyday,Tribal,,,Built: bread-rub
+peel,"peel, skin (a fruit)",verb,food,compound,,{without}-{skin},,,,everyday,Classical,,,"Built: unskin, as uncover is uhf-cover"
+mill,mill,noun,food,compound,,{grain}-{dust}-{tor}+{place-suf},,,,everyday,Classical,,,Built: grinding place
+breakfast,breakfast,noun,food,compound,,{morning}-{meal},,,,everyday,Classical,,,Built: morning meal
+lunch,midday meal,noun,food,compound,,{noon}-{meal},,,,everyday,Classical,,,Built: noon meal
+supper,"supper, evening meal",noun,food,compound,,{evening}-{meal},,,,everyday,Classical,,,Built: evening meal
+kettle,kettle,noun,food,compound,,{boil}-{pot},,,,everyday,Classical,,,Built: boil-pot
+sugar,sugar,noun,food,compound,,{sweet}-{salt},,,,everyday,Classical,,,"Built: sweet salt: white crystals, like salt"
+butter,butter,noun,food,compound,,{milk}-{fat},,,,everyday,Tribal,,,Built: milk-fat
+fork,fork (for eating),noun,food,compound,,{food}-{spear},,,,everyday,Classical,,,Built: food-spear
+vine-drink,wine (Vulcan fruit wine),noun,food,compound,,{vine}-{drink},,,,everyday,Classical,,,Built: vine-drink
+grain-drink,"beer, grain drink",noun,food,compound,,{grain}-{drink},,,,everyday,Classical,,,Built: grain-drink
+yolk,yolk,noun,food,compound,,{egg}-{heart},,,,everyday,Tribal,,,Built: egg-heart
+cheese,cheese,noun,food,compound,,{hard}-{milk},,,,everyday,Tribal,,,Built: hard milk
+bunch,"bunch, cluster (of fruit)",noun,food,compound,,{fruit}+{collective},,,,everyday,Classical,,,Built: a body of fruit
+fry,fry,verb,food,compound,,{oil}-{cook},,,,everyday,Classical,,,Built: oil-cook
+roast,roast,verb,food,compound,,{far}-{cook},,,,everyday,Tribal,,,Built: fire-cook
+hollow,hollow,adjective,quality,compound,,{hole}+{adjectival},,,,everyday,Classical,,,Built: hole-like
+hollow-out,hollow out,verb,making,compound,,{hole}+{adjectival}-{tor},,,,everyday,Classical,,,Built: make hollow
+choke,"choke, strangle",verb,body,compound,,{throat}-{close},,,,everyday,Tribal,,,Built: throat-close
+chop,chop,verb,making,compound,,{strike}-{cut},,,,everyday,Tribal,,,Built: strike-cut
+cast-metal,cast (metal),verb,making,compound,,{metal}-{pour},,,,everyday,Classical,,,Built: metal-pour
+broom,broom,noun,making,compound,,{sweep}+{instrument},,,,everyday,Classical,,,Built: sweeping tool
+forge,"forge (metal), smith",verb,making,compound,,{metal}-{strike},,,,everyday,Classical,,,Built: metal-strike
+smithy,"forge, smithy",noun,making,compound,,{metal}-{strike}+{place-suf},,,,everyday,Classical,,,Built: forging place
+mold,mould (for casting),noun,making,compound,,{metal}-{pour}-{vessel},,,,everyday,Classical,,,Built: cast-vessel
+flay,flay,verb,making,compound,,{without}-{hide-n},,,,everyday,Classical,,,Built: unhide
+sharpen,sharpen,verb,making,compound,,{sharp}-{tor},,,,everyday,Tribal,,,Built: make sharp
+whetstone,whetstone,noun,making,compound,,{sharp}-{tor}-{stone},,,,everyday,Tribal,,,Built: sharpening stone
+untie,untie,verb,making,compound,,{without}-{tie},,,,everyday,Classical,,,"Built: untie, as uncover"
+pound,"pound, crush",verb,making,compound,,{stone}-{strike},,,,everyday,Tribal,,,Built: stone-strike
+shears,shears,noun,making,compound,,{two}-{blade},,,,everyday,Classical,,,Built: two-blade
+peg,"peg, stake",noun,making,compound,,{ground}-{needle},,,,everyday,Tribal,,,Built: ground-needle
+knot,knot,noun,making,compound,,{rope}-{tie},,,,everyday,Tribal,,,Built: rope-tie
+statue,statue,noun,making,compound,,{stone}-{form},,,,everyday,Classical,,,Built: stone-form
+carpenter,carpenter,noun,kin,compound,,{tree}-{bone}-{ve},,,,everyday,Classical,,,Built: wood-one
+glue,glue,noun,making,compound,,{join}-{resin},,,,everyday,Classical,,,Built: join-resin
+bore,"bore, drill (a hole)",verb,making,compound,,{turn}-{pierce},,,,everyday,Classical,,,Built: turn-pierce
+chain,chain,noun,making,compound,,{ring}+{collective},,,,everyday,Classical,,,Built: a body of rings; a metal rope is a cable
+anvil,anvil,noun,making,compound,,{strike}+{instrument}-{stone},,,,everyday,Classical,,,Built: hammer-stone
+saw,saw,noun,making,compound,,{tooth}-{blade},,,,everyday,Classical,,,Built: tooth-blade (Latin serra; Japanese nokogiri)
+yoke,yoke,noun,animal,compound,,{pull}-{tree}-{bone},,,,everyday,Classical,,,Built: pull-wood
+sand-sled,sand sled,noun,desert,compound,,{sand}-{boat},,,,everyday,Tribal,,,"Built: sand-boat, drawn over the dunes"
+rudder,rudder,noun,motion,compound,,{boat}-{tail},,,,everyday,Classical,,,Built: boat-tail
+dive,dive,verb,motion,compound,,{deep}-{jump},,,,everyday,Tribal,,,Built: deep-jump
+wheel,wheel,noun,making,compound,,{round}-{foot},,,,everyday,Classical,,,Built: round-foot
+cart,cart,noun,making,compound,,{round}-{foot}-{box},,,,everyday,Classical,,,Built: wheel-box
+axle,axle,noun,making,compound,,{round}-{foot}-{bone},,,,everyday,Classical,,,Built: wheel-bone
+return-home,return home,verb,motion,compound,,{home}-{again}-{come},,,,everyday,Classical,,,Built: home-return
+mast,mast,noun,motion,compound,,{boat}-{tree},,,,everyday,Classical,,,Built: boat-tree
+sail,sail,noun,motion,compound,,{wind}-{cloth},,,,everyday,Classical,,,Built: wind-cloth
+raft,raft,noun,motion,compound,,{tree}-{bone}-{boat},,,,everyday,Tribal,,,Built: wood-boat
+anchor,anchor,noun,motion,compound,,{boat}-{stone},,,,everyday,Classical,,,Built: boat-stone
+crouch,"crouch, squat",verb,motion,compound,,{low}-{sit},,,,everyday,Tribal,,,Built: low-sit
+splash,splash,verb,motion,compound,,{water}-{scatter},,,,everyday,Tribal,,,Built: water-scatter
+limp,limp,verb,motion,compound,,{weak}-{leg}+{adjectival}-{walk},,,,everyday,Classical,,,Built: lame-walk
+carry-hand,carry in the hand,verb,motion,compound,,{hand}-{carry},,,,everyday,Tribal,,,Built: hand-carry
+carry-shoulder,carry on the shoulder,verb,motion,compound,,{shoulder}-{carry},,,,everyday,Tribal,,,Built: shoulder-carry
+carry-head,carry on the head,verb,motion,compound,,{head}-{carry},,,,everyday,Tribal,,,Built: head-carry
+carry-arm,carry under the arm,verb,motion,compound,,{arm}-{carry},,,,everyday,Tribal,,,Built: arm-carry
+disappear,"disappear, vanish",verb,motion,compound,,{without}-{see}+{adjectival}-{tor},,,,everyday,Classical,,,"Built: become invisible, built on uhf-koshauk"
+drive-beasts,"drive (beasts), herd",verb,animal,compound,,{herd}-{push},,,,everyday,Tribal,,,Built: herd-push
+go-out,"go out, exit",verb,motion,compound,,{outside}-{go},,,,everyday,Tribal,,,Built: outside-go
+wrap,wrap,verb,making,compound,,{around}-{fold},,,,everyday,Classical,,,Built: around-fold
+slip,slip,verb,motion,compound,,{smooth}-{fall},,,,everyday,Tribal,,,Built: smooth-fall
+drip,drip,verb,nature,compound,,{drop}-{drop},,,,everyday,Tribal,,,Built: drop-drop: doubling for a repeated act
+twist,"twist, wring",verb,making,compound,,{squeeze}-{turn},,,,everyday,Tribal,,,Built: squeeze-turn
+battle-axe,battle-axe,noun,conflict,compound,,{war}-{tree}-{cut}+{instrument},,,,everyday,Classical,,,Built: war-axe
+sling,sling,noun,conflict,compound,,{stone}-{throw}+{instrument},,,,everyday,Classical,,,Built: stone-throwing tool
+net,net,noun,making,compound,,{hole}-{cloth},,,,everyday,Classical,,,Built: hole-cloth
+fishnet,fishing net,noun,making,compound,,{fish}-{hole}-{cloth},,,,everyday,Classical,,,Built: fish-net
+fish-trap,fish trap,noun,making,compound,,{fish}-{trap},,,,everyday,Tribal,,,Built: fish-trap
+booty,"booty, spoils",noun,conflict,compound,,{war}-{gain},,,,everyday,Classical,,,Built: war-gain
+sword,sword,noun,conflict,compound,,{long}-{blade},,,,everyday,Classical,,,Built: long blade
+helmet,helmet,noun,conflict,compound,,{head}-{shield},,,,everyday,Classical,,,Built: head-shield
+club,"club, cudgel",noun,conflict,compound,,{war}-{dry}-{branch},,,,everyday,Tribal,,,Built: war-stick
+fisher,"fisher, one who fishes",noun,kin,compound,,{fish}-{ve},,,,everyday,Tribal,,,Built: fish-one
+bait,bait,noun,making,compound,,{fish}-{food},,,,everyday,Tribal,,,Built: fish-food
+fishing-line,fishing line,noun,making,compound,,{fish}-{line},,,,everyday,Tribal,,,Built: fish-line
+homeland,"homeland, native country",noun,place,compound,,{birth}-{ground},,,,everyday,Classical,,,Built: birth-ground
+clan-head,"chieftain, head of a clan",noun,rank,compound,,{clan}-{head},,,,everyday,Tribal,,,Built: clan-head
+freeman,"free person, one not owned",noun,rank,compound,,{free}-{ve},,,,everyday,Classical,,,Built: free-one
+slave,"slave, bonded servant (pre-Reform)",noun,rank,compound,,{ring}+{collective}-{ve},,,,everyday,Classical,,,Built: chain-one
+town,town,noun,place,compound,,{big}-{village},,,,everyday,Classical,,,Built: big village
+prevent,prevent,verb,conflict,compound,,{before}-{stop-v},,,,everyday,Classical,,,Built: stop beforehand
+plot,"plot, conspiracy",noun,conflict,compound,,{secret}-{plan},,,,everyday,Classical,,,Built: secret plan
+hire,"hire, employ",verb,rank,compound,,{wage}-{give},,,,everyday,Classical,,,Built: wage-give
+announce,announce,verb,speech,compound,,{people-n}-{tell},,,,everyday,Classical,,,Built: tell the people
+mumble,mumble,verb,speech,compound,,{low}-star+i+mpen,,,,everyday,Classical,,,Built: low-speak
+call-by-name,call by name,verb,speech,compound,,{name}-{call},,,,everyday,Classical,,,Built: name-call
+shriek,"shriek, scream",verb,speech,compound,,{sharp}-{shout},,,,everyday,Tribal,,,Built: sharp-shout
+howl,howl,verb,animal,compound,,{long}-{shout},,,,everyday,Tribal,,,Built: long-shout
+paper,paper,noun,making,compound,,{write}-{cloth},,,,everyday,Classical,,,Built: write-cloth
+whistle,whistle,verb,speech,compound,,{lip}-{sing},,,,everyday,Tribal,,,Built: lip-sing
+threaten,threaten,verb,conflict,compound,,{injure}-{promise},,,,everyday,Classical,,,Built: injury-promise
+stutter,stutter,verb,speech,compound,,{word}-{jump},,,,everyday,Classical,,,"Built: word-jump, as hiccup is breath-jump"
+war-horn,"trumpet, war horn",noun,conflict,compound,,{war}-{horn},,,,everyday,Classical,,,Built: war-horn
+bad-luck,"bad luck, misfortune",noun,emotion,compound,,{bad}-{chance}+{abstract},,,,everyday,Classical,,,Built: bad luck
+good-luck,good luck,noun,emotion,compound,,{good}-{chance}+{abstract},,,,everyday,Classical,,,Built: good luck
+proud,proud,adjective,emotion,compound,,{pride}+{adjectival},,,,everyday,Classical,,,Built: pride-ful
+groan,"groan, moan",verb,emotion,compound,,{pain}-{breath},,,,everyday,Tribal,,,Built: pain-breath
+ugly,ugly,adjective,quality,compound,,{without}-{beautiful},,,,everyday,Classical,,,"Built: unbeautiful, as invisible"
+surprised,surprised,adjective,emotion,compound,,{surprise}+{participle-ik},,,,everyday,Classical,,,Built: surprised
+hatred,"hatred, hate",noun,emotion,compound,,{anger}-{long},,,,everyday,Classical,,,"Built: long anger: anger kept, which is what Surak called hatred"
+greedy,greedy,adjective,emotion,compound,,{more}-{want}+{participle-ik},,,,everyday,Classical,,,Built: more-wanting
+stingy,"stingy, miserly",adjective,emotion,compound,,{share}-{avoid}+{participle-ik},,,,everyday,Classical,,,Built: share-avoiding
+condemn,"condemn, declare guilty",verb,law,compound,,{crime}+{adjectival}-{say},,,,formal,Classical,,,Built: say guilty
+acquit,acquit,verb,law,compound,,{without}-{crime}-{say},,,,formal,Classical,,,Built: say innocent
+judgment,"judgment, verdict",noun,law,compound,,{law}-{ve}-{word},,,,formal,Classical,,,Built: judge-word
+murder,murder,verb,law,compound,,{without}-{law}-{kill},,,,everyday,Classical,,,Built: unlawful killing
+murder-n,murder (noun),noun,law,compound,,{without}-{law}-{kill}+{action},,,,everyday,Classical,,,Built: the act of murdering
+perjury,perjury,noun,law,compound,,{false}-{witness}+{action},,,,formal,Classical,,,Built: false witnessing
+arson,arson,noun,law,compound,,{far}-{crime},,,,formal,Classical,,,Built: fire-crime
+give-back,"give back, return (a thing)",verb,bond,compound,,{again}-{come}-{give},,,,everyday,Classical,,,Built: return-give
+seize,"seize, grab",verb,conflict,compound,,{hold}-{strong}-{take},,,,everyday,Tribal,,,Built: grip-take
+weigh,weigh,verb,making,compound,,{heavy}-{measure},,,,everyday,Classical,,,Built: heavy-measure
+beg,beg,verb,bond,compound,,{give}-{ask},,,,everyday,Classical,,,Built: give-ask
+beggar,beggar,noun,rank,compound,,{give}-{ask}-{ve},,,,everyday,Classical,,,Built: beg-one
+stink,stink,verb,perception,compound,,{bad}-{smell},,,,everyday,Tribal,,,Built: bad-smell
+stinking,stinking,adjective,perception,compound,,{bad}-{smell}+{participle-ik},,,,everyday,Tribal,,,Built: stinking
+fragrance,"fragrance, scent",noun,perception,compound,,{sweet}-{smell},,,,everyday,Classical,,,Built: sweet-smell
+fragrant,fragrant,adjective,perception,compound,,{sweet}-{smell}+{adjectival},,,,everyday,Classical,,,Built: fragrance-ful
+salty,salty,adjective,perception,compound,,{salt}+{adjectival},,,,everyday,Classical,,,Built: salt-like
+brackish,brackish,adjective,perception,compound,,{half}-{salt}+{adjectival},,,,everyday,Classical,,,Built: half-salty
+sniff,sniff,verb,perception,compound,,{quick}-{smell},,,,everyday,Classical,,,Built: quick-smell
+pinch,pinch,verb,perception,compound,,{finger}-{squeeze},,,,everyday,Tribal,,,Built: finger-squeeze
+wrinkle,wrinkle,noun,body,compound,,{skin}-{fold},,,,everyday,Classical,,,Built: skin-fold
+wrinkled,wrinkled,adjective,body,compound,,{skin}-{fold}+{adjectival},,,,everyday,Classical,,,Built: wrinkle-ful
+crooked,"crooked, bent",adjective,quality,compound,,{without}-{straight},,,,everyday,Classical,,,"Built: unstraight, as invisible"
+pointed,pointed,adjective,quality,compound,,{point}+{adjectival},,,,everyday,Classical,,,Built: point-ful
+tall,tall,adjective,quality,compound,,{high}-{body}+{adjectival},,,,everyday,Classical,,,Built: high-bodied
+pile-up,"pile up, heap",verb,making,compound,,{heap}-{tor},,,,everyday,Tribal,,,Built: make a heap
+ball,ball,noun,making,compound,,{round}-{play},,,,everyday,Classical,,,Built: round-play
+imitate,"imitate, copy",verb,mind,compound,,{same}-{tor},,,,everyday,Classical,,,Built: make the same
+clever,clever,adjective,mind,compound,,{quick}-{kash}+{adjectival},,,,everyday,Classical,,,Built: quick-minded
+obscure,"obscure, unclear",adjective,mind,compound,,{without}-{clear},,,,everyday,Classical,,,"Built: unclear, as invisible"
+mad,"mad, insane",adjective,mind,compound,,{kash}-{ill},,,,everyday,Classical,,,Built: mind-ill
+omen,omen,noun,ritual,compound,,{future}-{sign},,,,everyday,Classical,,,Built: future-sign
+worship,worship,verb,ritual,compound,,{deity}-{honor},,,,formal,Classical,,,Built: deity-honour
+preach,preach,verb,ritual,compound,,{believe}+{action}-{teach},,,,formal,Classical,,,Built: belief-teach
+bless,bless,verb,ritual,compound,,{good}-{wish},,,,formal,Classical,,,Built: good-wish
+religion,religion,noun,ritual,compound,,{believe}+{action}-{way},,,,formal,Classical,,,Built: belief-way
+altar,altar,noun,ritual,compound,,{sacred}-{table},,,,formal,Classical,,,Built: sacred table
+ghost,"ghost, a lost katra",noun,ritual,compound,,{lose}+{participle-ik}-{katra},,,,everyday,Classical,,,Built: lost katra: a spirit that was never carried home
+idol,idol,noun,ritual,compound,,{deity}-{form},,,,formal,Classical,,,Built: deity-form
+initiation,"initiation, rite of entry",noun,ritual,compound,,{enter}-{ut},,,,formal,Classical,,,Built: entry-rite
+pill,"pill, tablet",noun,life,compound,,{medicine}-{stone},,,,everyday,Standard,,,Built: medicine-stone
+bottle,bottle,noun,making,compound,,{glass}-{jar},,,,everyday,Classical,,,Built: glass-jar
+spectacles,spectacles,noun,making,compound,,{eye}-{glass},,,,everyday,Standard,,,Built: eye-glass
+aircraft,"aircraft, flyer",noun,motion,compound,,{sky}-{boat},,,,everyday,Standard,,,Built: sky-boat

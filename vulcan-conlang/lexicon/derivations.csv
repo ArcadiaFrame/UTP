@@ -1892,3 +1892,395 @@ fire-plain,"fire plain, a plain of lava and vents",noun,nature,Classical,everyda
 epic-song,epic song: a long tale sung in numbered verses with a refrain,noun,speech,Classical,everyday,{epic}-{song},the oldest verse form (poetics.md); Falor's Journey is its model
 silence-poem,"compressed verse: two lines of seven syllables, one image and a turn, ending on the cut (Surakian)",noun,speech,Unified,everyday,{silence}-{poem},Surak's verse ends in silence: an evidential or kon closes it as a cutting word closes a haiku
 oration,"oration, a formal speech in Council or Academy",noun,speech,Unified,formal,{council}-{speak-act},"council-speaking: Latin oratio, Japanese enzetsu; the Roman order of a speech (poetics.md)"
+stupid,"stupid, foolish",adjective,mind,Classical,everyday,{nirak}+{adjectival},"fool-like: built from the word for a fool, where Latin stultus and Japanese baka are roots of their own"
+berry,"berry, small fruit",noun,plant,Tribal,everyday,{fruit}-{kam},"little fruit, with the diminutive -kam as in sisir-kam 'stream'"
+wild,"wild, untamed",adjective,nature,Tribal,everyday,{beast}+{adjectival},"beast-like: what lives as the wild beasts live (Latin ferus, from fera 'wild beast')"
+wild-hound,wild hound: a pack-hunting desert canid (the Vulcan kind in the wolf's place),noun,desert,Tribal,everyday,{wild}-{hound},"a hound that was never kept; Japanese ookami is 'great god', a different road"
+small-burrower,small burrower: a seed-eating desert rodent (the Vulcan kind in the mouse's place),noun,desert,Tribal,everyday,{burrower}-{kam},"little burrower, from tuhmke-zhikzhil 'burrowing animal'"
+sea-stream,"tidal creek, an inlet the sea fills and empties",noun,nature,Classical,everyday,{sea}-{stream},sea-stream: a creek that runs both ways with the tide
+wood,"wood, timber",noun,nature,Tribal,everyday,{tree}-{bone},"tree-bone: the hard part of a tree, as bone is of a body; Japanese ki and Latin lignum are roots"
+stick,"stick, staff",noun,nature,Tribal,everyday,{dry}-{branch},dry branch: the desert's walking stick
+firewood,firewood,noun,fire,Tribal,everyday,{far}-{wood},fire-wood
+axe,axe,noun,making,Tribal,everyday,{tree}-{cut}+{instrument},"tree-cutting tool (Latin securis, from secare 'cut')"
+hammer,hammer,noun,making,Tribal,everyday,{strike}+{instrument},striking tool
+chisel,chisel,noun,making,Classical,everyday,{carve}+{instrument},carving tool
+awl,awl,noun,making,Tribal,everyday,{pierce}+{instrument},piercing tool
+leather,leather,noun,making,Tribal,everyday,{oil}-{hide-n},"oiled hide: hide cured with oil, as desert peoples cure it"
+hat,"hat, head covering",noun,making,Classical,everyday,{head}-{cover},head-cover
+paddle,"paddle, oar",noun,motion,Tribal,everyday,{water}-{push}+{instrument},water-pushing tool
+row-v,"row, paddle (a boat)",verb,motion,Tribal,everyday,{water}-{push},push the water
+canoe,"canoe, light paddled boat",noun,motion,Tribal,everyday,{boat}-{kam},little boat
+dugout,dugout (a boat hollowed from one trunk),noun,motion,Tribal,everyday,{tree}-{boat},"tree-boat: one trunk, hollowed"
+firedrill,fire drill (spun to light a fire),noun,fire,Tribal,everyday,{far}-{turn}+{instrument},fire-turning tool
+turn-around,"turn around, turn back",verb,motion,Tribal,everyday,{turn}-{around},turn-around
+thigh,thigh,noun,body,Tribal,everyday,{hip}-{leg},"hip-leg: the leg's upper part, from the hip down"
+left-hand,left hand,noun,body,Tribal,everyday,{left}-{hand},left-hand
+right-hand,right hand,noun,body,Tribal,everyday,{right-side}-{hand},right-hand
+grind,grind (grain),verb,food,Tribal,everyday,{flour}-{tor},make flour
+suck,suck,verb,body,Tribal,everyday,{lip}-{pull},pull with the lips
+blunt,"blunt, without an edge",adjective,quality,Tribal,everyday,{without}-{edge},"edgeless, as careless is uhf-attention"
+hook,hook,noun,making,Tribal,everyday,{claw}-{kam},little claw: a hook holds as a claw does
+fishhook,fishhook,noun,making,Tribal,everyday,{fish}-{hook},fish-hook
+quiver,quiver (for arrows),noun,conflict,Tribal,everyday,{arrow}-{bag},arrow-bag
+shoot,shoot (an arrow or a beam),verb,conflict,Tribal,everyday,{arrow}-{send},send an arrow
+honey-insect,honey insect (the Vulcan kind in the bee's place),noun,animal,Tribal,everyday,{honey}-{insect},honey-insect
+hive,hive (of honey insects),noun,animal,Tribal,everyday,{honey}-{nest},honey-nest
+sand-insect,"sandfly, small biting insect of the sands",noun,animal,Tribal,everyday,{sand}-{insect},sand-insect
+shell,"shell (of an egg, a nut or a beast)",noun,nature,Tribal,everyday,{stone}-{skin},stone-skin
+shelled-beast,shelled beast (the Vulcan kind in the turtle's place),noun,animal,Tribal,everyday,{shell}-{beast},shell-beast
+light-insect,light insect (the Vulcan kind in the firefly's place),noun,animal,Tribal,everyday,{light}-{insect},light-insect
+fin,fin,noun,animal,Tribal,everyday,{fish}-{wing},"fish-wing (Japanese hire, Latin pinna 'feather, wing')"
+biting-insect,biting insect (the Vulcan kind in the flea's place),noun,animal,Tribal,everyday,{bite}-{insect},bite-insect
+herder,"herder, keeper of a herd",noun,kin,Tribal,everyday,{herd}-{ve},herd-one
+nit,"nit, louse egg",noun,animal,Tribal,everyday,{louse}-{egg},louse-egg
+pool-singer,pool singer: a small croaking amphibian of oases (the Vulcan kind in the frog's place),noun,animal,Tribal,everyday,{pool}-{singer},"pool-singer, for its night calls"
+tame,"tame, domestic",adjective,animal,Tribal,everyday,{house}+{adjectival},house-like (Latin domesticus from domus 'house')
+livestock,livestock,noun,animal,Classical,everyday,{tame}-{beast}+{collective},a body of tame beasts
+pasture,pasture,noun,animal,Tribal,everyday,{grass}+{place-suf},grass-place
+night-bird,night bird (the Vulcan kind in the owl's place),noun,animal,Tribal,everyday,{night}-{bird},night-bird
+reed-bird,"reed bird, a long-legged wader (the Vulcan kind in the heron's place)",noun,animal,Tribal,everyday,{reed}-{bird},reed-bird
+wool,"wool, fleece",noun,animal,Tribal,everyday,{herd}-{hair},herd-hair
+wool-beast,fleece beast (the Vulcan kind in the sheep's place),noun,animal,Tribal,everyday,{wool}-{beast},wool-beast
+wool-beast-young,"lamb, young fleece beast",noun,animal,Tribal,everyday,{wool-beast}-{kam},"little fleece beast, as sehlat-cub"
+wool-beast-male,"ram, male fleece beast",noun,animal,Tribal,everyday,{male}-{wool-beast},male fleece beast
+wool-beast-female,"ewe, female fleece beast",noun,animal,Tribal,everyday,{female}-{wool-beast},female fleece beast
+wood-ant,wood ant (the Vulcan kind in the termite's place),noun,animal,Tribal,everyday,{wood}-{ant},wood-ant
+dark-bird,dark bird: a black carrion bird (the Vulcan kind in the crow's place),noun,animal,Tribal,everyday,{dark}-{bird},dark-bird
+riding-beast,riding beast (the Vulcan kind in the horse's place),noun,animal,Tribal,everyday,{ride}-{beast},ride-beast
+riding-beast-male,"stallion, male riding beast",noun,animal,Tribal,everyday,{male}-{riding-beast},male riding beast
+riding-beast-female,"mare, female riding beast",noun,animal,Tribal,everyday,{female}-{riding-beast},female riding beast
+riding-beast-young,"foal, young riding beast",noun,animal,Tribal,everyday,{riding-beast}-{kam},little riding beast
+herd-beast,herd beast: a milk and draught beast (the Vulcan kind in the cow's place),noun,animal,Tribal,everyday,{herd}-{beast},herd-beast
+herd-beast-male,"bull, male herd beast",noun,animal,Tribal,everyday,{male}-{herd-beast},male herd beast
+herd-beast-young,young herd beast,noun,animal,Tribal,everyday,{herd-beast}-{kam},little herd beast
+cattle,"cattle, herd beasts",noun,animal,Tribal,everyday,{herd-beast}+{collective},a body of herd beasts
+draught-beast,draught beast (the Vulcan kind in the ox's place),noun,animal,Tribal,everyday,{pull}-{beast},pull-beast
+spider-web,spider's web,noun,animal,Tribal,everyday,{spider}-{rope},spider-rope
+long-ear,long-ear: a long-eared burrower (the Vulcan kind in the rabbit's place),noun,animal,Tribal,everyday,{long}-{ear},long-ear
+sand-runner,sand runner: a long-eared runner of the open sands (the Vulcan kind in the hare's place),noun,animal,Tribal,everyday,{sand}-{run}-{ve},sand-run-one
+water-fowl,water fowl (the Vulcan kind in the duck's place),noun,animal,Tribal,everyday,{water}-{bird},water-bird
+great-water-fowl,great water fowl (the Vulcan kind in the goose's place),noun,animal,Tribal,everyday,{big}-{water-fowl},big water-bird
+house-cat,"house cat, a tame desert cat",noun,animal,Classical,everyday,{tame}-{desert-cat},tame desert cat
+sand-hound,sand hound: a small desert hunter (the Vulcan kind in the fox's place),noun,desert,Tribal,everyday,{sand}-{hound},sand-hound
+yard-fowl,yard fowl (the Vulcan kind in the chicken's place),noun,animal,Tribal,everyday,{house}-{bird},house-bird
+yard-fowl-female,"hen, female yard fowl",noun,animal,Tribal,everyday,{female}-{yard-fowl},female yard fowl
+yard-fowl-male,"rooster, male yard fowl",noun,animal,Tribal,everyday,{male}-{yard-fowl},male yard fowl
+low-ear,earlobe,noun,body,Tribal,everyday,{low}-{ear},low-ear
+wax,wax,noun,making,Tribal,everyday,{honey}-{fat},honey-fat (the wax of honey insects)
+earwax,earwax,noun,body,Tribal,everyday,{ear}-{wax},ear-wax
+groin-hair,pubic hair,noun,body,Standard,clinical,{groin}-{hair},groin-hair
+shiver,"shiver, shudder with cold",verb,body,Tribal,everyday,{cold}-{tremble},cold-tremble
+beak,beak,noun,animal,Tribal,everyday,{bird}-{mouth},bird-mouth
+nose-sickness,"a cold, a running nose",noun,life,Classical,everyday,{nose}-{illness},nose-illness
+gums,gums,noun,body,Tribal,everyday,{tooth}-{bed},"tooth-bed (German Zahnfleisch 'tooth-flesh', Japanese haguki 'tooth-stem')"
+udder,udder,noun,animal,Tribal,everyday,{milk}-{bag},milk-bag
+hiccup,hiccup,noun,body,Tribal,everyday,{breath}-{jump},breath-jump
+shoulder-plate,shoulder blade,noun,body,Tribal,everyday,{shoulder}-{plate},"shoulder-plate (Japanese kenkoukotsu, 'shoulder-armour bone')"
+snot,"snot, mucus from the nose",noun,body,Tribal,colloquial,{nose}-{water},nose-water
+drool,"drool, dribble",verb,body,Tribal,everyday,{saliva}-{flow},saliva-flow
+footprint,footprint,noun,body,Tribal,everyday,{foot}-{sign},foot-sign
+lame,lame,adjective,body,Tribal,everyday,{weak}-{leg}+{adjectival},weak-legged
+calf-of-leg,calf (of the leg),noun,body,Tribal,everyday,{leg}-{belly},leg-belly (Latin sura; Japanese fukurahagi 'swelling shin')
+dandruff,dandruff,noun,body,Tribal,everyday,{head}-{dust},head-dust
+beard,beard,noun,body,Tribal,everyday,{chin}-{hair},chin-hair
+ankle,ankle,noun,body,Tribal,everyday,{foot}-{joint},foot-joint
+yawn,yawn,verb,body,Tribal,everyday,{mouth}-{open},mouth-open
+molar,molar,noun,body,Tribal,everyday,{flat}-{tooth},"flat tooth, for its grinding face (Latin molaris from mola, mill)"
+bald,bald,adjective,body,Tribal,everyday,{without}-{hair},"hairless, as careless"
+bruise,bruise,noun,body,Tribal,everyday,{dark}-{plak},"dark blood: a Vulcan bruise shows green-dark, the copper blood under the skin"
+beget,"beget, father or mother a child",verb,kin,Classical,formal,{life}-{give},give life
+nostril,nostril,noun,body,Tribal,everyday,{nose}-{hole},nose-hole
+nape,nape (of the neck),noun,body,Tribal,everyday,{neck}-{back},neck-back
+eyelash,eyelash,noun,body,Tribal,everyday,{eyelid}-{hair},eyelid-hair
+lazy,lazy,adjective,mind,Classical,everyday,{work-n}-{avoid}+{participle-ik},work-avoiding
+blister,blister,noun,body,Tribal,everyday,{skin}-{swell-act},skin-swelling
+temples,temples (of the head),noun,body,Tribal,everyday,{head}-{side},head-side: the meld points lie here
+blink,blink,verb,body,Tribal,everyday,{eyelid}-{drop},eyelid-drop
+mute,"mute, without a voice",adjective,body,Tribal,everyday,{without}-{voice},voiceless
+waist,waist,noun,body,Tribal,everyday,{body}-{middle},body-middle
+carcass,carcass,noun,animal,Tribal,everyday,{dead}-{beast},dead beast
+grave,"grave, a single burial",noun,death,Tribal,everyday,{dead}-{hole},hole of the dead; burial ground is the place of many
+pus,pus,noun,body,Tribal,everyday,{wound}-{water},wound-water
+armpit,armpit,noun,body,Tribal,everyday,{arm}-{cave},"arm-cave (Latin ala 'wing', Japanese waki 'side')"
+drown,drown,verb,death,Tribal,everyday,{water}-{die},water-die
+drowned,drowned,adjective,death,Tribal,everyday,{water}-{die}+{participle-ik},water-died
+snore,snore,verb,body,Tribal,everyday,{sleep}-{breathe},sleep-breathe
+collarbone,collarbone,noun,body,Tribal,everyday,{neck}-{bone},neck-bone (Latin clavicula 'little key')
+young-man,young man,noun,kin,Tribal,everyday,{young}-{man},young man
+young-woman,young woman,noun,kin,Tribal,everyday,{young}-{woman},young woman
+old-man,old man,noun,kin,Tribal,everyday,{old}-{man},old man
+old-woman,old woman,noun,kin,Tribal,everyday,{old}-{woman},old woman
+step-mother,stepmother,noun,kin,Classical,everyday,{koon}-{mother},"bond-mother: a mother by the bond, not by birth"
+step-father,stepfather,noun,kin,Classical,everyday,{koon}-{father},bond-father
+step-daughter,stepdaughter,noun,kin,Classical,everyday,{koon}-{daughter},bond-daughter
+step-son,stepson,noun,kin,Classical,everyday,{koon}-{son},bond-son
+child-in-law,child-in-law (a child's bondmate),noun,kin,Classical,everyday,{in-law}-{wan},in-law child
+sibling-in-law,sibling-in-law,noun,kin,Classical,everyday,{in-law}-{sibling},in-law sibling
+blood-kin,"relative, kin by blood",noun,kin,Tribal,everyday,{plak}-{koon},"blood-bond (as Latin consanguineus, 'of one blood')"
+fathers-sibling,"father's sibling, an aunt or uncle on the father's side",noun,kin,Tribal,everyday,{father}-{sibling},"father-sibling: like Latin patruus and amita, Vulcan names the side, not the sex"
+mothers-sibling,"mother's sibling, an aunt or uncle on the mother's side",noun,kin,Tribal,everyday,{mother}-{sibling},"mother-sibling (Latin avunculus, matertera)"
+desert-grain,desert grain: the hardy staple grain of the dry plains (the Vulcan kind in the wheat's place),noun,plant,Tribal,everyday,{desert}-{grain},desert-grain
+water-grain,water grain: a grain grown in flooded fields by the seas (the Vulcan kind in rice's place),noun,plant,Tribal,everyday,{wet}-{grain},wet-grain
+hill-grain,hill grain: a small hardy grain of the uplands (the Vulcan kind in millet's and barley's place),noun,plant,Tribal,everyday,{hill}-{grain},hill-grain
+burn-leaf,stinging plant (the Vulcan kind in the nettle's place),noun,plant,Tribal,everyday,{burn}-{leaf},burn-leaf
+mow,"mow, cut grass",verb,plant,Tribal,everyday,{grass}-{cut},grass-cut
+thresh,thresh,verb,plant,Tribal,everyday,{grain}-{strike},grain-strike
+threshing-floor,threshing floor,noun,plant,Tribal,everyday,{thresh}+{place-suf},threshing place
+tree-stump,tree stump,noun,plant,Tribal,everyday,{tree}-{foot},tree-foot
+hoe,hoe,noun,plant,Tribal,everyday,{soil}-{strike}+{instrument},soil-striking tool
+needle-tree,needle tree: a resinous upland tree (the Vulcan kind in the pine's place),noun,plant,Tribal,everyday,{needle}-{tree},needle-tree
+cone,cone (of a needle tree),noun,plant,Tribal,everyday,{tree}-{egg},tree-egg
+sweet-fruit,sweet fruit: a soft dark desert fruit (the Vulcan kind in the fig's place),noun,plant,Tribal,everyday,{sweet}-{fruit},sweet-fruit
+hay,hay,noun,plant,Tribal,everyday,{dry}-{grass},dry grass
+pitchfork,pitchfork,noun,plant,Classical,everyday,{grass}-{lift}+{instrument},grass-lifting tool
+rake,rake,noun,plant,Tribal,everyday,{soil}-{comb},soil-comb
+digging-stick,digging stick,noun,plant,Tribal,everyday,{dig}-{stick},dig-stick
+lasso,lasso,noun,animal,Tribal,everyday,{throw}-{rope},throw-rope
+tree-trunk,tree trunk,noun,plant,Tribal,everyday,{tree}-{body},"tree-body (Japanese miki, Latin truncus)"
+forked-branch,forked branch,noun,plant,Tribal,everyday,{two}-{branch},two-branch
+gourd,"gourd, a hard-rinded fruit dried for a vessel",noun,plant,Tribal,everyday,{vessel}-{fruit},vessel-fruit
+hard-tree,hardwood tree (the Vulcan kind in the oak's place),noun,plant,Tribal,everyday,{hard}-{tree},hard-tree
+hard-tree-nut,"acorn, nut of the hardwood tree",noun,plant,Tribal,everyday,{hard-tree}-{nut},hardwood nut
+pod-seed,"bean, pod seed (the Vulcan kind in the bean's place)",noun,plant,Tribal,everyday,{pod}-{seed},pod-seed
+vine-fruit,vine fruit (the Vulcan kind in the grape's place),noun,plant,Tribal,everyday,{vine}-{fruit},vine-fruit
+oil-fruit,oil fruit (the Vulcan kind in the olive's place),noun,plant,Tribal,everyday,{oil}-{fruit},oil-fruit
+spade,"spade, shovel",noun,plant,Tribal,everyday,{hand}-{plow},"hand-plough: the plough is the digging tool, the spade the one held in the hands"
+fan-tree,fan tree: a desert palm (the Vulcan kind in the palm's place),noun,plant,Tribal,everyday,{fan}-{tree},"fan-tree, for its fan of leaves"
+cultivate,"cultivate, grow (crops)",verb,plant,Classical,everyday,{soil}-{grow}+{causative},make the soil grow; raising a child is the same verb without soil
+fence,fence,noun,plant,Tribal,everyday,{garden}-{wall},garden-wall
+furrow,furrow,noun,plant,Tribal,everyday,{plow}-{line},plough-line
+unripe,unripe,adjective,food,Tribal,everyday,{without}-{ripe},"not ripe, as unlawful"
+ditch,"ditch, channel",noun,plant,Tribal,everyday,{water}-{path},water-path
+sickle,"sickle, scythe",noun,plant,Tribal,everyday,{grain}-{cut}+{instrument},grain-cutting tool
+fibre-plant,fibre plant: the plant spun for linen (the Vulcan kind in flax's place),noun,plant,Tribal,everyday,{cloth}-{plant},cloth-plant
+color,"colour, hue",noun,perception,Classical,everyday,{light}-{part},"light-part: a colour is one part of the light, as a prism shows; Latin color and Japanese iro are roots"
+dye-n,dye,noun,making,Classical,everyday,{color}-{water},colour-water
+dye,dye (verb),verb,making,Classical,everyday,{color}-{tor},make colour
+pin,pin (for cloth),noun,making,Classical,everyday,{hold}-{needle},hold-needle
+tattoo,tattoo,noun,making,Tribal,everyday,{skin}-{paint}+{action},skin-painting
+scrape,scrape,verb,making,Tribal,everyday,{edge}-{rub},edge-rub
+shave,shave,verb,body,Classical,everyday,{hair}-{scrape},hair-scrape
+razor,razor,noun,making,Classical,everyday,{hair}-{blade},hair-blade
+spin-thread,"spin thread, make yarn",verb,making,Tribal,everyday,{thread}-{turn},thread-turn
+spindle,spindle,noun,making,Tribal,everyday,{spin-thread}+{instrument},spinning tool
+foot-cloth,"stocking, sock",noun,making,Classical,everyday,{foot}-{cloth},foot-cloth
+rag,rag,noun,making,Tribal,everyday,{old}-{cloth},old cloth
+earring,earring,noun,making,Classical,everyday,{ear}-{ring},ear-ring
+soap,soap,noun,making,Classical,everyday,{wash}-{fat},"wash-fat: soap is boiled from fat (Japanese sekken, Latin sapo)"
+trousers,trousers,noun,making,Classical,everyday,{leg}-{cloth},leg-cloth
+shoemaker,"bootmaker, shoemaker",noun,kin,Classical,everyday,{boot}-{ve},boot-one
+jewel,"jewel, gem",noun,making,Classical,everyday,{shine}-{stone},shining stone
+adornment,"adornment, ornament",noun,making,Classical,everyday,{beautiful}-{tor}+{action},a making beautiful
+towel,towel,noun,making,Classical,everyday,{dry}-{cloth},dry-cloth
+braid,"braid, plait (of hair)",noun,body,Tribal,everyday,{hair}-{rope},hair-rope
+veil,veil,noun,making,Classical,everyday,{face}-{cloth},face-cloth
+skirt,skirt,noun,making,Classical,everyday,{waist}-{cloth},waist-cloth
+shirt,"shirt, tunic",noun,making,Classical,everyday,{chest}-{cloth},chest-cloth
+silk,silk,noun,making,Classical,everyday,{insect}-{thread},insect-thread
+bracelet,bracelet,noun,making,Classical,everyday,{wrist}-{ring},wrist-ring
+pocket,pocket,noun,making,Classical,everyday,{robe}-{bag},robe-bag
+bead,bead,noun,making,Tribal,everyday,{thread}-{stone},thread-stone
+ointment,"ointment, salve",noun,life,Classical,everyday,{skin}-{oil},skin-oil
+necklace,necklace,noun,making,Classical,everyday,{neck}-{ring},neck-ring
+collar,collar,noun,making,Classical,everyday,{neck}-{cloth},neck-cloth
+headband,headband,noun,making,Classical,everyday,{head}-{ring},head-ring
+post,"pillar, post (upright)",noun,making,Tribal,everyday,{stand}-{tree},standing tree
+doorpost,doorpost,noun,making,Classical,everyday,{door}-{post},door-post
+trough,"trough, feeding trough",noun,animal,Classical,everyday,{beast}-{bowl},beast-bowl
+tan,tan (hides),verb,making,Classical,everyday,{leather}-{tor},make leather
+thatch,thatch,noun,making,Tribal,everyday,{grass}-{roof},grass-roof
+meeting-house,"meeting house, assembly hall",noun,making,Classical,everyday,{meet}+{place-suf},meeting place
+rafter,rafter,noun,making,Classical,everyday,{roof}-{bone},roof-bone
+stove,stove,noun,food,Classical,everyday,{cook}-{far},cook-fire
+arch,arch,noun,making,Classical,everyday,{round}-{gate},round gate
+mason,mason,noun,kin,Classical,everyday,{stone}-{builder},stone-builder
+brick,brick,noun,making,Classical,everyday,{clay}-{stone},clay-stone
+adobe,"mud brick, adobe",noun,making,Tribal,everyday,{sun}-{brick},"sun-brick, dried and not fired"
+latch,latch,noun,making,Classical,everyday,{door}-{hook},door-hook
+pillow,pillow,noun,making,Classical,everyday,{head}-{mat},head-mat
+board,"board, plank",noun,making,Tribal,everyday,{flat}-{wood},flat wood
+chimney,"chimney, smoke-hole",noun,making,Classical,everyday,{smoke}-{path},smoke-path
+tent,tent,noun,desert,Tribal,everyday,{cloth}-{house},"cloth-house, the nomads' dwelling"
+hut,"hut, mud hut",noun,making,Tribal,everyday,{mud}-{house},mud-house; a cottage is the small house of a town
+hammock,hammock,noun,making,Classical,everyday,{rope}-{bed},rope-bed
+air,air,noun,sky,Classical,everyday,{sky}-{breath},"sky-breath (Japanese kuuki 'sky-breath', the same road)"
+grassland,"grassland, savanna",noun,nature,Tribal,everyday,{grass}-{plain},grass-plain
+aurora,"aurora, the night lights in the sky",noun,sky,Classical,everyday,{night}-{dawn},night-dawn (Latin aurora is 'dawn')
+tide,tide,noun,nature,Classical,everyday,{sea}-{breath},sea-breath: the sea breathes in and out
+high-tide,high tide,noun,nature,Classical,everyday,{high}-{tide},high tide
+low-tide,low tide,noun,nature,Classical,everyday,{low}-{tide},low tide
+lagoon,lagoon,noun,nature,Classical,everyday,{sea}-{pool},sea-pool
+ocean,"ocean, open sea",noun,nature,Classical,everyday,{big}-{sea},big sea
+reef,reef,noun,nature,Classical,everyday,{sea}-{ridge},sea-ridge
+bay,"bay, gulf",noun,nature,Classical,everyday,{sea}-{bowl},sea-bowl
+waterfall,waterfall,noun,nature,Tribal,everyday,{fall}-{water},falling water
+swamp,"swamp, marsh",noun,nature,Tribal,everyday,{wet}-{ground},wet ground
+thunder,thunder,noun,sky,Tribal,everyday,{sky}-{voice},sky-voice
+charcoal,charcoal,noun,fire,Classical,everyday,{black}-{ember},black ember
+rainbow,rainbow,noun,sky,Classical,everyday,{rain}-{color},rain-colour
+foam,"foam, froth",noun,nature,Tribal,everyday,{white}-{wave},white wave
+whirlpool,whirlpool,noun,nature,Classical,everyday,{water}-{spin},water-spin
+long-while,"for a long time, long",adverb,time,Classical,everyday,{long}+{adverbial},long-ly
+day-after-tomorrow,the day after tomorrow,adverb,time,Classical,everyday,{after}-{tomorrow},after tomorrow
+day-before-yesterday,the day before yesterday,adverb,time,Classical,everyday,{before}-{yesterday},before yesterday
+rain-season,"the rain season, the brief wet season",noun,time,Classical,everyday,{rain}-{pon},rain-season
+harvest-season,the harvest season,noun,time,Classical,everyday,{harvest}-{pon},harvest-season
+beginning,beginning,noun,time,Classical,everyday,{start}+{action},the act of starting
+afternoon,afternoon,noun,time,Classical,everyday,{after}-{noon},after noon
+at-once,"at once, immediately",adverb,time,Classical,everyday,{now}-{now},"now-now: doubling for insistence, as in Japanese ima-sugu"
+mortar-bowl,mortar (for pounding grain),noun,food,Tribal,everyday,{pound}-{bowl},pound-bowl
+pestle,pestle,noun,food,Tribal,everyday,{pound}+{instrument},pounding tool
+jug,"jug, pitcher",noun,food,Classical,everyday,{water}-{jar},water-jar
+saucer,saucer,noun,food,Classical,everyday,{cup}-{plate},cup-plate
+tongs,tongs,noun,making,Classical,everyday,{grip}+{instrument},gripping tool
+dough,dough,noun,food,Tribal,everyday,{raw}-{bread},raw bread
+knead,knead,verb,food,Tribal,everyday,{bread}-{rub},bread-rub
+peel,"peel, skin (a fruit)",verb,food,Tribal,everyday,{without}-{skin},"unskin, as uncover is uhf-cover"
+mill,mill,noun,food,Classical,everyday,{grind}+{place-suf},grinding place
+breakfast,breakfast,noun,food,Classical,everyday,{morning}-{meal},morning meal
+lunch,midday meal,noun,food,Classical,everyday,{noon}-{meal},noon meal
+supper,"supper, evening meal",noun,food,Classical,everyday,{evening}-{meal},evening meal
+kettle,kettle,noun,food,Classical,everyday,{boil}-{pot},boil-pot
+sugar,sugar,noun,food,Classical,everyday,{sweet}-{salt},"sweet salt: white crystals, like salt"
+butter,butter,noun,food,Tribal,everyday,{milk}-{fat},milk-fat
+fork,fork (for eating),noun,food,Classical,everyday,{food}-{spear},food-spear
+vine-drink,wine (Vulcan fruit wine),noun,food,Classical,everyday,{vine}-{drink},vine-drink
+grain-drink,"beer, grain drink",noun,food,Classical,everyday,{grain}-{drink},grain-drink
+yolk,yolk,noun,food,Tribal,everyday,{egg}-{heart},egg-heart
+cheese,cheese,noun,food,Tribal,everyday,{hard}-{milk},hard milk
+bunch,"bunch, cluster (of fruit)",noun,food,Tribal,everyday,{fruit}+{collective},a body of fruit
+fry,fry,verb,food,Classical,everyday,{oil}-{cook},oil-cook
+roast,roast,verb,food,Tribal,everyday,{far}-{cook},fire-cook
+hollow,hollow,adjective,quality,Tribal,everyday,{hole}+{adjectival},hole-like
+hollow-out,hollow out,verb,making,Tribal,everyday,{hollow}-{tor},make hollow
+choke,"choke, strangle",verb,body,Tribal,everyday,{throat}-{close},throat-close
+chop,chop,verb,making,Tribal,everyday,{strike}-{cut},strike-cut
+cast-metal,cast (metal),verb,making,Classical,everyday,{metal}-{pour},metal-pour
+broom,broom,noun,making,Tribal,everyday,{sweep}+{instrument},sweeping tool
+forge,"forge (metal), smith",verb,making,Classical,everyday,{metal}-{strike},metal-strike
+smithy,"forge, smithy",noun,making,Classical,everyday,{forge}+{place-suf},forging place
+mold,mould (for casting),noun,making,Classical,everyday,{cast-metal}-{vessel},cast-vessel
+flay,flay,verb,making,Tribal,everyday,{without}-{hide-n},unhide
+sharpen,sharpen,verb,making,Tribal,everyday,{sharp}-{tor},make sharp
+whetstone,whetstone,noun,making,Tribal,everyday,{sharpen}-{stone},sharpening stone
+untie,untie,verb,making,Tribal,everyday,{without}-{tie},"untie, as uncover"
+pound,"pound, crush",verb,making,Tribal,everyday,{stone}-{strike},stone-strike
+shears,shears,noun,making,Classical,everyday,{two}-{blade},two-blade
+peg,"peg, stake",noun,making,Tribal,everyday,{ground}-{needle},ground-needle
+knot,knot,noun,making,Tribal,everyday,{rope}-{tie},rope-tie
+statue,statue,noun,making,Classical,everyday,{stone}-{form},stone-form
+carpenter,carpenter,noun,kin,Classical,everyday,{wood}-{ve},wood-one
+glue,glue,noun,making,Classical,everyday,{join}-{resin},join-resin
+bore,"bore, drill (a hole)",verb,making,Classical,everyday,{turn}-{pierce},turn-pierce
+chain,chain,noun,making,Classical,everyday,{ring}+{collective},a body of rings; a metal rope is a cable
+anvil,anvil,noun,making,Classical,everyday,{hammer}-{stone},hammer-stone
+saw,saw,noun,making,Classical,everyday,{tooth}-{blade},tooth-blade (Latin serra; Japanese nokogiri)
+yoke,yoke,noun,animal,Classical,everyday,{pull}-{wood},pull-wood
+sand-sled,sand sled,noun,desert,Tribal,everyday,{sand}-{boat},"sand-boat, drawn over the dunes"
+rudder,rudder,noun,motion,Classical,everyday,{boat}-{tail},boat-tail
+dive,dive,verb,motion,Tribal,everyday,{deep}-{jump},deep-jump
+wheel,wheel,noun,making,Classical,everyday,{round}-{foot},round-foot
+cart,cart,noun,making,Classical,everyday,{wheel}-{box},wheel-box
+axle,axle,noun,making,Classical,everyday,{wheel}-{bone},wheel-bone
+return-home,return home,verb,motion,Tribal,everyday,{home}-{return},home-return
+mast,mast,noun,motion,Classical,everyday,{boat}-{tree},boat-tree
+sail,sail,noun,motion,Classical,everyday,{wind}-{cloth},wind-cloth
+raft,raft,noun,motion,Tribal,everyday,{wood}-{boat},wood-boat
+anchor,anchor,noun,motion,Classical,everyday,{boat}-{stone},boat-stone
+crouch,"crouch, squat",verb,motion,Tribal,everyday,{low}-{sit},low-sit
+splash,splash,verb,motion,Tribal,everyday,{water}-{scatter},water-scatter
+limp,limp,verb,motion,Tribal,everyday,{lame}-{walk},lame-walk
+carry-hand,carry in the hand,verb,motion,Tribal,everyday,{hand}-{carry},hand-carry
+carry-shoulder,carry on the shoulder,verb,motion,Tribal,everyday,{shoulder}-{carry},shoulder-carry
+carry-head,carry on the head,verb,motion,Tribal,everyday,{head}-{carry},head-carry
+carry-arm,carry under the arm,verb,motion,Tribal,everyday,{arm}-{carry},arm-carry
+disappear,"disappear, vanish",verb,motion,Classical,everyday,{without}-{visible}-{tor},"become invisible, built on uhf-koshauk"
+drive-beasts,"drive (beasts), herd",verb,animal,Tribal,everyday,{herd}-{push},herd-push
+go-out,"go out, exit",verb,motion,Tribal,everyday,{outside}-{go},outside-go
+wrap,wrap,verb,making,Tribal,everyday,{around}-{fold},around-fold
+slip,slip,verb,motion,Tribal,everyday,{smooth}-{fall},smooth-fall
+drip,drip,verb,nature,Tribal,everyday,{drop}-{drop},drop-drop: doubling for a repeated act
+twist,"twist, wring",verb,making,Tribal,everyday,{squeeze}-{turn},squeeze-turn
+battle-axe,battle-axe,noun,conflict,Classical,everyday,{war}-{axe},war-axe
+sling,sling,noun,conflict,Tribal,everyday,{stone}-{throw}+{instrument},stone-throwing tool
+net,net,noun,making,Tribal,everyday,{hole}-{cloth},hole-cloth
+fishnet,fishing net,noun,making,Tribal,everyday,{fish}-{net},fish-net
+fish-trap,fish trap,noun,making,Tribal,everyday,{fish}-{trap},fish-trap
+booty,"booty, spoils",noun,conflict,Classical,everyday,{war}-{gain},war-gain
+sword,sword,noun,conflict,Classical,everyday,{long}-{blade},long blade
+helmet,helmet,noun,conflict,Classical,everyday,{head}-{shield},head-shield
+club,"club, cudgel",noun,conflict,Tribal,everyday,{war}-{stick},war-stick
+fisher,"fisher, one who fishes",noun,kin,Tribal,everyday,{fish}-{ve},fish-one
+bait,bait,noun,making,Tribal,everyday,{fish}-{food},fish-food
+fishing-line,fishing line,noun,making,Tribal,everyday,{fish}-{line},fish-line
+homeland,"homeland, native country",noun,place,Classical,everyday,{birth}-{ground},birth-ground
+clan-head,"chieftain, head of a clan",noun,rank,Tribal,everyday,{clan}-{head},clan-head
+freeman,"free person, one not owned",noun,rank,Classical,everyday,{free}-{ve},free-one
+slave,"slave, bonded servant (pre-Reform)",noun,rank,Classical,everyday,{chain}-{ve},chain-one
+town,town,noun,place,Classical,everyday,{big}-{village},big village
+prevent,prevent,verb,conflict,Classical,everyday,{before}-{stop-v},stop beforehand
+plot,"plot, conspiracy",noun,conflict,Classical,everyday,{secret}-{plan},secret plan
+hire,"hire, employ",verb,rank,Classical,everyday,{wage}-{give},wage-give
+announce,announce,verb,speech,Classical,everyday,{people-n}-{tell},tell the people
+mumble,mumble,verb,speech,Classical,everyday,{low}-{speak},low-speak
+call-by-name,call by name,verb,speech,Classical,everyday,{name}-{call},name-call
+shriek,"shriek, scream",verb,speech,Tribal,everyday,{sharp}-{shout},sharp-shout
+howl,howl,verb,animal,Tribal,everyday,{long}-{shout},long-shout
+paper,paper,noun,making,Classical,everyday,{write}-{cloth},write-cloth
+whistle,whistle,verb,speech,Tribal,everyday,{lip}-{sing},lip-sing
+threaten,threaten,verb,conflict,Classical,everyday,{injure}-{promise},injury-promise
+stutter,stutter,verb,speech,Classical,everyday,{word}-{jump},"word-jump, as hiccup is breath-jump"
+war-horn,"trumpet, war horn",noun,conflict,Classical,everyday,{war}-{horn},war-horn
+bad-luck,"bad luck, misfortune",noun,emotion,Classical,everyday,{bad}-{luck},bad luck
+good-luck,good luck,noun,emotion,Classical,everyday,{good}-{luck},good luck
+proud,proud,adjective,emotion,Classical,everyday,{pride}+{adjectival},pride-ful
+groan,"groan, moan",verb,emotion,Tribal,everyday,{pain}-{breath},pain-breath
+ugly,ugly,adjective,quality,Classical,everyday,{without}-{beautiful},"unbeautiful, as invisible"
+surprised,surprised,adjective,emotion,Classical,everyday,{surprise}+{participle-ik},surprised
+hatred,"hatred, hate",noun,emotion,Classical,everyday,{anger}-{long},"long anger: anger kept, which is what Surak called hatred"
+greedy,greedy,adjective,emotion,Classical,everyday,{more}-{want}+{participle-ik},more-wanting
+stingy,"stingy, miserly",adjective,emotion,Classical,everyday,{share}-{avoid}+{participle-ik},share-avoiding
+condemn,"condemn, declare guilty",verb,law,Classical,formal,{guilty}-{say},say guilty
+acquit,acquit,verb,law,Classical,formal,{innocent}-{say},say innocent
+judgment,"judgment, verdict",noun,law,Classical,formal,{judge}-{word},judge-word
+murder,murder,verb,law,Classical,everyday,{unlawful}-{kill},unlawful killing
+murder-n,murder (noun),noun,law,Classical,everyday,{murder}+{action},the act of murdering
+perjury,perjury,noun,law,Classical,formal,{false}-{witness}+{action},false witnessing
+arson,arson,noun,law,Classical,formal,{far}-{crime},fire-crime
+give-back,"give back, return (a thing)",verb,bond,Classical,everyday,{return}-{give},return-give
+seize,"seize, grab",verb,conflict,Tribal,everyday,{grip}-{take},grip-take
+weigh,weigh,verb,making,Classical,everyday,{heavy}-{measure},heavy-measure
+beg,beg,verb,bond,Classical,everyday,{give}-{ask},give-ask
+beggar,beggar,noun,rank,Classical,everyday,{beg}-{ve},beg-one
+stink,stink,verb,perception,Tribal,everyday,{bad}-{smell},bad-smell
+stinking,stinking,adjective,perception,Tribal,everyday,{stink}+{participle-ik},stinking
+fragrance,"fragrance, scent",noun,perception,Classical,everyday,{sweet}-{smell},sweet-smell
+fragrant,fragrant,adjective,perception,Classical,everyday,{fragrance}+{adjectival},fragrance-ful
+salty,salty,adjective,perception,Tribal,everyday,{salt}+{adjectival},salt-like
+brackish,brackish,adjective,perception,Classical,everyday,{half}-{salty},half-salty
+sniff,sniff,verb,perception,Tribal,everyday,{quick}-{smell},quick-smell
+pinch,pinch,verb,perception,Tribal,everyday,{finger}-{squeeze},finger-squeeze
+wrinkle,wrinkle,noun,body,Tribal,everyday,{skin}-{fold},skin-fold
+wrinkled,wrinkled,adjective,body,Tribal,everyday,{wrinkle}+{adjectival},wrinkle-ful
+crooked,"crooked, bent",adjective,quality,Tribal,everyday,{without}-{straight},"unstraight, as invisible"
+pointed,pointed,adjective,quality,Tribal,everyday,{point}+{adjectival},point-ful
+tall,tall,adjective,quality,Tribal,everyday,{high}-{body}+{adjectival},high-bodied
+pile-up,"pile up, heap",verb,making,Tribal,everyday,{heap}-{tor},make a heap
+ball,ball,noun,making,Classical,everyday,{round}-{play},round-play
+imitate,"imitate, copy",verb,mind,Classical,everyday,{same}-{tor},make the same
+clever,clever,adjective,mind,Classical,everyday,{quick}-{kash}+{adjectival},quick-minded
+obscure,"obscure, unclear",adjective,mind,Classical,everyday,{without}-{clear},"unclear, as invisible"
+mad,"mad, insane",adjective,mind,Classical,everyday,{kash}-{ill},mind-ill
+omen,omen,noun,ritual,Classical,everyday,{future}-{sign},future-sign
+worship,worship,verb,ritual,Classical,formal,{deity}-{honor},deity-honour
+preach,preach,verb,ritual,Classical,formal,{belief}-{teach},belief-teach
+bless,bless,verb,ritual,Classical,formal,{good}-{wish},good-wish
+religion,religion,noun,ritual,Classical,formal,{belief}-{way},belief-way
+altar,altar,noun,ritual,Classical,formal,{sacred}-{table},sacred table
+ghost,"ghost, a lost katra",noun,ritual,Classical,everyday,{lost}-{katra},lost katra: a spirit that was never carried home
+idol,idol,noun,ritual,Classical,formal,{deity}-{form},deity-form
+initiation,"initiation, rite of entry",noun,ritual,Classical,formal,{enter}-{ut},entry-rite
+pill,"pill, tablet",noun,life,Standard,everyday,{medicine}-{stone},medicine-stone
+bottle,bottle,noun,making,Classical,everyday,{glass}-{jar},glass-jar
+spectacles,spectacles,noun,making,Standard,everyday,{eye}-{glass},eye-glass
+aircraft,"aircraft, flyer",noun,motion,Standard,everyday,{sky}-{boat},sky-boat
