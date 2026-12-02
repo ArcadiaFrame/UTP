@@ -20,3 +20,12 @@ utp/packs/sample/course/
 # sources libraries stay private (sources/public/ is published)
 **/sources/library.sqlite*
 **/sources/files/
+
+# a sync client's own files (Nextcloud, OneDrive, Windows folder icons): never part of the project
+.sync_*.db
+.sync_*.db-wal
+.sync_*.db-shm
+.nextcloudsync.log
+.owncloudsync.log
+Desktop.ini
+desktop.ini
