@@ -21,6 +21,41 @@ def _step(sid, title, state, summary, action=None):
     return {"id": sid, "title": title, "state": state, "summary": summary, "action": action or {}}
 
 
+ROADMAP_ACTION = {                         # where each kind of roadmap batch is done
+    "words": {"label": "Grow", "tab": "grow"},
+    "decide": {"label": "Design", "workshop": "design"},
+    "sounds": {"label": "Sound laws", "workshop": "sounds"},
+    "polish": {"label": "Status", "tab": "status"},
+    "teach": {"label": "Sentences", "tab": "sent"},
+}
+
+
+def roadmap(pack, words):
+    """The language's tiered plan from pack.json "roadmap", or None. A tier is finished when every batch in it is
+    "done" or "skipped"; the current tier is the first one that is not. Returns the tiers with their counts, the
+    current tier, its next batch (with the action that does it) and the roadmap's open decisions."""
+    rm = pack.meta.get("roadmap")
+    if not isinstance(rm, dict) or not isinstance(rm.get("tiers"), list):
+        return None
+    tiers, current, nxt = [], None, None
+    for t in rm["tiers"]:
+        bs = [x for x in t.get("batches") or [] if isinstance(x, dict)]
+        done = sum(x.get("status") in ("done", "skipped") for x in bs)
+        target = t.get("target") if isinstance(t.get("target"), int) else None
+        tier = {"id": t.get("id", ""), "title": t.get("title", ""), "target": target, "about": t.get("about", ""),
+                "needs": t.get("needs"), "done": done, "total": len(bs),
+                "state": "done" if done == len(bs) else "open", "batches": bs}
+        tiers.append(tier)
+        if current is None and tier["state"] == "open":
+            current = tier
+            b = next(x for x in bs if x.get("status") not in ("done", "skipped"))
+            nxt = {**b, "tier": tier["id"], "action": ROADMAP_ACTION.get(b.get("kind", "words"), ROADMAP_ACTION["words"])}
+    decisions = [d for d in rm.get("decisions") or [] if isinstance(d, dict) and d.get("status") != "decided"]
+    return {"checkpoint": rm.get("checkpoint"), "updated": rm.get("updated"), "words": words, "tiers": tiers,
+            "current": current and {k: current[k] for k in ("id", "title", "target", "done", "total")},
+            "next": nxt, "decisions": decisions, "done": rm.get("done") or []}
+
+
 def report(pack, quality_limit=12):
     from . import expand as X, quality as Q, snapshots as SN, workshop as W
     from .library import Sources
@@ -133,8 +168,12 @@ def report(pack, quality_limit=12):
     goal = pack.meta.get("goal")
     goal = goal if isinstance(goal, int) else None
     t1 = next((t for t in (cov or {}).get("tiers", []) if t["tier"] == 1), None)
-    steps.append(_step("grow", "Grow", "open" if pending or adopt_n or (goal and len(rows) < goal) else "done",
+    rm = roadmap(pack, len(rows))
+    rm_next = rm and rm["next"]
+    steps.append(_step("grow", "Grow", "open" if pending or adopt_n or (goal and len(rows) < goal) or rm_next else "done",
                        f"{len(rows):,} words" + (f" of a goal of {goal:,}" if goal else "")
+                       + (f"; roadmap tier {rm['current']['id']} ({rm['current']['title']}), next batch {rm_next['id']}"
+                          if rm_next else "")
                        + (f"; {adopt_n} attested words not yet in the dictionary" if adopt_n else "")
                        + (f"; {t1['covered']} of {t1['total']} everyday meanings (tier 1)" if t1 else "")
                        + (f"; {sum(b['proposed'] for b in pending)} proposed words waiting in {len(pending)} batches" if pending else ""),
@@ -202,13 +241,22 @@ def report(pack, quality_limit=12):
         todo.append({"why": f"{q['confusable_count']} pairs of words in the same field sound one sound apart",
                      "do": "Look at the first few (shortest words first): change one form, or mark the pair reviewed",
                      "action": {"label": "Status", "tab": "status"}})
-    if goal and len(rows) < goal:
+    if rm_next:
+        cur = rm["current"]
+        todo.append({"why": f"roadmap tier {cur['id']}, {cur['title']}: {cur['done']} of {cur['total']} batches done"
+                            + (f"; {len(rows):,} of {goal:,} words" if goal else ""),
+                     "do": f"Batch {rm_next['id']}: {rm_next['topic']}", "action": rm_next["action"]})
+    for d in (rm or {}).get("decisions", []):
+        rec = next((c for c in d.get("choices", []) if c.get("id") == d.get("recommended")), None)
+        todo.append({"why": "a roadmap choice is open" + (f"; recommended: {rec['label']}" if rec else ""),
+                     "do": f"Choose: {d.get('question', d.get('id', ''))}", "action": {"label": "Status", "tab": "status"}})
+    if goal and len(rows) < goal and not rm_next:
         todo.append({"why": f"{len(rows):,} of {goal:,} words", "do": "Grow the next topic (Suggest topics helps choose)",
                      "action": {"label": "Grow", "tab": "grow"}})
     if not todo:
         todo.append({"why": "nothing open", "do": "Grow a new topic, or write sentences for the course", "action": {"label": "Grow", "tab": "grow"}})
     return {"language": lang, "id": pack.id, "words": len(rows), "own_tools": own, "canon": canon, "steps": steps,
-            "health": health, "coverage": cov, "next": todo[0], "also": todo[1:6]}
+            "health": health, "coverage": cov, "roadmap": rm, "next": todo[0], "also": todo[1:6]}
 
 
 CANON_DO = {                               # the same steps, for a language taken in from its sources
@@ -239,4 +287,18 @@ def text(r):
     out += [f"  NEXT: {r['next']['do']}", f"        ({r['next']['why']})"]
     if r["also"]:
         out += ["", "  then:"] + [f"    - {a['do']} ({a['why']})" for a in r["also"]]
+    rm = r.get("roadmap")
+    if rm:
+        out += ["", "  roadmap" + (f" ({rm['checkpoint']})" if rm.get("checkpoint") else "") + ":"]
+        for t in rm["tiers"]:
+            out.append(f"    {t['id']:<3} {mark[t['state']]:<5} {t['title']}: {t['done']} of {t['total']} batches"
+                       + (f", toward {t['target']:,} words" if t["target"] else ""))
+            if rm["current"] and t["id"] == rm["current"]["id"]:
+                out += [f"          {'next' if x.get('id') == rm['next']['id'] else '    '} "
+                        f"{x.get('id', '')}: {x.get('topic', '')}" for x in t["batches"]
+                        if x.get("status") not in ("done", "skipped")]
+        for d in rm["decisions"]:
+            out.append(f"    choose: {d.get('question', '')} "
+                       + " | ".join(c.get("label", "") + (" (recommended)" if c.get("id") == d.get("recommended") else "")
+                                    for c in d.get("choices", [])))
     return "\n".join(out)

@@ -345,5 +345,202 @@
       "question": "What sound changes split the branches?",
       "proposal": "Add rules to sound_laws.json, then rebuild."
     }
-  ]
+  ],
+  "goal": 12000,
+  "roadmap": {
+    "about": "The plan to the goal, in tiers of batches. A tier is finished when all its batches are done or skipped. The design questions come first, because registers, numbers and names decide what the later word batches build. Mark a batch done here when it is committed.",
+    "checkpoint": "checkpoint-2026-12-02",
+    "updated": "2026-12-02",
+    "goal_note": "12,000 is a placeholder matching Vulcan; Arcadia may set another.",
+    "tiers": [
+      {
+        "id": "T1",
+        "title": "Finish the design",
+        "about": "The five open questions in design/decisions.json; the Workshop drafts options from the sources, Arcadia decides.",
+        "batches": [
+          {
+            "id": "D1",
+            "topic": "writing: romanisation first, a native script later",
+            "kind": "decide",
+            "size": 1,
+            "status": "planned",
+            "question": "writing"
+          },
+          {
+            "id": "D2",
+            "topic": "registers: formal, ritual, military, intimate, insulting",
+            "kind": "decide",
+            "size": 1,
+            "status": "planned",
+            "question": "registers"
+          },
+          {
+            "id": "D3",
+            "topic": "numbers: base and counting",
+            "kind": "decide",
+            "size": 1,
+            "status": "planned",
+            "question": "numbers"
+          },
+          {
+            "id": "D4",
+            "topic": "names: personal, clan and place names",
+            "kind": "decide",
+            "size": 1,
+            "status": "planned",
+            "question": "names"
+          },
+          {
+            "id": "D5",
+            "topic": "metaphor: what the culture compares things to; taboos",
+            "kind": "decide",
+            "size": 1,
+            "status": "planned",
+            "question": "metaphor"
+          }
+        ]
+      },
+      {
+        "id": "T2",
+        "title": "Explain the attested words",
+        "about": "Proto-forms and sound laws for the 54 attested words, so the generated words and the canon ones come from one history.",
+        "batches": [
+          {
+            "id": "S1",
+            "topic": "proto-forms for attested words 1 to 18",
+            "kind": "sounds",
+            "size": 18,
+            "status": "planned"
+          },
+          {
+            "id": "S2",
+            "topic": "proto-forms for attested words 19 to 36",
+            "kind": "sounds",
+            "size": 18,
+            "status": "planned"
+          },
+          {
+            "id": "S3",
+            "topic": "proto-forms for attested words 37 to 54",
+            "kind": "sounds",
+            "size": 18,
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "T3",
+        "title": "Polish",
+        "about": "Status checks, shortest words first.",
+        "batches": [
+          {
+            "id": "P1",
+            "topic": "the meaning listed twice (make dry): mark synonyms or remove one",
+            "kind": "polish",
+            "size": 1,
+            "status": "planned"
+          },
+          {
+            "id": "P2",
+            "topic": "confusable pairs 1 to 360",
+            "kind": "polish",
+            "size": 360,
+            "status": "planned"
+          },
+          {
+            "id": "P3",
+            "topic": "confusable pairs 361 to 720",
+            "kind": "polish",
+            "size": 360,
+            "status": "planned"
+          },
+          {
+            "id": "P4",
+            "topic": "confusable pairs 721 to 1,080",
+            "kind": "polish",
+            "size": 360,
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "T4",
+        "title": "Teach",
+        "about": "The course has no sentences yet.",
+        "batches": [
+          {
+            "id": "C1",
+            "topic": "Foundations 1 to 6: greetings, clan, ice, home",
+            "kind": "teach",
+            "size": 30,
+            "status": "planned"
+          },
+          {
+            "id": "C2",
+            "topic": "Foundations 7 to 12: numbers, trade, honour, the Guard",
+            "kind": "teach",
+            "size": 30,
+            "status": "planned"
+          },
+          {
+            "id": "C3",
+            "topic": "Conversation scenes",
+            "kind": "teach",
+            "size": 30,
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "id": "T5",
+        "title": "Grow to the goal",
+        "target": 12000,
+        "about": "Word batches of about 400, built on the decisions in tier 1.",
+        "batches": [
+          {
+            "id": "W1",
+            "topic": "register words (after D2)",
+            "kind": "words",
+            "size": 400,
+            "status": "planned"
+          },
+          {
+            "id": "W2",
+            "topic": "numbers and counting (after D3)",
+            "kind": "words",
+            "size": 400,
+            "status": "planned"
+          },
+          {
+            "id": "W3",
+            "topic": "clan, family and place names (after D4)",
+            "kind": "words",
+            "size": 400,
+            "status": "planned"
+          },
+          {
+            "id": "W4",
+            "topic": "music, pitch and the antennae senses",
+            "kind": "words",
+            "size": 400,
+            "status": "planned"
+          },
+          {
+            "id": "W5",
+            "topic": "ice, the underground cities, the bond of four and kin",
+            "kind": "words",
+            "size": 400,
+            "status": "planned"
+          },
+          {
+            "id": "W6",
+            "topic": "the Aenar branch",
+            "kind": "words",
+            "size": 400,
+            "status": "planned"
+          }
+        ]
+      }
+    ]
+  }
 }

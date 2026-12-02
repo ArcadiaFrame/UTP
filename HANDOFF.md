@@ -4,16 +4,18 @@ Read this first in any Claude Code session on this repository. Much of the Vulca
 claude.ai project that Claude Code cannot open, so this page carries what was decided there. **Update it at the end
 of every session:** state, decisions, open items. Keep it to one page's worth of each.
 
-## State (1 Dec 2026)
+## State (2 Dec 2026, tag `checkpoint-2026-12-02`)
 
-- **Vulcan:** 3,800 dictionary entries after batch 26, 0 errors, 65 accepted warnings. 3,701 entries have a Standard
-  Vulcan form; 99 are Romulan-only. This repository is the only current copy. The claude.ai project's
+- **Vulcan:** 4,890 dictionary entries after batch 29, 0 errors, 67 accepted warnings. Coverage: tier 1 322 of 323,
+  tier 2 1,121 of 1,219, tier 3 1,641 of 2,558 (`vulcan-conlang/analysis/coverage.md`). Roots *feira* "boat" and
+  *soomus* "sound" approved by Arcadia on 2 Dec. This repository is the only current copy. The claude.ai project's
   `vulcan-conlang/` folder stopped at batch 23 and must never be copied back over these files.
-- **Course:** Foundations (18 units), Conversation (9 units, from the batch 21 and 22 scenes) and the first two
-  Literary and Ceremonial units (tales). Academy is not started.
+- **Course:** 31 units: Foundations, Conversation (with "Keeping the herd" and "At the market" from batches 27 to
+  29) and the first Literary and Ceremonial units (tales). Academy is not started. `docs_src/poetics.md` written.
 - **Sources:** `vulcan-conlang/sources/public/` holds the reference pages (species bible, history and culture, the
   canon telepathy catalogue, the 18 Nov decisions). `utp.py expand vulcan` cites them.
-- **Andorian:** seven design questions drafted, waiting for Arcadia's decisions.
+- **Andorian:** 9,584 words; 7 of 12 design questions decided; none of its 54 attested words has a proto-form yet;
+  the course has no sentences.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there.
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,
@@ -78,6 +80,35 @@ Give each form a syllable count. The ritual count by sevens may set the sacred f
   speaker buttons in Labs and courses, "Say it" on selected text, all through Kokoro from each language's IPA
   reading (`/api/say`, `utp/app/ui/speak.js`). Stress is still the first-syllable placeholder in `pack.json`.
 
+## Checkpoint and roadmaps (2 Dec 2026)
+
+Each language's plan is in its `pack.json` as `"goal"` and `"roadmap"` (format in `utp/METHOD.md`, "Check in"), so
+the app's Status tab and `utp.py status <language>` show the current tier, the next batch and the open choices.
+**Mark a batch `done` in its pack.json in the same commit that lands it.** In short:
+
+- **Vulcan** (goal 12,000; `utp/packs/vulcan/pack.json`). Batches of about 400, course units every second batch.
+  - T1 Close the coverage list, to about 5,400: batch 30 (last tier-2 meanings; tier-3 space, time, colours, motion,
+    physical world, function words), batch 31 (tier-3 numbers, kinship, body, animals, actions, modern world).
+  - T2 Body, mind and society, to 7,000: 32 anatomy and medicine; 33 touch, mind and katra; 34 law and the High
+    Council; 35 the Academy, learning and logic.
+  - T3 Sciences and crafts, to 8,600: 36 physics and astronomy; 37 mathematics and computation; 38 desert life;
+    39 crafts, trades and engineering.
+  - T4 History, ritual and the branches, to 10,200: 40 Classical history and Surak; 41 religion and ritual (sweet-rite
+    forms only with Arcadia's approval); 42 the Romulan branch; 43 space travel and the Federation.
+  - T5 Regular derivations and register, to 12,000: 44 agent nouns; 45 place and instrument nouns; 46 quality and
+    abstract nouns, adverbs; 47 Ceremonial register and last gaps, then stop and report.
+  - **Open choice for Arcadia** (before batch 32): after the coverage list, *Sources and culture first* (T2 to T4,
+    then T5; recommended) or *Regular derivations first* (T5 first: faster, risks filler).
+- **Andorian** (goal 12,000, a placeholder; `languages/andorian/pack.json`).
+  - T1 Finish the design: D1 writing, D2 registers, D3 numbers, D4 names, D5 metaphor and taboos (Workshop, Design).
+  - T2 Explain the attested words: S1 to S3, proto-forms for the 54 attested words, 18 at a time.
+  - T3 Polish: P1 the meaning listed twice (make dry); P2 to P4 the 1,080 confusable pairs, 360 at a time.
+  - T4 Teach: C1 and C2 Foundations sentences, C3 Conversation scenes.
+  - T5 Grow to the goal: W1 register words, W2 numbers, W3 names, W4 music and the antennae senses, W5 ice, cities,
+    the bond of four, W6 the Aenar branch (about 400 each).
+- **Klingon:** not in the repository. When Arcadia starts it from Arcadia's own sources, its private folder's `pack.json`
+  gets the same `goal` and `roadmap`.
+
 ## Next work, in order
 
 1. **Server mode** (prompt below): done and merged. Left: the first `docker compose up -d --build` on the server
@@ -105,7 +136,8 @@ Give each form a syllable count. The ritual count by sevens may set the sacred f
       with everyday-meaning coverage and gaps. **Klingon** is next, by Arcadia from sources he owns: no Klingon
       material is in the repository, and the language's folder stays private unless he decides otherwise.
    Keep it light for people and models: small batches, only the entries a prompt needs, one decision at a time.
-3. **Vocabulary to 12,000** (prompt below), about 20 batches of about 400 entries.
+3. **Vocabulary to 12,000** (prompt below): batches 27 to 29 done (4,890 entries); the rest follows the Vulcan
+   roadmap above.
 
 ### Vocabulary prompt
 

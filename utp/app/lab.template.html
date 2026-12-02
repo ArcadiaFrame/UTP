@@ -472,6 +472,16 @@ function go(action) {
 }
 const word = w => `<span class="w">${esc(w.form)}</span>${sayBtn(w.form)} <span class="tag">${esc(w.gloss)}</span>`;
 let STATUS_DATA = null;
+function roadmapHtml(rm) {             // the language's tiered plan from pack.json "roadmap" (utp/core/status.py roadmap)
+  if (!rm) return "";
+  const cur = rm.current && rm.current.id, nextId = rm.next && rm.next.id;
+  const tier = t => `<details ${t.id === cur ? "open" : ""}><summary><b>${esc(t.id)} ${esc(t.title)}</b> <span class="pill ${MARK[t.state]}">${t.done} of ${t.total}</span>
+      ${t.target ? `<span class="tag">toward ${t.target.toLocaleString()} words</span>` : ""}</summary>${t.about ? `<p class="tag">${esc(t.about)}</p>` : ""}
+    <ul>${t.batches.map(b => `<li>${b.id === nextId ? "<b>next</b> " : ""}<span class="mono">${esc(b.id)}</span> ${esc(b.topic || "")}
+      <span class="tag">${esc(b.kind || "words")}${b.size > 1 ? `, about ${b.size}` : ""}, ${esc(b.status || "planned")}</span></li>`).join("")}</ul></details>`;
+  const choice = d => `<p><b>Choose:</b> ${esc(d.question || d.id)}</p><ul>${(d.choices || []).map(c => `<li><b>${esc(c.label)}</b>${c.id === d.recommended ? ' <span class="tag">(recommended)</span>' : ""}: ${esc(c.about || "")}</li>`).join("")}</ul>`;
+  return `<h3>Roadmap${rm.checkpoint ? ` <span class="tag">${esc(rm.checkpoint)}</span>` : ""}</h3>${rm.tiers.map(tier).join("")}${rm.decisions.map(choice).join("")}`;
+}
 async function loadStatus() {
   if (!ONLINE) return needsApp($("#st-next"), "Status");
   $("#st-next").innerHTML = '<p class="tag">Checking the language…</p>';
@@ -484,7 +494,7 @@ async function loadStatus() {
     ${r.also.length ? `<details><summary class="tag">Then (${r.also.length})</summary><ul>${r.also.map((x, i) => `<li>${esc(x.do)} <span class="tag">(${esc(x.why)})</span> <button data-go="${i}">${esc((x.action || {}).label || "Go")}</button></li>`).join("")}</ul></details>` : ""}`;
   $("#st-steps").innerHTML = `<div class="table-wrap"><table><tbody>${r.steps.map((s, i) => `<tr><td class="tag">${i + 1}</td><td><b>${esc(s.title)}</b></td>
     <td><span class="pill ${MARK[s.state]}">${esc(s.state)}</span></td><td>${esc(s.summary)}</td>
-    <td>${s.action && s.action.label ? `<button data-step="${i}">${esc(s.action.label)}</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+    <td>${s.action && s.action.label ? `<button data-step="${i}">${esc(s.action.label)}</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` + roadmapHtml(r.roadmap);
   const q = r.health.quality, section = (title, n, body, open) => `<details ${open ? "open" : ""}><summary><b>${esc(title)}</b> <span class="pill ${n ? "no" : "ok"}">${n}</span></summary>${body}</details>`;
   $("#st-checks").innerHTML = `<p class="tag">${q.words.toLocaleString()} words checked · dictionary errors: <b>${r.health.errors ?? "?"}</b> · ${q.with_neighbour_share}% of words have a one-sound neighbour (normal) · recorded: ${q.synonyms} synonym, ${q.antonyms} antonym and ${q.reviewed || 0} reviewed pairs</p>
     ${section("Words that sound the same", q.homophone_count, q.homophones.map(g => `<div class="row">${g.map(word).join(" · ")}</div>`).join("") || '<p class="tag">None.</p>', q.homophone_count)}

@@ -150,6 +150,13 @@ open, skipped, or done with its own tools as Vulcan's are), its checks, and **on
 then model answers waiting for review, then the first open step of the method, then polish, then growth. Do that
 step, check in again.
 
+**Goal and roadmap.** A language's `pack.json` may set `"goal"` (the dictionary size it grows toward) and a
+`"roadmap"`: tiers in order, each with a `target` size and its `batches` (`id`, `topic`, `kind` = words, decide,
+sounds, polish or teach, `size`, `status` = planned, done or skipped), plus `decisions` still open (`choices`, one
+`recommended`). The current tier is the first with a batch not done or skipped; Status shows it, names the next
+batch and where to do it, and lists the open choices. Mark a batch `done` in the same commit that lands it, so the
+roadmap is always a checkpoint the next session (or the app) can pick up from.
+
 ## How every action runs (so nobody is left wondering)
 
 Every step above runs the same way, for every language, from the app or the Lab:

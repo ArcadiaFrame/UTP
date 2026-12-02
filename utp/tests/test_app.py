@@ -478,6 +478,18 @@ def main():
     check(states["decide"] == "own" and states["sounds"] == "own" and states["audit"] == "own"
           and vr["health"]["quality"]["homophone_count"] == 0 and vr["health"]["errors"] == 0,
           f"status: Vulcan, built with its own tools, reports those steps as its own rather than open {states}")
+    from types import SimpleNamespace
+    plan = {"roadmap": {"tiers": [
+        {"id": "T1", "title": "one", "batches": [{"id": "a", "status": "done"}, {"id": "b", "status": "skipped"}]},
+        {"id": "T2", "title": "two", "target": 500, "batches": [{"id": "c", "kind": "decide", "status": "done"},
+                                                                {"id": "d", "kind": "teach", "topic": "sentences"}]}],
+        "decisions": [{"id": "x", "status": "decided"}, {"id": "y", "question": "which?", "status": "open"}]}}
+    rp = ST.roadmap(SimpleNamespace(meta=plan), 100)
+    check(rp["current"]["id"] == "T2" and rp["next"]["id"] == "d" and rp["next"]["action"]["tab"] == "sent"
+          and [t["state"] for t in rp["tiers"]] == ["done", "open"] and [d["id"] for d in rp["decisions"]] == ["y"]
+          and ST.roadmap(SimpleNamespace(meta={}), 100) is None and isinstance(vr.get("roadmap"), dict)
+          and any(a["do"].startswith("Batch ") for a in [vr["next"]] + vr["also"]),
+          "status: the pack's roadmap gives the current tier, its next batch (with where to do it) and the open choices")
 
     # one layout and one etymology Lab for every language, Vulcan included
     from utp.core import layout as LY
