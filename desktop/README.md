@@ -52,9 +52,9 @@ and sets `"desktop": {"repo": "<this checkout>"}` in `~/.utp/config.json`. The i
 - **works in your checkout**: new words, batches and languages land in the git folder, ready to commit and push;
 - **runs its window code from the checkout** (`desktop/boot.js` loads the checkout's `desktop/main.js`), so pulling
   updates the app as well as the languages. Rebuild only when `desktop/package.json` changes (a new Electron);
-- **updates from its server**: **File → Update from Gitea…** (or GitHub, whichever the checkout's `origin` is) pulls
+- **updates from its server**: **File → Update from GitHub…** (or Gitea, whichever the checkout's `origin` is) pulls
   (fast-forward only, your uncommitted work is never overwritten) and offers to restart; at start it checks quietly
-  and puts "N updates on Gitea" in the title.
+  and puts "N updates on GitHub" in the title.
   Offline, everything works and the check says nothing. **File → Repository status…** lists what you have changed.
 
 Options: `-Pull` (git pull first), `-Test` (run the engine tests first), `-NoInstall` (just build; the app is also
