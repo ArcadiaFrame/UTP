@@ -469,7 +469,7 @@ list rose to 1,120 of 1,219 (the rest are Earth-only machines, weekdays and the 
 venomous, war cry...) and were mapped in `tools/coverage.py` rather than added twice.
 
 - **One proposed root: sound** *soomus* (Tribal). The dictionary had *star* "voice" but no word for sound in general.
-  Built on it: noise *shate-soomus* "loud sound", noisy. **Awaiting Arcadia's approval.**
+  Built on it: noise *shate-soomus* "loud sound", noisy. Approved by Arcadia, 2 Dec 2026.
 - **The last Vulcan kinds of tier 2:** hill browser (goat) with its young, male and female; leaping insect, blood
   insect, blood mite, stinging insect, shelled crawler, night insect, bright-wing (butterfly), wild sehlat (bear), grey
   bird (dove), fleet beast (deer), many-foot, large burrower, sea insect; and in tier 3 the swarming insect, long-wing,
