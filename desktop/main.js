@@ -1,6 +1,7 @@
 /* UTP desktop shell: starts the UTP server (Python, standard library only) and shows it in a window.
    The window is the same app the browser shows; closing the window stops the server.
-   File > Update from GitHub pulls the repository (fast-forward only) and restarts; at start it checks quietly
+   File > Update from <server> pulls the repository from its origin (Gitea, GitHub…; fast-forward only) and
+   restarts; at start it checks quietly
    whether updates are waiting, and says nothing when offline. */
 const { app, BrowserWindow, shell, dialog, Menu, nativeTheme } = require("electron");
 const { spawn, execFile } = require("child_process");
@@ -22,6 +23,14 @@ const REPO = (app.isPackaged
   ? [process.env.UTP_REPO, desktopCfg().repo, path.resolve(__dirname, ".."), path.join(process.resourcesPath || "", "repo")]
   : [path.resolve(__dirname, ".."), process.env.UTP_REPO]).find(isRepo);
 const IS_GIT = REPO && fs.existsSync(path.join(REPO, ".git"));
+// the server updates come from: the checkout's origin (here a home Gitea; GitHub for a GitHub clone)
+const SERVER = (() => {
+  if (!IS_GIT) return "the server";
+  try {
+    const url = require("child_process").execFileSync("git", ["-C", REPO, "remote", "get-url", "origin"], { timeout: 5000, windowsHide: true }).toString();
+    return /github\.com/i.test(url) ? "GitHub" : /gitlab/i.test(url) ? "GitLab" : /codeberg/i.test(url) ? "Codeberg" : "Gitea";
+  } catch (e) { return "the server"; }
+})();
 
 // Pythons to try, in order. On Windows "python" may be the Microsoft Store placeholder (exit 9009), so the usual
 // install folders are tried too, in case PATH has not caught up with a fresh install.
@@ -87,9 +96,9 @@ async function behindCount() {
 async function quietUpdateCheck() {
   if (!IS_GIT || !win) return;
   const n = await behindCount();
-  if (n && win && !win.isDestroyed()) win.setTitle(`UTP: ${n} update${n === 1 ? "" : "s"} on GitHub (File > Update from GitHub)`);
+  if (n && win && !win.isDestroyed()) win.setTitle(`UTP: ${n} update${n === 1 ? "" : "s"} on ${SERVER} (File > Update from ${SERVER})`);
 }
-async function updateFromGitHub() {
+async function updateFromServer() {
   if (!IS_GIT) {
     dialog.showMessageBox(win, { type: "info", title: "Update", message: "This copy of UTP is not a git checkout.",
       detail: `It runs from ${REPO}.\n\nTo get updates, clone the repository (git clone https://github.com/ArcadiaFrame/UTP) and run desktop\\build-windows.ps1 there; the app then uses that folder.` });
@@ -100,7 +109,7 @@ async function updateFromGitHub() {
   const pull = await git(["pull", "--ff-only"], 120000);
   const after = (await git(["rev-parse", "HEAD"])).out;
   if (!pull.ok) {
-    dialog.showMessageBox(win, { type: "warning", title: "Update", message: "Could not update from GitHub.",
+    dialog.showMessageBox(win, { type: "warning", title: "Update", message: `Could not update from ${SERVER}.`,
       detail: `${pull.err || pull.out}\n\nOffline? Nothing is lost; try again later. If your own changes conflict with the update, commit or stash them first (in ${REPO}).` });
     return;
   }
@@ -109,7 +118,7 @@ async function updateFromGitHub() {
     return;
   }
   const log = (await git(["log", "--oneline", "--no-decorate", `${before}..${after}`])).out.split("\n").slice(0, 15).join("\n");
-  const r = await dialog.showMessageBox(win, { type: "info", title: "Update", message: "Updated from GitHub.",
+  const r = await dialog.showMessageBox(win, { type: "info", title: "Update", message: `Updated from ${SERVER}.`,
     detail: `${log}\n\nRestart UTP to use the new version.`, buttons: ["Restart now", "Later"], defaultId: 0, cancelId: 1 });
   if (r.response === 0) { app.relaunch(); app.quit(); }
 }
@@ -150,7 +159,7 @@ async function createWindow() {
 const openSettings = () => { if (win) win.webContents.executeJavaScript("openSettings()"); };
 const settingsItem = { label: "Settings…", accelerator: "CmdOrCtrl+,", click: openSettings };
 const repoItems = [
-  { label: "Update from GitHub…", click: updateFromGitHub },
+  { label: `Update from ${SERVER}…`, click: updateFromServer },
   { label: "Repository status…", click: showStatus },
   { label: "Open UTP folder", click: () => REPO && shell.openPath(REPO) },
 ];

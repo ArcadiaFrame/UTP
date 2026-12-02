@@ -14,19 +14,24 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
 - **Sources:** `vulcan-conlang/sources/public/` holds the reference pages (species bible, history and culture, the
   canon telepathy catalogue, the 18 Nov decisions). `utp.py expand vulcan` cites them.
 - **Andorian:** seven design questions drafted, waiting for Arcadia's decisions.
-- **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\build-windows.ps1`, File > Update from
-  GitHub). Python 3.12 is installed per user there.
+- **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
+  Gitea). Python 3.12 is installed per user there.
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,
   `docs/SERVER.md`, `utp/tests/test_server_mode.py`). The Docker image has not been built yet (no Docker on the
   Surface).
 
 ## How work moves
 
+- **The home of the repository is Arcadia's Gitea** (decided 1 Dec): `http://192.168.1.111:3001/Ty/UTP`, remote
+  `origin`; pull and push there, and it is the backup. GitHub (`ArcadiaFrame/UTP`, remote `github`) is no longer
+  pushed to. On the Surface, git reads the Gitea token from the Gitea connection's token file (a credential helper
+  in this checkout's `.git/config`, for that address only); no token is stored in git. The Gitea server is on the
+  home network: away from home, over the router's VPN.
 - **One writer at a time.** Pull before starting; push before another session or the desktop app starts work.
   Two writers editing `vulcan-conlang/lexicon/derivations.csv` or `meanings.csv` at once will conflict.
   Long parallel work goes on its own branch.
 - **Claude Code sessions** (Arcadia's Surface) build, commit and push. **The Surface Pro 5** runs UTP offline as the
-  test machine and takes each push with File > Update from GitHub. Words grown in the app (expand, review, apply)
+  test machine and takes each push with File > Update from Gitea. Words grown in the app (expand, review, apply)
   stay local until Arcadia commits and pushes them.
 - **The claude.ai project** plans, reviews and writes the prompts. It does not push, except for material only it
   can read (as with `sources/`).

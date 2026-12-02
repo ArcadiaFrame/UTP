@@ -5,7 +5,7 @@
 .DESCRIPTION
   Makes desktop\dist\UTP-Setup-<version>.exe, installs it for this user (Start menu and desktop shortcut,
   no admin needed) and points the installed app at this git checkout, so what you do in the app (new words,
-  batches, languages) lands here, ready to commit and push. File > Update from GitHub in the app pulls this
+  batches, languages) lands here, ready to commit and push. File > Update from Gitea (or GitHub) in the app pulls this
   checkout; rebuild only when desktop\package.json (the Electron version) changes.
 
   Needs Python 3.8+ (winget install Python.Python.3.12) and Node.js 18+ (winget install OpenJS.NodeJS.LTS).
@@ -61,7 +61,7 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { Fail "Node.js was no
 Write-Host ("Node:   " + (node --version))
 
 if ($Pull) {
-  Step "Updating from GitHub"
+  Step "Updating from the server (git pull)"
   git -C $Repo pull --ff-only
   if ($LASTEXITCODE -ne 0) { Fail "git pull failed (offline, or your changes conflict: commit or stash them first)." }
 }

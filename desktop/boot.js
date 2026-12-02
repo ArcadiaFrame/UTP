@@ -1,7 +1,7 @@
 /* UTP desktop entry point.
    Run from the repository (npm start), it just loads ./main.js.
    Installed (UTP.exe), it looks for the git checkout named in ~/.utp/config.json ("desktop": {"repo": ...}) or
-   $UTP_REPO, and runs that checkout's desktop/main.js. So `git pull` (File > Update from GitHub) updates the app
+   $UTP_REPO, and runs that checkout's desktop/main.js. So `git pull` (File > Update from Gitea, or GitHub) updates the app
    itself as well as the languages; the installer only needs rebuilding when Electron changes.
    With no checkout (or a broken one), it runs the copy bundled inside the installed app. */
 const { app } = require("electron");
