@@ -1440,6 +1440,126 @@
      "why": "The refrain is in the ongoing present, -pil, so each night the journey is still going on. -un would end it."
     }
    ]
+  },
+  {
+   "id": "c-herd",
+   "title": "Keeping the herd",
+   "from": "Herders' talk (the Vulcan kinds)",
+   "level": "conversation",
+   "tip": "The animals are Vulcan kinds: the herd beast fills the cow's place, the fleece beast the sheep's. Say how you know where the wild hounds are.",
+   "items": [
+    {
+     "t": "{herd-beast}",
+     "en": "herd beast"
+    },
+    {
+     "t": "{wool-beast}",
+     "en": "fleece beast"
+    },
+    {
+     "t": "{pasture}",
+     "en": "pasture"
+    },
+    {
+     "t": "{fodder}",
+     "en": "fodder"
+    },
+    {
+     "t": "{wild-hound}",
+     "en": "wild hound"
+    },
+    {
+     "t": "{footprint}",
+     "en": "footprint"
+    },
+    {
+     "t": "{request} {herd-beast}-{plural}-{object-wizh} {pasture}{toward} {drive-beasts}.",
+     "en": "Please drive the herd beasts to the pasture."
+    },
+    {
+     "t": "{footprint}-{plural} {there}, {ev-seen}.",
+     "en": "There are footprints there: I see them."
+    },
+    {
+     "t": "{wild-hound}-{plural} {near}, {ev-inferred}.",
+     "en": "Wild hounds are near, I conclude."
+    },
+    {
+     "t": "{fodder} {enough}, {ev-reported}.",
+     "en": "There is enough fodder, it is said."
+    }
+   ],
+   "errors": [
+    {
+     "en": "Wild hounds are near, I conclude (from the footprints).",
+     "right": "{wild-hound}-{plural} {near}, {ev-inferred}.",
+     "wrong": [
+      "{wild-hound}-{plural} {near}, {ev-seen}.",
+      "{wild-hound}-{plural} {near}, {ev-reported}."
+     ],
+     "why": "You saw footprints, not hounds: the hounds are a conclusion, so aukh. Ho is only for what you see yourself."
+    }
+   ]
+  },
+  {
+   "id": "c-market",
+   "title": "At the market",
+   "from": "Buying and selling",
+   "level": "conversation",
+   "tip": "kekke is both trade and buy; fezha-vrek, 'price-give', is sell. Ask the price with ar-ok', 'how much'.",
+   "items": [
+    {
+     "t": "{price}",
+     "en": "price"
+    },
+    {
+     "t": "{trade}",
+     "en": "buy, trade"
+    },
+    {
+     "t": "{sell}",
+     "en": "sell"
+    },
+    {
+     "t": "{seller}",
+     "en": "seller"
+    },
+    {
+     "t": "{sugar}",
+     "en": "sugar (\"sweet salt\")"
+    },
+    {
+     "t": "{jug}",
+     "en": "jug"
+    },
+    {
+     "t": "{jug} {how-many} {cost}?",
+     "en": "How much does the jug cost?"
+    },
+    {
+     "t": "{price} {high}.",
+     "en": "The price is high."
+    },
+    {
+     "t": "{sugar}-{object-wizh} {trade}.",
+     "en": "I will buy sugar."
+    },
+    {
+     "t": "{seller} {deceive}-{ongoing}, {ev-inferred}.",
+     "en": "The seller is lying, I conclude."
+    }
+   ],
+   "errors": [
+    {
+     "en": "I will buy sugar.",
+     "right": "{sugar}-{object-wizh} {trade}.",
+     "wrong": [
+      "{sugar} {trade}-{object-wizh}.",
+      "{trade} {sugar}-{object-wizh}."
+     ],
+     "why": "The object takes -wizh and comes before the verb."
+    }
+   ]
   }
  ],
  "stories": [

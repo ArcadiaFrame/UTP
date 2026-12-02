@@ -460,3 +460,36 @@ the coverage list now has a word (tobacco is skipped as Earth-only), and tier 2 
   thunder "sky-voice", rainbow, aurora "night-dawn", tide "sea-breath", ocean, bay, reef, lagoon, waterfall; afternoon,
   rain season, harvest season, at once *tir-tir*; hatred "long anger", proud, greedy, stingy, clever, mad; condemn,
   acquit, murder, perjury, arson; worship, bless, altar, ghost *shaulik-katra* "a lost katra", initiation.
+
+## Batch 28: tier 2 nearly closed; feeling, the senses, landscape, farm, food, the body (4,560 entries, 2 Dec 2026)
+
+359 new entries, all but one built from older words; 0 errors; no earlier form or id changed. Tier 2 of the coverage
+list rose to 1,120 of 1,219 (the rest are Earth-only machines, weekdays and the like) and tier 3 from 781 to 1,269 of
+2,558. Twenty-three planned words turned out to exist already under another gloss (bravery, enmity, tiredness,
+venomous, war cry...) and were mapped in `tools/coverage.py` rather than added twice.
+
+- **One proposed root: sound** *soomus* (Tribal). The dictionary had *star* "voice" but no word for sound in general.
+  Built on it: noise *shate-soomus* "loud sound", noisy. **Awaiting Arcadia's approval.**
+- **The last Vulcan kinds of tier 2:** hill browser (goat) with its young, male and female; leaping insect, blood
+  insect, blood mite, stinging insect, shelled crawler, night insect, bright-wing (butterfly), wild sehlat (bear), grey
+  bird (dove), fleet beast (deer), many-foot, large burrower, sea insect; and in tier 3 the swarming insect, long-wing,
+  singing insect, soil worm, blood worm, larva, crab *lokh-shok*, tortoise.
+- **Feeling:** pleasant and unpleasant, sadness, shy "face-hiding", cruel, gloomy, ashamed, grieve, diligent
+  "work-loving", cunning, disgust "stomach-turn", excitement *kekru-keek* "heart-running", confusion *kash-linok*
+  "mind-mist", depression "heavy heart" (clinical), trauma "mind-wound", nervous, lonely "without a companion", elegant
+  "simply beautiful", confidence "self-trust", generous, cowardly, sympathize "grief-share".
+- **The senses:** image *troos-si'an* "light-form", flavour, tasty, colourful, purple "dusk-like", pink, slippery,
+  sticky, odour, transparent, hoarse, shiny.
+- **Landscape and sky:** liquid "flowing", soot, drizzle, pure "unmixed", strait, rapids, estuary, shooting star, the
+  star-river (the galaxy's band, as Japanese *amanogawa*), puddle, landscape "ground-face", coal, headwaters, slope,
+  beach, bubble, jungle.
+- **Farm, food, house, tools and the body:** farm, shrub, bud, bulb, stem, fern, weed, irrigate, bloom; yeast
+  "bread-life", vinegar, juice, gruel, noodle, sieve, ladle, raisin; torch, bench, tile, lantern, cellar, drawer;
+  bell "metal-voice", bucket, lid, noose; palate "mouth-roof", fist "hand-stone", scab "wound-shell", sole
+  "foot-palm", skeleton, knuckle, incisor.
+- **Society, speech and belief:** fame "big name", midwife, criminal, robber, pirate, title, oppress, offend; rumour
+  *k'en-pifo* "it-is-said word", poetry, dialect, complain, hum, roar; amulet "guard-stone", pyre, sermon, sacred grove,
+  burial mound; magic "hidden power", demon.
+- **Standard-era words:** moving image, far-voice (telephone), television, ground car, injector (hypospray), security
+  (police), petroleum, brake, bomb.
+- **Course:** two new conversation units, *Keeping the herd* and *At the market* (31 units).

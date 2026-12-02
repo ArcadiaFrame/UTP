@@ -2,7 +2,7 @@
 
 A complete, historically layered Vulcan language built from canon: Proto-Vulcan → Classical and Ceremonial → Unified → Federation Standard Vulcan, with Romulan splitting away at the Sundering. Sound laws derive every form, a checker prevents duplicates, and every sentence in these files renders from the dictionary.
 
-**Status:** 4,201 dictionary entries, 0 errors. Batch 27 finished tier 1 of the everyday-meaning list and added the Vulcan kinds of animal and plant, the body, kin, farm, house and tools; the open items before it rewrote Falor's Journey, wrote the poetics and added t'sai-vel. Batch 26 added logic, games, science, technology and the starship; batch 25 finished the number system, with a ritual count by sevens beside base ten.
+**Status:** 4,560 dictionary entries, 0 errors. Batch 28 nearly closed tier 2 and added feeling, the senses, landscape, farm and food words, with two course units. Batch 27 finished tier 1 of the everyday-meaning list and added the Vulcan kinds of animal and plant, the body, kin, farm, house and tools; the open items before it rewrote Falor's Journey, wrote the poetics and added t'sai-vel. Batch 26 added logic, games, science, technology and the starship; batch 25 finished the number system, with a ritual count by sevens beside base ten.
 - A 306-line phrasebook in 29 scenes, plus three sets of sayings and the tale formulas.
 - Three tales and lessons 1 to 8.
 - An interactive course: Foundations, Conversation and the first Literary units.
