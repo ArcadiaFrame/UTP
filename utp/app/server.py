@@ -306,6 +306,7 @@ class Handler(BaseHTTPRequestHandler):
         "/api/batches": ("batches", "linguist"), "/api/batch": ("batch", "linguist"),
         "/api/log": ("language_log", "user"), "/api/sentences/drafts": ("sentence_drafts", "linguist"),
         "/api/status": ("language_status", "user"),
+        "/api/intake/inventory": ("intake_inventory", "linguist"), "/api/intake/coverage": ("intake_coverage", "user"),
         "/api/sources": ("sources", "linguist"), "/api/sources/search": ("sources_search", "linguist"),
         "/api/sources/passage": ("sources_passage", "linguist"), "/api/attested": ("attested", "linguist"),
         "/api/design": ("design", "linguist"), "/api/sounds": ("sounds", "linguist"), "/api/search": ("web_search", "linguist"),
@@ -319,7 +320,9 @@ class Handler(BaseHTTPRequestHandler):
         "/api/account": ("account", "user"), "/api/progress": ("set_progress", "user"),
         "/api/history/delete": ("history_delete", "user"),
         "/api/file": ("write_file", "linguist"), "/api/undo": ("undo", "linguist"),
-        "/api/relations": ("relation", "linguist"), "/api/expand": ("expand", "linguist"), "/api/apply": ("apply", "linguist"),
+        "/api/relations": ("relation", "linguist"),
+        "/api/intake/import": ("intake_import", "linguist"), "/api/intake/inventory": ("intake_accept", "linguist"),
+        "/api/intake/adopt": ("intake_adopt", "linguist"), "/api/expand": ("expand", "linguist"), "/api/apply": ("apply", "linguist"),
         "/api/sentences": ("sentences", "linguist"), "/api/sentences/add": ("sentences_add", "linguist"),
         "/api/topics": ("topics", "linguist"), "/api/new": ("new", "linguist"), "/api/rebuild": ("rebuild", "linguist"),
         "/api/sources/add": ("sources_add", "linguist"), "/api/sources/remove": ("sources_remove", "linguist"),
@@ -827,8 +830,15 @@ class Handler(BaseHTTPRequestHandler):
     def attested(self, q):
         from utp.core import workshop as W
         pack = Pack(q["language"])
-        self._json({"rows": W.read_attested(pack), "problems": dict(W.check_attested(pack)),
-                    "branches": pack.meta["derivation"]["branches"]})
+        rows = W.read_attested(pack)
+        canon = bool(pack.meta.get("intake", {}).get("canon"))
+        not_adopted = 0
+        if canon:
+            from utp.core import intake as IN
+            have = {r.get(pack.meta["derivation"]["standard"], "") for r in pack.rows()}
+            not_adopted = sum(1 for r in rows if r["status"] == "attested" and r["kind"] == "word" and IN._clean(r["form"]) not in have)
+        self._json({"rows": rows, "problems": dict(W.check_attested(pack)),
+                    "branches": pack.meta["derivation"]["branches"], "canon": canon, "not_adopted": not_adopted})
 
     def attested_set(self, b):
         """Change a row's status (attested, doubtful, rejected), or add a row by hand (checked against its source)."""
@@ -1101,6 +1111,58 @@ class Handler(BaseHTTPRequestHandler):
         log("rolled back; the language is as it was before")
         return True
 
+    # ---------- taking in a canon language (utp/core/intake.py) ----------
+    def intake_import(self, b):
+        """A word list joins the attested words, each cited to the library passage that has it, or doubtful."""
+        from utp.core import intake as IN
+        pack = Pack(b["language"])
+        with self._logged(pack, "intake_import", snapshot=True, source=b.get("source", ""), tier=b.get("tier") or "canon") as res:
+            rep = IN.import_words(pack, b["text"], tier=b.get("tier") or "canon", kind=b.get("kind") or "word",
+                                  source=b.get("source", ""))
+            res.update(read=rep["read"], attested=rep["attested"], doubtful=rep["doubtful"], words=rep["doubtful_words"][:40])
+        self._json(rep)
+
+    def intake_inventory(self, q):
+        """The sounds the attested words show, for the units and vowels given (or the confirmed ones, or a first guess)."""
+        from utp.core import intake as IN
+        pack = Pack(q["language"])
+        proto = pack.laws.data.get("proto", {})
+        confirmed = "(intake)" in proto.get("about", "")
+        units = q["units"].split() if q.get("units") else (proto.get("units") if confirmed else None)
+        vowels = q["vowels"].split() if q.get("vowels") else (proto.get("vowels") if confirmed else None)
+        self._json({**IN.inventory(pack, units, vowels), "confirmed": confirmed})
+
+    def intake_accept(self, b):
+        """The confirmed inventory becomes the proto-language's sounds and the generator's shapes."""
+        from utp.core import intake as IN
+        pack = Pack(b["language"])
+        units, vowels = str(b["units"]).split(), str(b["vowels"]).split()
+        with self._logged(pack, "intake_sounds", snapshot=True, units=" ".join(units), vowels=" ".join(vowels)):
+            proto = IN.accept_inventory(pack, units, vowels)
+        self._json({"proto": proto})
+
+    def intake_adopt(self, b):
+        """Attested words join the dictionary exactly as attested; rebuilt, and rolled back if the checks get worse."""
+        from utp.core import intake as IN, snapshots as SN
+        pack = Pack(b["language"])
+
+        def work(log):
+            with BUILD_LOCK, self._logged(pack, "intake_adopt", snapshot=True) as res:
+                before = SN.error_count(pack)
+                r = IN.adopt(pack)
+                log(f"{r['added']} attested words join meanings.csv with their forms fixed; rebuilding")
+                errors = X.rebuild(Pack(b["language"]), log=log)
+                for e in errors[:20]:
+                    log("error: " + " ".join(map(str, e))[:300])
+                res.update(added=r["added"], errors=len(errors))
+                rolled = self._guard(pack, res, before, [], log)
+            return {"added": 0 if rolled else r["added"], "errors": len(errors), "rolled_back": rolled, "reason": res.get("reason", "")}
+        self._job(work)
+
+    def intake_coverage(self, q):
+        from utp.core import intake as IN
+        self._json(IN.coverage(Pack(q["language"]), limit=int(q.get("limit", 60))))
+
     def language_status(self, q):
         """The check-in: the seven steps, the checks, and the one next step (utp/core/status.py)."""
         from utp.core import status as ST
@@ -1257,7 +1319,8 @@ class Handler(BaseHTTPRequestHandler):
                                   branches=str(b.get("branches") or "standard").split(","),
                                   eras=str(b.get("eras") or "Ancient,Old,Middle,Modern").split(","),
                                   consonants=b.get("consonants") or newlang.DEFAULT_CONSONANTS,
-                                  vowels=b.get("vowels") or newlang.DEFAULT_VOWELS, about=b.get("about", ""))
+                                  vowels=b.get("vowels") or newlang.DEFAULT_VOWELS, about=b.get("about", ""),
+                                  canon=bool(b.get("canon")))
             if b.get("design"):
                 (home / "DESIGN.md").write_text((home / "DESIGN.md").read_text(encoding="utf-8").replace(
                     "## Who speaks it\n", "## Who speaks it\n\n" + b["design"].strip() + "\n", 1), encoding="utf-8")

@@ -19,6 +19,7 @@ languages/<name>/
   Open <Name>.command / .bat / open.py   double-click (macOS / Windows) or run: the app, on this language
   README.md, DESIGN.md
 """
+import datetime
 import json
 import pathlib
 import re
@@ -72,7 +73,10 @@ def grammar(order):
 
 
 def create(name, language=None, order="SOV", branches=("standard",), eras=("Ancient", "Old", "Middle", "Modern"),
-           consonants=DEFAULT_CONSONANTS, vowels=DEFAULT_VOWELS, about="", where=None, force=False):
+           consonants=DEFAULT_CONSONANTS, vowels=DEFAULT_VOWELS, about="", where=None, force=False, canon=False):
+    """A new language folder. canon=True: a language that already exists in its sources (Klingon, say), taken in
+    by the intake protocol (utp/core/intake.py): it starts with no invented words (no shared concepts, no UTP
+    affixes or grammar words) and is private in git until you decide what may be published."""
     if not SLUG.match(name):
         raise ValueError("name: lower-case letters, digits and hyphens, starting with a letter")
     order = order.upper()
@@ -137,12 +141,17 @@ def create(name, language=None, order="SOV", branches=("standard",), eras=("Anci
                            "morphology": {"type": "agglutinative", "affixes": "suffixing; negative is a prefix"},
                            "prosody": {"tone": "none", "stress": "first syllable"}}},
         "learning": {"lab": "lab/index.html", "course": "course/index.html"},
+        **({"intake": {"canon": True, "started": datetime.date.today().isoformat(), "private": True}} if canon else {}),
         "open_questions": [
             {"id": "Q1", "question": "What are the speakers like, and what do they talk about most?",
              "proposal": "Write it in DESIGN.md; the expansion prompts read it."},
             {"id": "Q2", "question": "What sound changes split the branches?",
              "proposal": "Add rules to sound_laws.json, then rebuild."}],
     }
+    if canon:                                   # nothing invented before the attested words are in
+        pack["build"].update({"registry": {"tiers": [], "templates": []}, "grammar_morphemes": False, "utp_affixes": False})
+        pack["orthography"] = {"case": "significant"}     # a canon list with both Qor and qor means case is a sound
+        pack["about"] = about or f"{language}: a canon language, taken in from its sources with the UTP intake protocol."
     laws = {
         "proto": {"about": f"Proto-{language}.", "units": units, "vowels": vows + long_vowels,
                   "onset_clusters": clusters, "finals": finals},
@@ -160,7 +169,10 @@ def create(name, language=None, order="SOV", branches=("standard",), eras=("Anci
     (home / "meanings.csv").write_text("key,gloss,pos,field,era,kind,parts,notes\n", encoding="utf-8")
     (home / "DESIGN.md").write_text(DESIGN.format(language=language, order=order, eras=", ".join(eras),
                                                   branches=", ".join(branches)), encoding="utf-8")
-    (home / "README.md").write_text(README.format(language=language, name=name), encoding="utf-8")
+    (home / "README.md").write_text(README.format(language=language, name=name) + (CANON_README.format(language=language, name=name) if canon else ""),
+                                    encoding="utf-8")
+    if canon:
+        (home / ".gitignore").write_text(CANON_GITIGNORE, encoding="utf-8")
     from ..app.launch import write_language_launchers
     write_language_launchers(home, name, language)
     return home
@@ -178,6 +190,33 @@ def first_build(home):
     learn.build_all(p)
     return rows, errors, warnings
 
+
+CANON_GITIGNORE = """# A canon language: its words come from sources that belong to someone else (the studio, the authors).
+# Everything here stays on this computer until you decide what may be published: delete a line below (or this
+# file) only for material that is yours. See README.md and the NOTICE at the top of the repository.
+*
+!.gitignore
+!README.md
+!pack.json
+"""
+
+CANON_README = """
+## A canon language
+
+{language} already exists in its sources. It is taken in with the UTP intake protocol (utp/METHOD.md, "Taking in a
+canon language"), in this order, each step on the language's Status page:
+
+1. **Sources:** add what you own (scripts, dictionaries, wiki pages, your notes) to the private library, each with its tier.
+2. **Attested words:** import the word lists (Workshop: Attested words, "Import a word list"); each word is checked
+   against the library and cited, or marked doubtful.
+3. **Sounds:** the sound inventory is read from the attested words (which letter groups are one sound, which
+   clusters start and end words); you confirm it, and new roots will follow it.
+4. **Adopt:** the attested words join the dictionary exactly as attested.
+5. **Gaps:** what everyday meanings it still lacks; grow only those, from its own words first.
+
+This folder is private: `.gitignore` keeps everything but this README and pack.json out of git, because the words
+belong to their makers. Publish only what is yours.
+"""
 
 DESIGN = """# {language}: design notes
 

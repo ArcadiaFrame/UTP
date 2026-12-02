@@ -324,6 +324,7 @@ def main(argv):
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--ai", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--canon", action="store_true", help="new: a canon language, taken in from its sources (starts empty, private)")
     a = ap.parse_args(argv)
     a.file = a.rest[0] if a.rest else None
     if a.cmd == "packs":
@@ -399,7 +400,8 @@ def main(argv):
                                   branches=(a.branches or "standard").split(","),
                                   eras=(a.eras or "Ancient,Old,Middle,Modern").split(","),
                                   consonants=a.consonants or newlang.DEFAULT_CONSONANTS,
-                                  vowels=a.vowels or newlang.DEFAULT_VOWELS, about=a.about or "", force=a.force)
+                                  vowels=a.vowels or newlang.DEFAULT_VOWELS, about=a.about or "", force=a.force,
+                                  canon=a.canon)
         except (ValueError, FileExistsError) as e:
             print(f"Not created: {e}")
             return 1

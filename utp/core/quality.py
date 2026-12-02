@@ -97,7 +97,7 @@ def check(pack, limit=40):
 
     by_spelling = collections.defaultdict(list)
     for k, f, *_ in words:
-        by_spelling[f.lower()].append(k)
+        by_spelling[f if pack.meta.get("orthography", {}).get("case") == "significant" else f.lower()].append(k)
     same_spelling = [[info[k] for k in ks] for ks in by_spelling.values() if len(ks) > 1]
 
     # one sound apart: substitutions share (position, the rest); insertions/deletions match a whole word

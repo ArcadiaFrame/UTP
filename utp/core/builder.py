@@ -118,7 +118,8 @@ class Builder:
         self.era_of_rank = {e["rank"]: e["id"] for e in reversed(eras)}
         self.max_rank = max(self.era_of_rank) if self.era_of_rank else 0
         self.rank_of_era = {e["id"]: e["rank"] for e in pack.meta.get("eras", [])}
-        self.reading = pack.helper("reading") or (lambda s: re.sub(r"[\s\-]", "", s.lower()))
+        case = pack.meta.get("orthography", {}).get("case") == "significant"     # Klingon: q and Q are two sounds
+        self.reading = pack.helper("reading") or (lambda s: re.sub(r"[\s\-]", "", s if case else s.lower()))
         self.ortho = pack.helper("orthography") or (lambda s: s)
         self.gen = Generator(pack.laws.proto, pack.meta.get("generator", {}), pack.phonotactics.transparent)
         self.block = set()
@@ -157,7 +158,7 @@ class Builder:
                      "lists": int(c["lists"]), "source": c["source"]})
         tpl = json.loads((CONCEPTS / "templates.json").read_text(encoding="utf-8"))
         position = self.cfg.get("affix_position", {})
-        for a in tpl["affixes"]:
+        for a in (tpl["affixes"] if self.cfg.get("utp_affixes", True) else []):     # a canon language brings its own
             add({"key": a["key"], "cid": f"G-{a['key']}", "gloss": a["gloss"], "pos": position.get(a["key"], a["pos"]),
                  "field": "grammar", "rank": a["rank"], "kind": "root", "parts": "", "lists": 999, "source": "UTP grammar"})
         if self.cfg.get("grammar_morphemes", True):

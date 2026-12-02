@@ -93,9 +93,12 @@ Give each form a syllable count. The ritual count by sevens may set the sacred f
       (`utp/app/etymology.template.html`, `learn.build_etymology`) for every language, rebuilt with the others and
       when stale; Etymology beside each language in the app. The page runs the same sound laws as the build (Vulcan's
       6 test cases pass in both). Fixed in passing: tabs named by language and page.
-   4. *Canon-language intake* (Klingon is the test case): sources with tiers, an attested word list with citations,
-      attested forms locked, sounds inferred, sound laws tested against the attested words, growth only in gaps.
-      Copyrighted material stays in the private library; only derived work is published (NOTICE).
+   4. *Canon-language intake* (**done 1 Dec**; METHOD.md "Taking in a canon language"; `utp/core/intake.py`,
+      `utp/tests/test_intake.py` on an invented language, Zharvek): canon mode for new languages (starts empty,
+      case-significant, private `.gitignore`); word-list import cited to the library or doubtful; the sound inventory
+      from the attested words, confirmed into the proto-language; adoption exactly as attested; Status's canon route
+      with everyday-meaning coverage and gaps. **Klingon** is next, by Arcadia from sources he owns: no Klingon
+      material is in the repository, and the language's folder stays private unless he decides otherwise.
    Keep it light for people and models: small batches, only the entries a prompt needs, one decision at a time.
 3. **Vocabulary to 12,000** (prompt below), about 20 batches of about 400 entries.
 

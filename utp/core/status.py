@@ -86,7 +86,31 @@ def report(pack, quality_limit=12):
     for p in (pack.home / "build" / "check_report.md", pack.home / "lexicon" / "check_report.md"):
         if p.exists():
             report_text = p.read_text(encoding="utf-8")[:3000]
-    if own:
+    canon = bool(pack.meta.get("intake", {}).get("canon"))
+    adopt_n, cov = 0, None
+    if canon:                                     # a canon language: the sound inventory its attested words show
+        from . import intake as IN
+        proto = pack.laws.data.get("proto", {})
+        confirmed = "(intake)" in proto.get("about", "")
+        inv = IN.inventory(pack, proto.get("units") or None, proto.get("vowels") or None) if confirmed else IN.inventory(pack)
+        gaps_l = " ".join(ch for ch, _ in inv["uncovered"][:12])
+        if not inv["words"]:
+            steps.append(_step("sounds", "Sounds", "open", "no attested words yet to read the sounds from",
+                               {"label": "Sound inventory", "workshop": "sounds"}))
+        elif not confirmed:
+            steps.append(_step("sounds", "Sounds", "open",
+                               f"the sound inventory of its {inv['words']} attested words is not confirmed yet "
+                               f"({len(inv['letters'])} letters, {len(inv['candidates'])} letter groups that may be one sound)",
+                               {"label": "Sound inventory", "workshop": "sounds"}))
+        else:
+            steps.append(_step("sounds", "Sounds", "open" if gaps_l else "done",
+                               f"letters in attested words that are in no sound of the inventory: {gaps_l}" if gaps_l else
+                               f"the confirmed sound inventory covers all {inv['words']} attested words",
+                               {"label": "Sound inventory", "workshop": "sounds"}))
+        std_forms = {r.get(pack.meta["derivation"]["standard"], "") for r in rows}
+        adopt_n = sum(1 for r in att if r["status"] == "attested" and r["kind"] == "word" and IN._clean(r["form"]) not in std_forms)
+        cov = IN.coverage(pack, limit=12)
+    elif own:
         tests_ok = "Sound-law test cases: all pass" in report_text
         steps.append(_step("sounds", "Sounds", "own" if tests_ok else "open",
                            "sound laws in its own tools; their test cases all pass" if tests_ok else
@@ -108,10 +132,13 @@ def report(pack, quality_limit=12):
             pending.append({"batch": p.stem, "proposed": n})
     goal = pack.meta.get("goal")
     goal = goal if isinstance(goal, int) else None
-    steps.append(_step("grow", "Grow", "open" if pending or (goal and len(rows) < goal) else "done",
+    t1 = next((t for t in (cov or {}).get("tiers", []) if t["tier"] == 1), None)
+    steps.append(_step("grow", "Grow", "open" if pending or adopt_n or (goal and len(rows) < goal) else "done",
                        f"{len(rows):,} words" + (f" of a goal of {goal:,}" if goal else "")
+                       + (f"; {adopt_n} attested words not yet in the dictionary" if adopt_n else "")
+                       + (f"; {t1['covered']} of {t1['total']} everyday meanings (tier 1)" if t1 else "")
                        + (f"; {sum(b['proposed'] for b in pending)} proposed words waiting in {len(pending)} batches" if pending else ""),
-                       {"label": "Grow", "tab": "grow"}))
+                       {"label": "Adopt" if adopt_n else "Grow", **({"workshop": "attested"} if adopt_n else {"tab": "grow"})}))
 
     # 7. Teach
     sent_file = pack.home / "course" / "sentences.json"
@@ -158,8 +185,16 @@ def report(pack, quality_limit=12):
                      "do": "Open the newest draft and keep the sentences you want", "action": {"label": "Sentences", "tab": "sent"}})
     for s in steps:
         if s["state"] == "open" and s["id"] not in ("grow", "teach", "make"):
-            todo.append({"why": f"step {s['title']}: {s['summary']}", "do": NEXT_DO[s["id"]], "action": s["action"]})
+            todo.append({"why": f"step {s['title']}: {s['summary']}", "do": (CANON_DO if canon else {}).get(s["id"]) or NEXT_DO[s["id"]],
+                         "action": s["action"]})
             break
+    if canon and adopt_n:
+        todo.append({"why": f"{adopt_n} attested words are not yet in the dictionary",
+                     "do": "Adopt them: they join the dictionary exactly as attested", "action": {"label": "Adopt", "workshop": "attested"}})
+    if canon and cov and cov["gaps"] and not adopt_n:
+        todo.append({"why": f"{t1['covered']} of {t1['total']} everyday meanings have a word" if t1 else "meanings it lacks",
+                     "do": "Grow the gaps, built from its own words first: " + ", ".join(g["gloss"] for g in cov["gaps"][:6]),
+                     "action": {"label": "Grow", "tab": "grow"}})
     if q["same_meaning_count"]:
         todo.append({"why": f"{q['same_meaning_count']} meanings are listed twice",
                      "do": "For each pair, mark them as synonyms if both are wanted, or remove one", "action": {"label": "Status", "tab": "status"}})
@@ -172,9 +207,15 @@ def report(pack, quality_limit=12):
                      "action": {"label": "Grow", "tab": "grow"}})
     if not todo:
         todo.append({"why": "nothing open", "do": "Grow a new topic, or write sentences for the course", "action": {"label": "Grow", "tab": "grow"}})
-    return {"language": lang, "id": pack.id, "words": len(rows), "own_tools": own, "steps": steps, "health": health,
-            "next": todo[0], "also": todo[1:6]}
+    return {"language": lang, "id": pack.id, "words": len(rows), "own_tools": own, "canon": canon, "steps": steps,
+            "health": health, "coverage": cov, "next": todo[0], "also": todo[1:6]}
 
+
+CANON_DO = {                               # the same steps, for a language taken in from its sources
+    "gather": "Add the sources you own (scripts, dictionaries, wiki pages, your notes) to the private library, each with its tier",
+    "audit": "Import its word lists (Workshop: Attested words, Import a word list): each word is cited to the library or marked doubtful",
+    "sounds": "Confirm the sound inventory its attested words show: which letter groups are one sound, which are vowels",
+}
 
 NEXT_DO = {
     "gather": "Add sources (scripts, wiki pages, novels, your notes) to the language's library, each with its tier",

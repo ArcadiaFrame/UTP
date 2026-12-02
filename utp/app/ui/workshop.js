@@ -160,6 +160,24 @@ function paneAttested() {
   const rows = d.rows, probs = d.problems || {};
   P().innerHTML = `
     <div class="form">
+      <b>Import a word list</b>
+      <p class="lead">Paste a list, one word a line (<span class="mono">form&lt;tab&gt;meaning&lt;tab&gt;part of speech</span>,
+      or <span class="mono">form = meaning</span>), or a CSV with a header (form, gloss, pos). Each word is looked for in this
+      language's library and cited to the passage that has it, spelled exactly; a word no source has is kept as doubtful.
+      ${d.canon ? "For a canon language this is the main way in: its words belong to its makers, so the list and the library stay private." : ""}</p>
+      <textarea id="im-text" rows="6" class="mono" placeholder="form&#9;gloss&#9;pos"></textarea>
+      <div class="row"><input type="file" id="im-file" accept=".csv,.tsv,.txt"><label>Tier <select id="im-tier">${TIER_ORDER.map(t => `<option ${t === "canon" ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        <input id="im-source" placeholder="Where the list is from (book, page, site)" style="flex:1">
+        <button class="primary" id="im-go">Import</button></div>
+      <div class="result" id="im-result"></div>
+    </div>
+    ${d.canon && d.not_adopted ? `<div class="form"><b>Adopt the attested words</b>
+      <p class="lead">${d.not_adopted} attested words are not yet in the dictionary. Adopting adds them exactly as attested (their
+      proto-form is the attested form, so the build reproduces them and checks it), then rebuilds. Doubtful words wait.
+      Confirm the sound inventory first (Sound laws), so later new words sound like these.</p>
+      <div class="row"><button class="primary" id="ad-go">Adopt ${d.not_adopted} words and rebuild</button></div>
+      <pre class="log" id="ad-log" hidden></pre></div>` : ""}
+    <div class="form">
       <b>Find the words your sources already use</b>
       <p class="lead">A model reads the canon, licensed and fan sources and lists every word, name and title in the
       language. Each must appear in the passage it cites, or it is rejected. These words are fixed: the sound laws must
@@ -185,6 +203,28 @@ function paneAttested() {
         <label>Part of speech <input id="at-pos" placeholder="noun"></label></div>
       <div class="row"><button class="primary" id="at-add">Add</button><span class="result" id="at-result"></span></div>
     </div>`;
+  $("#im-file").onchange = async e => { const f = e.target.files[0]; if (f) { $("#im-text").value = await f.text(); if (!$("#im-source").value) $("#im-source").value = f.name; } };
+  $("#im-go").onclick = async () => {
+    const text = $("#im-text").value.trim(); if (!text) return;
+    say($("#im-result"), true, "Importing and looking each word up in the library…");
+    try {
+      const r = await api("/api/intake/import", {language: W.lang, text, tier: $("#im-tier").value, source: $("#im-source").value.trim()});
+      say($("#im-result"), true, `${r.read} read: ${r.attested} attested (cited), ${r.doubtful} doubtful (no source has them), ${r.already} already there.`
+        + (r.case_only.length ? ` Found only with other capital letters: ${r.case_only.join(", ")}.` : "")
+        + (r.doubtful_words.length ? ` Doubtful: ${r.doubtful_words.slice(0, 20).join(", ")}.` : ""));
+      setTimeout(() => renderWorkshop(W.lang), 2500);
+    } catch (e) { say($("#im-result"), false, e.message); }
+  };
+  $("#ad-go")?.addEventListener("click", async () => {
+    if (!confirm(`Adopt ${d.not_adopted} attested words into the dictionary and rebuild? This is recorded in History and can be undone.`)) return;
+    const log = wsLog($("#ad-log"));
+    try {
+      await stream("/api/intake/adopt", {language: W.lang}, ev => {
+        if (ev.line) log(ev.line);
+        if (ev.done) { log(ev.rolled_back ? `Rolled back: ${ev.reason}.` : `Done: ${ev.added} words adopted, ${ev.errors} build errors.`); setTimeout(() => { loadLanguages(); renderWorkshop(W.lang); }, 1500); }
+      });
+    } catch (e) { log("Stopped: " + e.message); }
+  });
   $("#au-run").onclick = async () => {
     const log = wsLog($("#au-log"));
     try {
@@ -287,11 +327,39 @@ function fitTable(rows) {
       <td class="mono"><b>${esc(r.form)}</b></td><td>${esc(r.branch)}</td><td class="mono">${esc(r.proto)}</td><td class="mono">${esc(r.got)}</td>
       <td class="tag">${esc(r.ok ? "" : r.why)}</td></tr>`).join("")}</tbody></table>`;
 }
+/* a canon language: the sound inventory its attested words show, to confirm before adopting and growing */
+async function inventoryCard(el) {
+  let inv;
+  try { inv = await api(`/api/intake/inventory?language=${W.lang}`); } catch (e) { el.innerHTML = `<p class="note">${esc(e.message)}</p>`; return; }
+  if (!inv.words) { el.innerHTML = '<div class="form"><b>Sound inventory</b><p class="lead">No attested words yet: import a word list first (Attested words).</p></div>'; return; }
+  const multi = inv.units.filter(u => u.length > 1), single = inv.units.filter(u => u.length === 1);
+  const cand = inv.candidates.filter(c => !multi.includes(c.unit));
+  const pairs = xs => xs.map(([k, n]) => `<span class="chip">${esc(k)} <span class="muted">${n}</span></span>`).join(" ") || '<span class="muted">none</span>';
+  el.innerHTML = `<div class="form"><b>Sound inventory ${inv.confirmed ? '<span class="badge ok">confirmed</span>' : '<span class="badge">not confirmed yet</span>'}</b>
+    <p class="lead">What ${inv.words} attested words show. Tick the letter groups that are one sound (a group that both starts and
+    ends words usually is), check the vowels, and confirm: the inventory becomes the proto-language's sounds, and any new
+    root (Grow) follows it and these word shapes.</p>
+    <div><b style="font-size:13px">Letter groups</b> ${[...multi.map(u => ({unit: u, on: true, why: "in the inventory"})), ...cand.map(c => ({unit: c.unit, on: false, why: `${c.why}: ${c.initial} at the start, ${c.final} at the end`}))]
+      .map(u => `<label class="chip" title="${esc(u.why)}"><input type="checkbox" data-unit="${esc(u.unit)}" ${u.on ? "checked" : ""}> <span class="mono">${esc(u.unit)}</span></label>`).join(" ") || '<span class="muted">none found</span>'}</div>
+    <div><b style="font-size:13px">Single letters</b> <span class="mono">${esc(single.join(" "))}</span></div>
+    <label>Vowels <input id="inv-vowels" class="mono" value="${esc(inv.vowels.join(" "))}"></label>
+    <div><b style="font-size:13px">Word shapes</b> ${pairs(inv.shapes)}</div>
+    <div><b style="font-size:13px">Clusters that start words</b> ${pairs(inv.onsets)}</div>
+    <div><b style="font-size:13px">Sounds that end words</b> ${pairs(inv.finals.slice(0, 20))}</div>
+    ${inv.uncovered.length ? `<p class="bad">Letters in no unit: ${esc(inv.uncovered.map(([c]) => c).join(" "))}</p>` : ""}
+    <div class="row"><button class="primary" id="inv-go">${inv.confirmed ? "Confirm again" : "Confirm the inventory"}</button><span class="result" id="inv-result"></span></div></div>`;
+  $("#inv-go").onclick = async () => {
+    const units = [...single, ...[...el.querySelectorAll("[data-unit]:checked")].map(c => c.dataset.unit)];
+    try { await api("/api/intake/inventory", {language: W.lang, units: units.join(" "), vowels: $("#inv-vowels").value.trim()});
+      say($("#inv-result"), true, "Confirmed: new roots will use these sounds and shapes."); setTimeout(() => inventoryCard(el), 1200); }
+    catch (e) { say($("#inv-result"), false, e.message); }
+  };
+}
 function paneSounds() {
   const d = W.data.snd, att = (W.data.att.rows || []).filter(r => r.status === "attested");
   if (d.error) return P().innerHTML = `<p class="note">${esc(d.error)}</p>`;
   const p = d.proposal;
-  P().innerHTML = `
+  P().innerHTML = `${W.data.att.canon ? '<div id="inv-card"></div>' : ""}
     <div class="form">
       <b>Sound laws that produce the attested words</b>
       <p class="lead">A model reconstructs a proto-language and writes each branch's sound laws; then the engine runs
@@ -336,6 +404,7 @@ function paneSounds() {
       });
     } catch (e) { log("Stopped: " + e.message); }
   });
+  if ($("#inv-card")) inventoryCard($("#inv-card"));
 }
 
 /* ---------- citations anywhere in the app ---------- */

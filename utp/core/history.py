@@ -23,7 +23,8 @@ LABELS = {"expand": "Grow: words proposed", "apply": "Words added", "sentences":
           "audit": "Sources audited", "design_draft": "Design questions drafted", "design_decide": "Design decided",
           "sounds_propose": "Sound laws proposed", "sounds_accept": "Sound laws accepted", "topics": "Topics suggested",
           "undo": "Undone", "edit": "File edited", "attested_set": "Attested words changed",
-          "relation": "Word pair recorded"}
+          "relation": "Word pair recorded", "intake_import": "Word list imported",
+          "intake_sounds": "Sound inventory confirmed", "intake_adopt": "Attested words adopted"}
 
 
 def path(pack):

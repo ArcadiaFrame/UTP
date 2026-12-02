@@ -44,6 +44,7 @@ def _longest(text, table):
 def phonemes(pack, form):
     """(phoneme string for Kokoro, symbols that had to be dropped)."""
     cfg = pack.meta.get("speech", {}) if pack else {}
+    low = (lambda s: s) if pack and pack.meta.get("orthography", {}).get("case") == "significant" else str.lower
     reading = pack.helper("reading") if pack else None
     if cfg.get("from", "reading" if reading else "spelling") == "reading" and reading:
         words = []
@@ -53,10 +54,10 @@ def phonemes(pack, form):
             if all(reading(p) for p in pieces):
                 words.append(reading(core) + punct)
             else:                                   # names the reading skips (Saavik): read from the spelling
-                words.append("".join(reading(p) or _longest(p.lower(), cfg.get("sounds", {})) for p in pieces) + punct)
+                words.append("".join(reading(p) or _longest(low(p), cfg.get("sounds", {})) for p in pieces) + punct)
         ipa = " ".join(words)
     else:
-        ipa = _longest(form.lower(), cfg.get("sounds", {}))
+        ipa = _longest(low(form), cfg.get("sounds", {}))
     ipa = _longest(ipa, {**DEFAULT_MAP, **cfg.get("map", {})})
     if cfg.get("stress", "first") == "first":
         ipa = " ".join("ˈ" + w if w and w[0] != "ˈ" else w for w in ipa.split(" "))
@@ -85,7 +86,7 @@ def check(pack):
             dropped[ch] += 1
             example.setdefault(ch, (w, ph))
         if spelled:
-            s, i = w.lower(), 0
+            s, i = (w if pack.meta.get("orthography", {}).get("case") == "significant" else w.lower()), 0
             while i < len(s):
                 k = next((k for k in keys if s.startswith(k, i)), None)
                 if k:

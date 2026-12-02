@@ -117,6 +117,32 @@ attested words; the people: design decisions, reference pages, words that resist
 sound profile), and the **course**. Languages made with `utp.py new` keep everything in one folder; Vulcan keeps its
 own arrangement and tools (and its Vuhlkansu Lab), named in its pack.json, and gets the same pages.
 
+## Taking in a canon language
+
+A language that already exists in its sources (Klingon, say) is not invented but reverse-engineered: its attested
+words are the backbone, and nothing is made up before they are in. The same seven steps, in this form
+(`utp/core/intake.py`; each step on the language's Status page, recorded in History and undoable):
+
+1. **Make** it as a canon language: `utp.py new klingon --language Klingon --canon`, or tick "A canon language" in
+   the app. It starts with no words (no shared concepts, no UTP affixes), its spelling is case-significant (q and Q
+   are two sounds), and its folder is private in git.
+2. **Gather** the sources you own into its private library, each with its tier.
+3. **Audit** by importing its word lists (Workshop: Attested words, Import a word list): each word is looked for in
+   the library and cited to the passage that has it, spelled exactly, or kept as doubtful. The model audit can add
+   more from running text.
+4. **Decide** what the sources leave open (who speaks it, registers), as for any language.
+5. **Sounds:** confirm the sound inventory the attested words show (Workshop: Sound laws, Sound inventory): which
+   letter groups are one sound (a group that both starts and ends words usually is), the vowels, the clusters and
+   word shapes. New roots will follow it. Sound laws between eras are optional, later.
+6. **Adopt, then grow the gaps:** the attested words join the dictionary exactly as attested (their proto-form is
+   the attested form, so the build reproduces them and its E6 check proves it); doubtful words wait. Status then
+   shows how many everyday meanings (the shared concept list, tier by tier) have a word, and the first gaps. Grow
+   only those, built from the language's own words first, in its own sounds.
+7. **Teach** as for any language.
+
+Canon words belong to their makers. Keep the library and the language's folder private (its `.gitignore` does);
+publish only what is yours.
+
 ## Check in
 
 `utp.py status <language>`, or the Lab's **Status** tab, shows where a language stands on the seven steps (done,
