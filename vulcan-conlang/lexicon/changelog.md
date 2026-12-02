@@ -493,3 +493,32 @@ venomous, war cry...) and were mapped in `tools/coverage.py` rather than added t
 - **Standard-era words:** moving image, far-voice (telephone), television, ground car, injector (hypospray), security
   (police), petroleum, brake, bomb.
 - **Course:** two new conversation units, *Keeping the herd* and *At the market* (31 units).
+
+## Batch 29: tier 3 actions, animals, body, house and the template words (4,890 entries, 2 Dec 2026)
+
+330 new entries, all built from older words; no new root; 0 errors; no earlier form or id changed. Tier 3 of the
+coverage list rose from 1,269 to 1,641 of 2,558, and tier 2 stands at 1,121 of 1,219. `tools/coverage.py` now also
+skips 127 Earth-only meanings (months and weekdays, Earth festivals and religions, Earth animals and instruments, Chinese
+classifiers), so the remaining gaps are real ones: 35 in tier 2 and 459 in tier 3.
+
+- **Actions and tools:** talk *pifo-tooveeth* "word-share", effort, deliver, transport, pick, tug, snap, beat (by
+  doubling, *strike-strike*), winnow, knit, rinse, thaw, twinkle, tether, polish, dip, pack, lean; steel *pluk-aven*
+  "hard iron", bronze *khrein-hurak* "copper-mix", rust *aven-tekhathol* "iron-rot", saddle, sheath "blade-house",
+  bellows, strap, ribbon, sack, pouch, leash.
+- **Animals:** paw, tusk, graze, ruminate "again-chew", flock, lair, peck, growl, pet *shlel-zhikzhil* "love-beast",
+  honeycomb *thalkok-fukhin* "honey-house", tadpole, fawn, eggshell, hornet, mantis "pray-insect", mussel, many-arm
+  (squid, octopus), the soft fish (jellyfish), cage, the beast shed and fold, geld and gelding.
+- **The body:** headache, torso, lap, instep, eyeball, earhole, wart "skin-stone", pimple, toenail, middle finger,
+  pant, sleepy, tickle, ulcer, diarrhoea (clinical), dentist "tooth-healer", hunchback.
+- **Landscape and sky:** boulder, breeze *nusa-kam*, storm cloud, slime, elevation, moor, clearing, diamond "hard
+  jewel", pearl "sea-jewel", muggy, thundery.
+- **House, things and the Standard era:** cake *sizha-varuk* "sweet bread", toy, doll, ink "write-water", pencil, card,
+  curtain, flag, frame, tray, barrel, funnel, cradle, couch, wardrobe, porch, cellar, drawer; university
+  *sotteikpuhl* "knowledge-place", factory, industry, camera, microphone, syringe, rocket, cold box (refrigerator).
+- **Feeling, speech and belief:** tragedy *kekal-took'wul* "grief-story", fairy tale "magic-story", hero *sotmal-veh*
+  "honour-one", miracle *suhk-kthiauk-wul* "illogical thing", slander, amazing, splendour, tense, obedient;
+  gradually *yeikuf-yeikuf* "slow-slow", in vain *uhf-yeev* "without gain".
+- **Template words:** 53 regular agent, place and instrument nouns where the language lacked one: runner, porter,
+  searcher, forecaster, verifier, voter, invader, unifier, reconciler, pursuer, tempter, employer, courier, mourner,
+  poisoner, irrigator, bather; bathhouse, waiting place, smokehouse, weaving house; drill, grater, roasting spit,
+  winnowing fan, measuring rod. Nine planned (buyer, suitor, archer, court, hospital...) already existed.

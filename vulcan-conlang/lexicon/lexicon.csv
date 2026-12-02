@@ -4559,3 +4559,333 @@ V4573,bushfire,,zhikzhiluk-far,zhikzhiluk-far,zhikzhiluk-far,ʒikʒilukfar,"bush
 V4574,step-v,,kin'ei-likok,kin'ei-lhikok,kin'ei-llikoak,kinʔeilikok,"step, take a step",verb,motion,compound,Tribal,everyday,{foot}-{put},,,,,compound,,Built: foot-put
 V4575,slaughter,,zhikzhil-eetif,zhikzhil-eetif,zhikzhil-eitif,ʒikʒiliːtif,slaughter (a beast),verb,animal,compound,Classical,everyday,{beast}-{kill},,,,,compound,,Built: beast-kill
 V4576,dexterous,,semvuuk-pothuk,semvuuk-pothuk,rimvuuk-pothuk,semvuukpoθuk,"dexterous, deft",adjective,quality,compound,Classical,everyday,{skill}+{adjectival}-{hand}+{adjectival},,,,,compound,,Built: skilled-handed
+V4577,intact,,uhf-yathik,uhf-yathik,uhf-yathik,əfjaθik,"intact, unbroken",adjective,quality,compound,Classical,everyday,{without}-{break}+{participle-ik},,,,,compound,,Built: unbroken
+V4578,move-away,,torrir-lish,torrir-lhish,torrir-llish,torːirliʃ,move away,verb,motion,compound,Classical,everyday,{distant}-{go},,,,,compound,,Built: far-go
+V4579,smear,,poth-fotuh,poth-fotuh,poth-fotuh,poθfotə,"smear, daub",verb,making,compound,Classical,everyday,{hand}-{paint},,,,,compound,,Built: hand-paint
+V4580,get-lost,,khakik-shaul,khakik-shaul,khakik-rhaul,xakikʃaul,get lost,verb,motion,compound,Classical,everyday,{path}-{lose},,,,,compound,,Built: path-lose
+V4581,snap,,k'i'kal-yath,k'i'kal-yath,khi'kal-yath,kʔiʔkaljaθ,"snap, break (a stick)",verb,making,compound,Classical,everyday,{quick}-{break},,,,,compound,,Built: quick-break
+V4582,diminish,,osh-tor,osh-tor,osh-tor,oʃtor,"diminish, lessen",verb,quality,compound,Classical,everyday,{less}-{tor},,,,,compound,,Built: make less
+V4583,accustom,,molwa-tor,molwa-tor,molwa-tor,molwator,"accustom, make used to",verb,mind,compound,Classical,everyday,{habit}-{tor},,,,,compound,,Built: make a habit
+V4584,beat,,sukil-sukil,sukil-sukil,rukil-rukil,sukilsukil,"beat (repeatedly), thrash",verb,conflict,compound,Tribal,everyday,{strike}-{strike},,,,,compound,,"Built: strike-strike: doubling for a repeated act, as drip"
+V4585,tug,,k'i'kal-seekauv,k'i'kal-seeqauv,khi'kal-rieqhauv,kʔiʔkalsiːkauv,"tug, jerk",verb,making,compound,Classical,everyday,{quick}-{pull},,,,,compound,,Built: quick-pull
+V4586,deliver,,shele-vrek,shele-vrek,rhelae-vrik,ʃelevrek,"deliver, hand over",verb,bond,compound,Classical,everyday,{carry}-{give},,,,,compound,,Built: carry-give
+V4587,pick,,chesh-srur,chesh-srur,chesh-hrur,tʃeʃsrur,"pick, pluck",verb,plant,compound,Tribal,everyday,{finger}-{take},,,,,compound,,Built: finger-take
+V4588,go-out-fire,,far-kakif,far-kaqif,far-kaqhif,farkakif,"die down (of a fire), go out",verb,fire,compound,Tribal,everyday,{far}-{die},,,,,compound,,Built: fire-die
+V4589,pull-out,,tol-seekauv,tol-seeqauv,tol-rieqhauv,tolsiːkauv,"pull out, extract",verb,making,compound,Tribal,everyday,{outside}-{pull},,,,,compound,,Built: outside-pull
+V4590,steel,,pluk-aven,pluk-aven,pluk-avaen,plukaven,steel,noun,making,compound,Classical,everyday,{hard}-{iron},,,,,compound,,Built: hard iron
+V4591,winnow,,nusa-shak-tor,nusa-shak-tor,nusa-rhann-tor,nusaʃaktor,winnow,verb,plant,compound,Tribal,everyday,{wind}-{grain}-{tor},,,,,compound,,Built: wind-grain-make
+V4592,loose,,uhf-klenik,uhf-klenik,uhf-klenik,əfklenik,"loose, slack",adjective,quality,compound,Classical,everyday,{without}-{tie}+{participle-ik},,,,,compound,,Built: untied
+V4593,effort,,hukhnuuth-lunhol,hukhnuuth-lunhol,hukhnuuth-lunhol,huxnuuθlunhol,"effort, labour",noun,mind,compound,Classical,everyday,{work}+{action}-{strong}+{abstract},,,,,compound,,Built: work-strength
+V4594,fishing,,vavkon-pautiluth,vavkon-pautiluth,vavkoan-pautiluth,vavkonpautiluθ,fishing,noun,making,compound,Classical,everyday,{fish}-{hunt}+{action},,,,,compound,,Built: fish-hunting
+V4595,fade,,troos-khasni-shaul,troos-khasni-shaul,troos-khasni-rhaul,truːsxasniʃaul,fade (of colour),verb,perception,compound,Classical,everyday,{light}-{part}-{lose},,,,,compound,,Built: colour-lose
+V4596,clog,,khakik-t'ook,khakik-t'ook,khakik-thook,xakiktʔuːk,"clog, block",verb,making,compound,Classical,everyday,{path}-{close},,,,,compound,,Built: path-close
+V4597,talk,,pifo-tooveeth,pifo-tooveeth,pifoa-tooveeth,pifotuːviːθ,"talk, converse",verb,speech,compound,Classical,everyday,{word}-{share},,,,,compound,,Built: word-share: talk is speaking with another
+V4598,transport,,torrir-shele,torrir-shele,torrir-rhelae,torːirʃele,"transport, convey",verb,motion,compound,Classical,everyday,{distant}-{carry},,,,,compound,,Built: far-carry
+V4599,feverish-v,,peltakh-kuhv,peltakh-kuhv,piltakh-kuhv,peltaxkəv,have a fever,verb,life,compound,Classical,everyday,{heat}-{ill},,,,,compound,,Built: heat-ill
+V4600,recommend,,ukhiv-pokok,ukhiv-pokok,ukhiv-pokoak,uxivpokok,"recommend, advise",verb,speech,compound,Classical,everyday,{good}-{say},,,,,compound,,Built: good-say
+V4601,blacken,,eron-tor,eron-tor,eroan-tor,erontor,blacken,verb,making,compound,Classical,everyday,{black}-{tor},,,,,compound,,Built: make black
+V4602,rustle,,neyakh-vrakh,neyakh-vrakh,niyakh-vrakh,nejaxvrax,rustle (of leaves),verb,nature,compound,Tribal,everyday,{leaf}-{whisper},,,,,compound,,Built: leaf-whisper
+V4603,seat-v,,hauthit'au,hauthit'au,hauthithau,hauθitʔau,"seat (someone), have sit",verb,motion,compound,Classical,everyday,{sit}+{causative},,,,,compound,,Built: make sit
+V4604,halt,,khakik-kolesh,khakik-kolesh,khakik-kolaesh,xakikoleʃ,"halt, stop moving",verb,motion,compound,Classical,everyday,{path}-{stop-v},,,,,compound,,Built: path-stop
+V4605,thaw,,inul-seineis,inul-seineis,inul-raneis,inulseineis,thaw,verb,nature,compound,Classical,everyday,{ice}-{melt},,,,,compound,,Built: ice-melt
+V4606,tinkle,,hik'ak-vakik-star,hik'ak-vakiq-star,hikhann-vakiqh-star,hikʔakvakikstar,tinkle,verb,perception,compound,Classical,everyday,{small}-{metal}-{voice},,,,,compound,,Built: small bell
+V4607,twinkle,,mune-fasa,mune-fasa,munae-fasa,munefasa,"twinkle, glint",verb,sky,compound,Classical,everyday,{star}-{shine},,,,,compound,,Built: star-shine
+V4608,tether,,zhikzhil-klen,zhikzhil-klen,zhikzhil-klen,ʒikʒilklen,"tether, tie up (a beast)",verb,animal,compound,Tribal,everyday,{beast}-{tie},,,,,compound,,Built: beast-tie
+V4609,tumble,,bif-kener,bif-kener,mnif-kinaer,bifkener,"tumble, fall down",verb,motion,compound,Tribal,everyday,{roll}-{fall},,,,,compound,,Built: roll-fall
+V4610,convey-message,,pifo-shele,pifo-shele,pifoa-rhelae,pifoʃele,convey a message,verb,speech,compound,Classical,everyday,{word}-{carry},,,,,compound,,Built: word-carry
+V4611,brawl,,poth-tish,poth-tish,poth-tish,poθtiʃ,"brawl, scuffle",verb,conflict,compound,Classical,everyday,{hand}-{fight},,,,,compound,,Built: hand-fight
+V4612,chat,,vral-staribenuth-tor,vral-staribenuth-tor,vral-starimnenuth-tor,vralstaribenuθtor,chat,verb,speech,compound,Classical,colloquial,{empty}-star+i+mpen+{action}-{tor},,,,,compound,,Built: idle-talk
+V4613,rinse,,ekas-kizhnu,ekas-kizhnu,ekas-kizhnu,ekaskiʒnu,rinse,verb,making,compound,Tribal,everyday,{water}-{wash},,,,,compound,,Built: water-wash
+V4614,knit,,arakh-khetre,arakh-khetre,arakh-khetrae,araxːetre,knit,verb,making,compound,Classical,everyday,{needle}-{weave},,,,,compound,,Built: needle-weave
+V4615,bundle,,klenik-soonuk,klenik-soonuk,klenik-roonuk,kleniksuːnuk,"bundle, bale",noun,making,compound,Tribal,everyday,{tie}+{participle-ik}-{heap},,,,,compound,,Built: tied heap
+V4616,pouch,,shalash-kam,shalash-kam,rhalash-kam,ʃalaʃkam,"pouch, small bag",noun,making,compound,Classical,everyday,{bag}-{kam},,,,,compound,,Built: little bag
+V4617,leash,,kuka-kaliv,kuka-kaliv,kuka-kaliv,kukakaliv,"leash, lead (for a beast)",noun,animal,compound,Classical,everyday,{lead}-{rope},,,,,compound,,Built: lead-rope
+V4618,ribbon,,teik-koru,teik-koru,tann-koru,teikoru,ribbon,noun,making,compound,Classical,everyday,{cloth}-{line},,,,,compound,,Built: cloth-line
+V4619,strap,,hershuhk-pit'uh-koru,hershuhk-pit'uh-koru,hirshuhk-pithuh-koru,herʃəkpitʔəkoru,strap,noun,making,compound,Tribal,everyday,{oil}-{hide-n}-{line},,,,,compound,,Built: leather-line
+V4620,sack,,t'omyan-shalash,t'omyan-shalash,thomyan-rhalash,tʔomjanʃalaʃ,sack,noun,making,compound,Classical,everyday,{big}-{bag},,,,,compound,,Built: big bag
+V4621,powerful,,tulmeeuk,tulmeeuk,tulmeeuk,tulmiːuk,"powerful, mighty",adjective,quality,compound,Classical,everyday,{power}+{adjectival},,,,,compound,,Built: power-ful
+V4622,tight,,seekauvik,seeqauvik,rieqhauvik,siːkauvik,"tight, taut",adjective,quality,compound,Tribal,everyday,{pull}+{participle-ik},,,,,compound,,Built: pulled
+V4623,rust,,aven-tekhathol,aven-tekhathol,avaen-tikhathol,aventexaθol,rust,noun,making,compound,Classical,everyday,{iron}-{rotten}+{abstract},,,,,compound,,Built: iron-rot
+V4624,rusty,,aven-tekhatholuk,aven-tekhatholuk,avaen-tikhatholuk,aventexaθoluk,rusty,adjective,making,compound,Classical,everyday,{iron}-{rotten}+{abstract}+{adjectival},,,,,compound,,Built: rust-ful
+V4625,seat,,hauthipuhl,hauthipuhl,hauthipuhl,hauθipəl,"seat, place to sit",noun,making,compound,Classical,everyday,{sit}+{place-suf},,,,,compound,,Built: sitting place
+V4626,saddle,,lith'a-hauthipuhl,lhith'a-hauthipuhl,llith'a-hauthipuhl,liθʔahauθipəl,saddle,noun,animal,compound,Classical,everyday,{ride}-{sit}+{place-suf},,,,,compound,,Built: ride-seat
+V4627,manage,,hukhnuuth-kuka,hukhnuuth-kuka,hukhnuuth-kuka,huxnuuθkuka,"manage, run (an affair)",verb,rank,compound,Classical,everyday,{work}+{action}-{lead},,,,,compound,,Built: work-lead
+V4628,split-open,,khram-kese,khram-kese,khram-kisae,xramkese,split open,verb,making,compound,Tribal,everyday,{split}-{open},,,,,compound,,Built: split-open
+V4629,mince,,hik'ak-sukil-laka,hik'ak-sukil-laka,hikhann-rukil-laka,hikʔaksukilaka,"mince, chop fine",verb,food,compound,Classical,everyday,{small}-{strike}-{cut},,,,,compound,,Built: small-chop
+V4630,envelope,,vekwak-shalash,vekwak-shalash,vikwann-rhalash,vekwakʃalaʃ,envelope,noun,speech,compound,Standard,everyday,{letter}-{bag},,,,,compound,,Built: letter-bag
+V4631,lighter,,farsowash,farsowash,farrowash,farsowaʃ,"lighter, fire-maker",noun,fire,compound,Standard,everyday,{far}+{instrument},,,,,compound,,Built: fire tool
+V4632,paintbrush,,fotuh-fotuhsowash,fotuh-fotuhsowash,fotuh-fotuhrowash,fotəfotəsowaʃ,paintbrush,noun,making,compound,Classical,everyday,{paint}-{paint}+{instrument},,,,,compound,,Built: paint-brush
+V4633,thermometer,,peltakh-vetisowash,peltakh-vetisowash,piltakh-vitirowash,peltaxvetisowaʃ,thermometer,noun,discipline,compound,Standard,everyday,{heat}-{measure}+{instrument},,,,,compound,,Built: heat-measuring tool
+V4634,grate,,nuhlnikh-lozhak,nuhlnikh-lozhak,nuhlnikh-lozhann,nəlnixloʒak,grate (food),verb,food,compound,Classical,everyday,{rough}-{rub},,,,,compound,,Built: rough-rub
+V4635,massage,,taukesh-lozhak,taukesh-lozhak,taukaesh-lozhann,taukeʃloʒak,massage,verb,body,compound,Classical,everyday,{muscle}-{rub},,,,,compound,,Built: muscle-rub
+V4636,mop,,vrar-kizhnu,vrar-kizhnu,vrar-kizhnu,vrarkiʒnu,"mop, swab",verb,making,compound,Classical,everyday,{floor}-{wash},,,,,compound,,Built: floor-wash
+V4637,slap,,tatir-sukil,tatir-sukil,tatir-rukil,tatirsukil,slap,verb,conflict,compound,Tribal,everyday,{palm}-{strike},,,,,compound,,Built: palm-strike
+V4638,encircle,,takhar-koru-tor,takhar-koru-tor,takhar-koru-tor,taxarkorutor,"encircle, surround",verb,motion,compound,Classical,everyday,{round}-{line}-{tor},,,,,compound,,Built: make a circle
+V4639,pearl,,lokh-fasa-sheka,lokh-fasa-sheka,lokh-fasa-rheka,loxfasaʃeka,pearl,noun,nature,compound,Classical,everyday,{sea}-{shine}-{stone},,,,,compound,,Built: sea-jewel
+V4640,get-up,,vuk-skur,vuq-skur,vuqh-skur,vukskur,get up (from bed),verb,body,compound,Tribal,everyday,{bed}-{rise},,,,,compound,,Built: bed-rise
+V4641,dry-in-sun,,vran-kati-tor,vran-kati-tor,vran-kati-tor,vrankatitor,dry in the sun,verb,making,compound,Tribal,everyday,{sun}-{dry}-{tor},,,,,compound,,Built: sun-dry
+V4642,sheath,,karik-fukhin,karik-fukhin,karik-fukhin,karikfuxin,"sheath, scabbard",noun,conflict,compound,Classical,everyday,{blade}-{house},,,,,compound,,Built: blade-house
+V4643,turn-over,,kekeikh-e'os,kekeikh-e'os,kikakh-e'os,kekeixeʔos,turn over,verb,motion,compound,Tribal,everyday,{back}-{turn},,,,,compound,,Built: back-turn
+V4644,take-off,,uhf-eet'uk,uhf-eet'uk,uhf-eithuk,əfiːtʔuk,take off (clothes),verb,making,compound,Classical,everyday,{without}-{wear},,,,,compound,,Built: unwear
+V4645,patch,,kakhiv-teik-kam,kakhiv-teik-kam,kakhiv-tann-kam,kaxivteikam,patch (cloth),noun,making,compound,Classical,everyday,{hole}-{cloth}-{kam},,,,,compound,,Built: little hole-cloth
+V4646,lean,,peisat-pash,peisat-pash,pasat-pash,peisatpaʃ,lean (against),verb,motion,compound,Classical,everyday,{side}-{rest},,,,,compound,,Built: side-rest
+V4647,pack,,shalash-likok,shalash-lhikok,rhalash-llikoak,ʃalaʃlikok,"pack, put in a bag",verb,making,compound,Classical,everyday,{bag}-{put},,,,,compound,,Built: bag-put
+V4648,bellows,,far-funasowash,far-funasowash,far-funarowash,farfunasowaʃ,bellows,noun,fire,compound,Classical,everyday,{far}-{breath}+{instrument},,,,,compound,,Built: fire-breath tool
+V4649,polish,,fasat'au,fasat'au,fasathau,fasatʔau,polish,verb,making,compound,Classical,everyday,{shine}+{causative},,,,,compound,,Built: make shine
+V4650,dip,,ekas-tok-likok,ekas-tok-lhikok,ekas-tok-llikoak,ekastoklikok,"dip, immerse",verb,making,compound,Tribal,everyday,{water}-{in}-{put},,,,,compound,,Built: water-in-put
+V4651,garbage,,ainer-wul,ainer-wul,anaer-wul,ainerwul,"rubbish, garbage",noun,making,compound,Classical,everyday,{throw}-{thing},,,,,compound,,Built: throw-thing
+V4652,doll,,nol-banut,nol-banut,nol-mnanut,nolbanut,doll,noun,making,compound,Classical,everyday,{play}-{person},,,,,compound,,Built: play-person
+V4653,toy,,nol-wul,nol-wul,nol-wul,nolwul,toy,noun,making,compound,Classical,everyday,{play}-{thing},,,,,compound,,Built: play-thing
+V4654,defect,,pessal-khasni,pessal-khasni,pissal-khasni,pesːalxasni,"defect, flaw",noun,quality,compound,Classical,everyday,{mistake}-{part},,,,,compound,,Built: mistake-part
+V4655,cake,,sizha-varuk,sizha-varuk,rizha-varuk,siʒavaruk,cake,noun,food,compound,Classical,everyday,{sweet}-{bread},,,,,compound,,Built: sweet bread
+V4656,member,,nuk-veh,nuk-ve,nuk-vi,nukve,member (of a group),noun,rank,compound,Classical,everyday,{group}-{ve},,,,,compound,,Built: group-one
+V4657,revolution,,nakh-e'osuth,nakh-e'osuth,nakh-e'osuth,naxeʔosuθ,"revolution, overthrow",noun,conflict,compound,Classical,everyday,{order}-{turn}+{action},,,,,compound,,Built: order-turning
+V4658,tragedy,,kekal-took'wul,kekal-took'wul,kikal-tookhwul,kekaltuːkʔwul,tragedy,noun,speech,compound,Classical,formal,{grief}-{story},,,,,compound,,Built: grief-story
+V4659,academy-school,,sotteikpuhl,sotteikpuhl,rottannpuhl,sotːeikpəl,"university, academy of learning",noun,discipline,compound,Classical,formal,{knowledge}+{place-suf},,,,,compound,,Built: knowledge-place
+V4660,barrel,,shaka-feik-wante,shaka-feik-wante,rhaka-fann-wannae,ʃakafeikwante,barrel,noun,making,compound,Classical,everyday,{tree}-{bone}-{jar},,,,,compound,,Built: wood-jar
+V4661,pencil,,shlil-kati-pesa,shlil-kati-pesa,rhlil-kati-pisa,ʃlilkatipesa,"pencil, writing stick",noun,making,compound,Classical,everyday,{write}-{dry}-{branch},,,,,compound,,Built: write-stick
+V4662,toothbrush,,sanozh-fotuhsowash,sanozh-fotuhsowash,ranoazh-fotuhrowash,sanoʒfotəsowaʃ,toothbrush,noun,making,compound,Standard,everyday,{tooth}-{paint}+{instrument},,,,,compound,,Built: tooth-brush
+V4663,wheeled-chair,,takhar-kin'ei-spev,takhar-kin'ei-spev,takhar-kin'ei-spev,taxarkinʔeispev,wheelchair,noun,life,compound,Standard,everyday,{round}-{foot}-{chair},,,,,compound,,Built: wheel-chair
+V4664,globe,,spak-si'an,spak-si'an,spann-ri'an,spaksiʔan,globe (model of a world),noun,discipline,compound,Classical,everyday,{world}-{form},,,,,compound,,Built: world-form
+V4665,funnel,,ke'ik-khakik,qe'ik-khakik,qhe'ik-khakik,keʔixakik,funnel,noun,making,compound,Classical,everyday,{pour}-{path},,,,,compound,,Built: pour-path
+V4666,camera,,troos-si'an-sarsowash,troos-si'an-sarsowash,troos-ri'an-rarrowash,truːsiʔansarsowaʃ,"camera, image-recorder",noun,making,compound,Standard,everyday,{light}-{form}-{keep}+{instrument},,,,,compound,,Built: image-keeping tool
+V4667,card,,shlil-teik-vet'u,shlil-teik-vet'u,rhlil-tann-vithu,ʃlilteikvetʔu,card,noun,making,compound,Classical,everyday,{write}-{cloth}-{plate},,,,,compound,,Built: paper-plate
+V4668,curtain,,si'tik-teik,si'tik-teik,ri'tik-tann,siʔtikteik,curtain,noun,making,compound,Classical,everyday,{window}-{cloth},,,,,compound,,Built: window-cloth
+V4669,flag,,foisu-teik,foysu-teik,foysu-tann,foisuteik,"flag, banner",noun,rank,compound,Classical,everyday,{sign}-{cloth},,,,,compound,,Built: sign-cloth
+V4670,frame,,troos-si'an-tuvri,troos-si'an-tuvri,troos-ri'an-tuvri,truːsiʔantuvri,frame,noun,making,compound,Classical,everyday,{light}-{form}-{wall},,,,,compound,,Built: image-wall
+V4671,tray,,shele-vet'u,shele-vet'u,rhelae-vithu,ʃelevetʔu,tray,noun,food,compound,Classical,everyday,{carry}-{plate},,,,,compound,,Built: carry-plate
+V4672,whip,,sukil-kaliv,sukil-kaliv,rukil-kaliv,sukilkaliv,whip,noun,animal,compound,Classical,everyday,{strike}-{rope},,,,,compound,,Built: strike-rope
+V4673,ink,,shlil-ekas,shlil-ekas,rhlil-ekas,ʃlilekas,ink,noun,speech,compound,Classical,everyday,{write}-{water},,,,,compound,,Built: write-water
+V4674,fairy-tale,,tesaik-tulmee-took'wul,tesaik-tulmee-took'wul,tisaik-tulmee-tookhwul,tesaiktulmiːtuːkʔwul,"fairy tale, wonder tale",noun,speech,compound,Classical,everyday,{hide}+{participle-ik}-{power}-{story},,,,,compound,,Built: magic-story
+V4675,cradle,,kot'in-vuk,kot'in-vuq,kot'in-vuqh,kotʔinvuk,cradle,noun,kin,compound,Classical,everyday,{infant}-{bed},,,,,compound,,Built: infant-bed
+V4676,slab,,ekar-sheka,ekar-sheka,ekar-rheka,ekarʃeka,slab,noun,making,compound,Classical,everyday,{flat}-{stone},,,,,compound,,Built: flat stone
+V4677,slice,,nisikh-khasni,nisikh-khasni,nisikh-khasni,nisixːasni,slice,noun,food,compound,Classical,everyday,{thin}-{part},,,,,compound,,Built: thin part
+V4678,tube,,kakhivuk-kati-pesa,kakhivuk-kati-pesa,kakhivuk-kati-pisa,kaxivukatipesa,"tube, pipe",noun,making,compound,Classical,everyday,{hole}+{adjectival}-{dry}-{branch},,,,,compound,,Built: hollow stick
+V4679,ferry,,p'i-lish-feira,p'i-lhish-feira,fvi-llish-fara,pʔiliʃfeira,ferry,noun,motion,compound,Classical,everyday,{across}-{go}-{boat},,,,,compound,,Built: cross-boat
+V4680,vase,,simot-wante,simot-wante,rimoat-wannae,simotwante,vase,noun,making,compound,Classical,everyday,{flower}-{jar},,,,,compound,,Built: flower-jar
+V4681,cold-box,,feiri-shara,feiri-shara,fari-rhara,feiriʃara,"refrigerator, cold store",noun,food,compound,Standard,everyday,{cold}-{box},,,,,compound,,Built: cold-box
+V4682,microphone,,star-stil-kiresowash,star-stil-kiresowash,star-stil-kiraerowash,starstilkiresowaʃ,microphone,noun,speech,compound,Standard,everyday,{voice}-{chase}-{hold}+{instrument},,,,,compound,,Built: voice-catching tool
+V4683,balloon,,khin-funa-shalash,khin-funa-shalash,khin-funa-rhalash,xinfunaʃalaʃ,balloon,noun,making,compound,Standard,everyday,{sky}-{breath}-{bag},,,,,compound,,Built: air-bag
+V4684,rocket,,far-tiru,far-tiru,far-tiru,fartiru,rocket,noun,motion,compound,Standard,everyday,{far}-{arrow},,,,,compound,,Built: fire-arrow
+V4685,syringe,,tikku-kakhivuk-kati-pesa,tikku-kakhivuk-kati-pesa,tikku-kakhivuk-kati-pisa,tikːukaxivukatipesa,syringe,noun,life,compound,Standard,clinical,{pierce}-{hole}+{adjectival}-{dry}-{branch},,,,,compound,,Built: pierce-tube
+V4686,eating-house,,kul-fukhin,kulh-fukhin,kull-fukhin,kulfuxin,"restaurant, eating house",noun,food,compound,Standard,everyday,{food}-{house},,,,,compound,,Built: food-house
+V4687,industry,,cheilfer-hukhnuuth,cheilfer-hukhnuuth,chalfaer-hukhnuuth,tʃeilferhuxnuuθ,industry,noun,making,compound,Standard,everyday,{machine}-{work}+{action},,,,,compound,,Built: machine-work-n
+V4688,factory,,cheilferpuhl,cheilferpuhl,chalfaerpuhl,tʃeilferpəl,"factory, works",noun,making,compound,Standard,everyday,{machine}+{place-suf},,,,,compound,,Built: machine-place-suf
+V4689,cage,,zhikzhil-fukhin,zhikzhil-fukhin,zhikzhil-fukhin,ʒikʒilfuxin,cage,noun,animal,compound,Classical,everyday,{beast}-{house},,,,,compound,,Built: beast-house
+V4690,paw,,zhikzhil-poth,zhikzhil-poth,zhikzhil-poth,ʒikʒilpoθ,paw,noun,animal,compound,Tribal,everyday,{beast}-{hand},,,,,compound,,Built: beast-hand
+V4691,tusk,,silukh-sanozh,silukh-sanozh,rilukh-ranoazh,siluxsanoʒ,tusk,noun,animal,compound,Tribal,everyday,{long}-{tooth},,,,,compound,,Built: long tooth
+V4692,graze,,neshir-sokzha,neshir-sokzha,nishir-rokzha,neʃirsokʒa,graze,verb,animal,compound,Tribal,everyday,{grass}-{eat},,,,,compound,,Built: grass-eat
+V4693,ruminate,,kir-stush,qir-stush,qhir-stush,kirstuʃ,"chew the cud, ruminate",verb,animal,compound,Classical,everyday,{again}-{chew},,,,,compound,,Built: again-chew
+V4694,flock,,zhikzhilot,zhikzhilot,zhikzhilot,ʒikʒilot,"flock, herd of small beasts",noun,animal,compound,Classical,everyday,{beast}+{collective},,,,,compound,,Built: a body of beasts
+V4695,lair,,zhikzhil-kekit,zhikzhil-kekit,zhikzhil-kikit,ʒikʒilkekit,"lair, beast's den",noun,animal,compound,Tribal,everyday,{beast}-{den},,,,,compound,,Built: beast-den
+V4696,peck,,chil-teya-sukil,chil-teya-sukil,chil-tiya-rukil,tʃiltejasukil,peck,verb,animal,compound,Tribal,everyday,{bird}-{mouth}-{strike},,,,,compound,,Built: beak-strike
+V4697,growl,,nomran-kheel,nomran-kheel,nomran-kheel,nomranxiːl,growl,verb,animal,compound,Tribal,everyday,{throat}-{shout},,,,,compound,,Built: throat-shout
+V4698,pet,,shlel-zhikzhil,shlel-zhikzhil,rhlel-zhikzhil,ʃlelʒikʒil,"pet, kept beast",noun,animal,compound,Classical,everyday,{love}-{beast},,,,,compound,,Built: love-beast
+V4699,fawn,,k'i'kal-zhikzhil-kam,k'i'kal-zhikzhil-kam,khi'kal-zhikzhil-kam,kʔiʔkalʒikʒilkam,"fawn, young fleet beast",noun,animal,compound,Classical,everyday,{quick}-{beast}-{kam},,,,,compound,,Built: little fleet beast
+V4700,honeycomb,,thalkok-fukhin,thalhkok-fukhin,thallkoak-fukhin,θalkokfuxin,honeycomb,noun,animal,compound,Classical,everyday,{honey}-{house},,,,,compound,,Built: honey-house
+V4701,tadpole,,multa-paus-veh-kam,multa-paus-ve-kam,multa-paus-vi-kam,multapausvekam,tadpole,noun,animal,compound,Classical,everyday,{pool}-{sing}-{ve}-{kam},,,,,compound,,Built: little pool singer
+V4702,jelly-swimmer,,sela-vavkon,selha-vavkon,rilla-vavkoan,selavavkon,jellyfish (the Vulcan kind),noun,animal,compound,Classical,everyday,{soft}-{fish},,,,,compound,,Built: soft fish
+V4703,many-arm,,ok'-khefil,ok'-khefil,okh-khefil,okʔxefil,"many-arm: a soft sea beast, squid or octopus (the Vulcan kind)",noun,animal,compound,Classical,everyday,{many}-{arm},,,,,compound,,Built: many-arm
+V4704,eggshell,,yashshoot-sheka-var'e,yashshoot-sheka-var'e,yashshoaot-rheka-var'e,jaʃːuːtʃekavarʔe,eggshell,noun,animal,compound,Tribal,everyday,{egg}-{stone}-{skin},,,,,compound,,Built: egg-shell
+V4705,hornet,,t'omyan-kat'ak-tikku-suht,t'omyan-kat'ak-tikku-suht,thomyan-kathann-tikku-ruht,tʔomjankatʔaktikːusət,"hornet, large stinging insect",noun,animal,compound,Tribal,everyday,{big}-{venom}-{pierce}-{insect},,,,,compound,,Built: big stinging insect
+V4706,mantis,,yoten-suht,yoten-suht,yotaen-ruht,jotensət,"mantis, praying insect",noun,animal,compound,Classical,everyday,{pray}-{insect},,,,,compound,,Built: pray-insect
+V4707,bird-nest,,chil-afeikh,chil-afeikh,chil-afeikh,tʃilafeix,bird's nest,noun,animal,compound,Tribal,everyday,{bird}-{nest},,,,,compound,,Built: bird-nest
+V4708,roundworm,,pakit-luk,pakit-luk,pakit-luk,pakitluk,"roundworm, gut worm",noun,body,compound,Classical,clinical,{guts}-{worm},,,,,compound,,Built: gut-worm
+V4709,beast-dung,,zhikzhil-shaffal,zhikzhil-shaffal,zhikzhil-rhaffal,ʒikʒilʃafːal,dung of beasts,noun,animal,compound,Tribal,everyday,{beast}-{dung},,,,,compound,,Built: beast-dung
+V4710,beast-shed,,zhikzhil-fukhin-kam,zhikzhil-fukhin-kam,zhikzhil-fukhin-kam,ʒikʒilfuxinkam,"shed, stall (for beasts)",noun,animal,compound,Classical,everyday,{beast}-{house}-{kam},,,,,compound,,Built: little beast-house
+V4711,fold-pen,,soowish-tuk-zhikzhil-tuvri,soowish-tuk-zhikzhil-tuvri,roowish-tuk-zhikzhil-tuvri,suːwiʃtukʒikʒiltuvri,"sheepfold, pen for fleece beasts",noun,animal,compound,Tribal,everyday,{herd}-{hair}-{beast}-{wall},,,,,compound,,Built: fleece-beast wall
+V4712,cackle,,fukhin-chil-star,fukhin-chil-star,fukhin-chil-star,fuxintʃilstar,cackle,verb,animal,compound,Classical,everyday,{house}-{bird}-{voice},,,,,compound,,Built: yard-fowl-voice
+V4713,geld,,uhf-unak-tor,uhf-unak-tor,uhf-unann-tor,əfunaktor,"geld, castrate (a beast)",verb,animal,compound,Classical,everyday,{without}-{seed}-{tor},,,,,compound,,Built: make seedless
+V4714,gelding,,uhf-unak-torik-zhikzhil,uhf-unak-torik-zhikzhil,uhf-unann-torik-zhikzhil,əfunaktorikʒikʒil,"gelding, castrated beast",noun,animal,compound,Classical,everyday,{without}-{seed}-{tor}+{participle-ik}-{beast},,,,,compound,,Built: gelded beast
+V4715,spawn,,yashshoot-keika,yashshoot-keika,yashshoaot-kiika,jaʃːuːtkeika,spawn (of fish),verb,animal,compound,Tribal,everyday,{egg}-{scatter},,,,,compound,,Built: egg-scatter
+V4716,mussel,,sheka-var'e-vavkon,sheka-var'e-vavkon,rheka-var'e-vavkoan,ʃekavarʔevavkon,"mussel, clam, oyster",noun,animal,compound,Classical,everyday,{stone}-{skin}-{fish},,,,,compound,,Built: shell-fish
+V4717,taming,,fukhinuk-toruth,fukhinuk-toruth,fukhinuk-toruth,fuxinuktoruθ,taming,noun,animal,compound,Classical,everyday,{house}+{adjectival}-{tor}+{action},,,,,compound,,Built: a making tame
+V4718,pointed-eye,,uhf-wakik-hirlekuk,uhf-wakik-hirlekuk,uhf-wakik-hirlikuk,əfwakixirlekuk,squint-eyed,adjective,body,compound,Classical,everyday,{without}-{straight}-{eye}+{adjectival},,,,,compound,,Built: crooked-eye-adjectival
+V4719,hunchback,,kekeikh-tril-veh,kekeikh-tril-ve,kikakh-tril-vi,kekeixtrilve,hunchback,noun,body,compound,Tribal,everyday,{back}-{hill}-{ve},,,,,compound,,Built: hump-one
+V4720,appearance,,asashuth,asashuth,asashuth,asaʃuθ,"appearance, look",noun,perception,compound,Classical,everyday,{seem}+{action},,,,,compound,,Built: the seeming
+V4721,pimple,,var'e-tril-kam,var'e-tril-kam,var'e-tril-kam,varʔetrilkam,pimple,noun,body,compound,Classical,everyday,{skin}-{hill}-{kam},,,,,compound,,Built: little skin-hill
+V4722,toenail,,pot'a-vas,pot'a-vas,potha-vas,potʔavas,toenail,noun,body,compound,Tribal,everyday,{toe}-{nail},,,,,compound,,Built: toe-nail
+V4723,wart,,var'e-sheka,var'e-sheka,var'e-rheka,varʔeʃeka,wart,noun,body,compound,Tribal,everyday,{skin}-{stone},,,,,compound,,Built: skin-stone
+V4724,torso,,khonuk-kleif,khonuq-kleif,khonuqh-kleif,xonukleif,"torso, trunk of the body",noun,body,compound,Classical,everyday,{chest}-{belly},,,,,compound,,Built: chest-belly
+V4725,lap,,atool-fusha-khasni,atool-fusha-khasni,atoaol-fusha-khasni,atuːlfuʃaxasni,lap,noun,body,compound,Classical,everyday,{knee}-{high}-{part},,,,,compound,,Built: knee-top
+V4726,middle-finger,,ku'u-chesh,ku'u-chesh,ku'u-chesh,kuʔutʃeʃ,middle finger,noun,body,compound,Tribal,everyday,{middle}-{finger},,,,,compound,,Built: middle finger
+V4727,pant,,k'i'kal-shoonen,k'i'kal-shoonen,khi'kal-rhoonaen,kʔiʔkalʃuːnen,pant,verb,body,compound,Classical,everyday,{quick}-{breathe},,,,,compound,,Built: quick-breathe
+V4728,sleepy,,vorooruk,vorooruk,voroaoruk,voruːruk,sleepy,adjective,body,compound,Classical,everyday,{sleep}+{adjectival},,,,,compound,,Built: sleep-like
+V4729,headache,,pur-koli,pur-kohlhi,pur-kohlli,purkoli,headache,noun,body,compound,Tribal,everyday,{head}-{ache},,,,,compound,,Built: head-ache
+V4730,tickle,,satalt'au,satalt'au,ratalthau,sataltʔau,tickle,verb,body,compound,Tribal,everyday,{laugh}+{causative},,,,,compound,,Built: make laugh
+V4731,apply-ointment,,var'e-hershuhk-likok,var'e-hershuhk-lhikok,var'e-hirshuhk-llikoak,varʔeherʃəklikok,apply ointment,verb,life,compound,Classical,everyday,{skin}-{oil}-{put},,,,,compound,,Built: ointment-put
+V4732,instep,,kin'ei-kekeikh,kin'ei-kekeikh,kin'ei-kikakh,kinʔeikekeix,instep,noun,body,compound,Tribal,everyday,{foot}-{back},,,,,compound,,Built: foot-back
+V4733,eyeball,,hirlek-takhar-nol,hirlek-takhar-nol,hirlik-takhar-nol,hirlektaxarnol,eyeball,noun,body,compound,Classical,everyday,{eye}-{round}-{play},,,,,compound,,Built: eye-ball
+V4734,handspan,,poth-suruhol,poth-suruhol,poth-ruruhol,poθsuruhol,handspan,noun,number,compound,Classical,everyday,{hand}-{wide}+{abstract},,,,,compound,,Built: hand-width
+V4735,dentist,,sanozh-vo-veh,sanozh-vo-ve,ranoazh-vo-vi,sanoʒvove,dentist,noun,life,compound,Standard,everyday,{tooth}-{vo}-{ve},,,,,compound,,Built: tooth-healer
+V4736,earhole,,p'eren-kakhiv,p'eren-kakhiv,fveraen-kakhiv,pʔerenkaxiv,earhole,noun,body,compound,Tribal,everyday,{ear}-{hole},,,,,compound,,Built: ear-hole
+V4737,lower-lip,,vaf-srik,vaf-srik,vaf-hrik,vafsrik,lower lip,noun,body,compound,Tribal,everyday,{low}-{lip},,,,,compound,,Built: low lip
+V4738,upper-back,,kekak-kekeikh,keqak-kekeikh,kiqhann-kikakh,kekakekeix,upper back,noun,body,compound,Tribal,everyday,{shoulder}-{back},,,,,compound,,Built: shoulder-back
+V4739,diarrhea,,ekas-pakit-vral-toruth,ekas-pakit-vral-toruth,ekas-pakit-vral-toruth,ekaspakitvraltoruθ,diarrhoea,noun,life,compound,Classical,clinical,{water}-{guts}-{empty}-{tor}+{action},,,,,compound,,Built: water-bowel-movement
+V4740,ulcer,,kese-funi,kese-funi,kisae-funi,kesefuni,ulcer,noun,life,compound,Classical,clinical,{open}-{wound},,,,,compound,,Built: open wound
+V4741,stinger,,kat'ak-tikkusowash,kat'ak-tikkusowash,kathann-tikkurowash,katʔaktikːusowaʃ,stinger,noun,animal,compound,Classical,everyday,{venom}-{pierce}+{instrument},,,,,compound,,Built: stinging part
+V4742,fishbone,,vavkon-feik,vavkon-feik,vavkoan-fann,vavkonfeik,fishbone,noun,food,compound,Tribal,everyday,{fish}-{bone},,,,,compound,,Built: fish-bone
+V4743,breast-milk,,p'okak-beik,p'okak-beik,fvokann-mnann,pʔokakbeik,breast milk,noun,body,compound,Tribal,everyday,{breast}-{milk},,,,,compound,,Built: breast-milk
+V4744,shrink,,hik'ak-sak'ar,hik'ak-sak'ar,hikhann-rakhar,hikʔaksakʔar,shrink,verb,quality,compound,Classical,everyday,{small}-{become},,,,,compound,,Built: small-become
+V4745,storm-cloud,,takak-lenzhal,takak-lenzhalh,takann-linzhall,takaklenʒal,storm cloud,noun,sky,compound,Tribal,everyday,{storm}-{cloud},,,,,compound,,Built: storm-cloud
+V4746,spot,,troos-khasni-kam,troos-khasni-kam,troos-khasni-kam,truːsxasnikam,"spot, dot",noun,perception,compound,Classical,everyday,{light}-{part}-{kam},,,,,compound,,Built: little colour
+V4747,turbid,,vosaruk,vosaruk,vosaruk,vosaruk,"turbid, muddy",adjective,nature,compound,Classical,everyday,{mud}+{adjectival},,,,,compound,,Built: mud-like
+V4748,dilute,,ekas-moluk,ekas-moluk,ekas-moluk,ekasmoluk,dilute,verb,food,compound,Classical,everyday,{water}-{add},,,,,compound,,Built: water-add
+V4749,hew,,shaka-lakasowash-sukil,shaka-lakasowash-sukil,rhaka-lakarowash-rukil,ʃakalakasowaʃsukil,"hew, hack",verb,making,compound,Classical,everyday,{tree}-{cut}+{instrument}-{strike},,,,,compound,,Built: axe-strike
+V4750,mess,,uhf-nakh,uhf-nakh,uhf-nakh,əfnax,"mess, disorder",noun,quality,compound,Classical,everyday,{without}-{order},,,,,compound,,Built: without order
+V4751,clearing,,luhna-kesepuhl,lhuhna-kesepuhl,lluhna-kisaepuhl,lənakesepəl,"clearing, glade",noun,nature,compound,Classical,everyday,{forest}-{open}+{place-suf},,,,,compound,,Built: forest-open place
+V4752,bronze,,khrein-hurak,khrein-hurak,khran-hurann,xreinhurak,bronze,noun,making,compound,Classical,everyday,{copper}-{mix},,,,,compound,,Built: copper-mix
+V4753,flash,,k'i'kal-fasa,k'i'kal-fasa,khi'kal-fasa,kʔiʔkalfasa,"flash, flare",verb,sky,compound,Classical,everyday,{quick}-{shine},,,,,compound,,Built: quick-shine
+V4754,elevation,,fusha-khriv,fusha-khriv,fusha-khriv,fuʃaxriv,"elevation, rise of ground",noun,nature,compound,Classical,everyday,{high}-{ground},,,,,compound,,Built: high ground
+V4755,moorland,,tril-taukek,tril-taukek,tril-taukik,triltaukek,"upland moor, heath",noun,nature,compound,Classical,everyday,{hill}-{desert},,,,,compound,,Built: hill-desert
+V4756,boulder,,t'omyan-sheka,t'omyan-sheka,thomyan-rheka,tʔomjanʃeka,boulder,noun,nature,compound,Tribal,everyday,{big}-{stone},,,,,compound,,Built: big stone
+V4757,diamond,,pluk-fasa-sheka,pluk-fasa-sheka,pluk-fasa-rheka,plukfasaʃeka,diamond,noun,making,compound,Classical,everyday,{hard}-{shine}-{stone},,,,,compound,,Built: hard jewel
+V4758,breeze,,nusa-kam,nusa-kam,nusa-kam,nusakam,breeze,noun,sky,compound,Classical,everyday,{wind}-{kam},,,,,compound,,Built: little wind
+V4759,slime,,kles-vosar,kles-vosar,kles-vosar,klesvosar,slime,noun,nature,compound,Tribal,everyday,{wet}-{mud},,,,,compound,,Built: wet mud
+V4760,mountainous,,heyauk,heyauk,hiyauk,hejauk,mountainous,adjective,nature,compound,Classical,everyday,{heya}+{adjectival},,,,,compound,,Built: mountain-ful
+V4761,thundery,,khin-staruk,khin-staruk,khin-staruk,xinstaruk,thundery,adjective,sky,compound,Classical,everyday,{sky}-{voice}+{adjectival},,,,,compound,,Built: thunder-ful
+V4762,muggy,,sinish-ekasuk,sinish-ekasuk,rinish-ekasuk,siniʃekasuk,"muggy, close",adjective,sky,compound,Classical,everyday,{hot}-{water}+{adjectival},,,,,compound,,Built: hot-humid
+V4763,period,,pon-khasni,pon-khasni,pon-khasni,ponxasni,"period, span of time",noun,time,compound,Classical,everyday,{pon}-{part},,,,,compound,,Built: pon-part
+V4764,last-year,,pu-ka'ke,pu-ka'ke,pu-ka'ke,pukaʔke,last year,adverb,time,compound,Classical,everyday,{before}-{year},,,,,compound,,Built: before year
+V4765,next-year,,nu-ka'ke,nu-ka'ke,nu-ka'ke,nukaʔke,next year,adverb,time,compound,Classical,everyday,{after}-{year},,,,,compound,,Built: after year
+V4766,last-month,,pu-hafei,pu-hafei,pu-hafei,puhafei,last month,adverb,time,compound,Classical,everyday,{before}-{month},,,,,compound,,Built: before month
+V4767,next-month,,nu-hafei,nu-hafei,nu-hafei,nuhafei,next month,adverb,time,compound,Classical,everyday,{after}-{month},,,,,compound,,Built: after month
+V4768,afterwards,,nu-tir,nu-tir,nu-tir,nutir,"afterwards, later",adverb,time,compound,Classical,everyday,{after}-{now},,,,,compound,,Built: after-now
+V4769,former,,puuk,puuk,puuk,puuk,"former, earlier",adjective,time,compound,Classical,everyday,{before}+{adjectival},,,,,compound,,Built: before-like
+V4770,idle,,uhf-hukhnuuth,uhf-hukhnuuth,uhf-hukhnuuth,əfhuxnuuθ,"idle, unoccupied",adjective,time,compound,Classical,everyday,{without}-{work}+{action},,,,,compound,,Built: without work
+V4771,wristwatch,,pasas-varensowash,pasas-varensowash,pasas-varaenrowash,pasasvarensowaʃ,wristwatch,noun,time,compound,Standard,everyday,{wrist}-{hour}+{instrument},,,,,compound,,Built: wrist-clock
+V4772,dress-up,,hanyeir-sekau,hanyeir-sekau,hanyar-rikau,hanjeirsekau,dress up,verb,making,compound,Classical,everyday,{beautiful}-{dress},,,,,compound,,Built: beautiful-dress
+V4773,loincloth,,vaf-kekeikh-teik,vaf-kekeikh-teik,vaf-kikakh-tann,vafkekeixteik,loincloth,noun,making,compound,Classical,everyday,{low}-{back}-{cloth},,,,,compound,,Built: loin-cloth
+V4774,adorned,,hanyeir-torik,hanyeir-torik,hanyar-torik,hanjeirtorik,adorned,adjective,making,compound,Classical,everyday,{beautiful}-{tor}+{participle-ik},,,,,compound,,Built: decorated
+V4775,sun-lenses,,vran-troos-komen,vran-troos-komen,vran-troos-komaen,vrantruːskomen,"sunglasses, sun-lenses",noun,making,compound,Standard,everyday,{sun}-{light}-{glass},,,,,compound,,Built: sun-lens
+V4776,shower,,maulal-kizhnu,maulal-kizhnu,maulal-kizhnu,maulalkiʒnu,"shower, bathe under water",verb,making,compound,Standard,everyday,{rain}-{wash},,,,,compound,,Built: rain-wash
+V4777,vest,,uhf-kur-khonuk-teik,uhf-kur-khonuq-teik,uhf-kur-khonuqh-tann,əfkurxonukteik,"vest, sleeveless tunic",noun,making,compound,Classical,everyday,{without}-{sleeve}-{chest}-{cloth},,,,,compound,,Built: sleeveless shirt
+V4778,raincoat,,maulal-stes,maulal-stes,maulal-stes,maulalstes,raincoat,noun,making,compound,Standard,everyday,{rain}-{cloak},,,,,compound,,Built: rain-cloak
+V4779,thimble,,chesh-pur-k'ul,chesh-pur-k'ul,chesh-pur-khul,tʃeʃpurkʔul,thimble,noun,making,compound,Classical,everyday,{finger}-{head}-{cover},,,,,compound,,Built: finger-hat
+V4780,infant-sling,,kot'in-shalash,kot'in-shalash,kot'in-rhalash,kotʔinʃalaʃ,baby sling,noun,kin,compound,Classical,everyday,{infant}-{bag},,,,,compound,,Built: infant-bag
+V4781,high-ranking,,fusha-fevuk,fusha-fevuk,fusha-fivuk,fuʃafevuk,high-ranking,adjective,rank,compound,Classical,formal,{high}-{rank}+{adjectival},,,,,compound,,Built: high-ranked
+V4782,butcher,,tivto-veh,tivto-ve,tivtoa-vi,tivtove,butcher (a Human trade; Vulcans eat no meat),noun,food,compound,Standard,everyday,{meat}-{ve},,,,,compound,,Built: meat-one
+V4783,slander,,seli-kauk,seli-kauk,rili-kauk,selikauk,slander,verb,speech,compound,Classical,everyday,{false}-{tell},,,,,compound,,Built: false-tell
+V4784,medal,,sotmal-vakik,sotmal-vakiq,rotmal-vakiqh,sotmalvakik,"medal, mark of honour",noun,rank,compound,Classical,formal,{honor}-{metal},,,,,compound,,Built: honour-metal
+V4785,hero,,sotmal-veh,sotmal-ve,rotmal-vi,sotmalve,hero,noun,rank,compound,Classical,everyday,{honor}-{ve},,,,,compound,,Built: honor-ve
+V4786,dense,,ok'-t'ookuk,ok'-t'ookuk,okh-thookuk,okʔtʔuːkuk,dense,adjective,quality,compound,Classical,everyday,{many}-{close}+{adjectival},,,,,compound,,Built: many-close
+V4787,horizontal,,khrivuk,khrivuk,khrivuk,xrivuk,horizontal,adjective,quality,compound,Classical,everyday,{ground}+{adjectival},,,,,compound,,Built: ground-like
+V4788,angular,,yifeuk,yifeuk,yifaeuk,jifeuk,"angular, square-formed",adjective,quality,compound,Classical,everyday,{corner}+{adjectival},,,,,compound,,Built: corner-ful
+V4789,fringe,,teik-shuk',teik-shuk',tann-rhukh,teikʃukʔ,"fringe, border of cloth",noun,making,compound,Classical,everyday,{cloth}-{edge},,,,,compound,,Built: cloth-edge
+V4790,slanted,,tril-peisatuk,tril-peisatuk,tril-pasatuk,trilpeisatuk,"slanted, sloping",adjective,quality,compound,Classical,everyday,{hill}-{side}+{adjectival},,,,,compound,,Built: slope-like
+V4791,support,,kire-sat'ik-shaka,kire-sat'iq-shaka,kirae-rathiqh-rhaka,kiresatʔikʃaka,"support, prop",noun,making,compound,Classical,everyday,{hold}-{stand}-{tree},,,,,compound,,Built: hold-post
+V4792,pass-by,,peisat-lish,peisat-lhish,pasat-llish,peisatliʃ,pass by,verb,motion,compound,Classical,everyday,{side}-{go},,,,,compound,,Built: side-go
+V4793,strew,,khriv-keika,khriv-keika,khriv-kiika,xrivkeika,strew,verb,making,compound,Tribal,everyday,{ground}-{scatter},,,,,compound,,Built: ground-scatter
+V4794,sway,,yeikuf-daul,yeikuf-daul,yakuf-naul,jeikufdaul,sway,verb,motion,compound,Tribal,everyday,{slow}-{shake},,,,,compound,,Built: slow-shake
+V4795,abandon,,tuttuik-tor,tuttuik-tor,tuttuik-tor,tutːuiktor,abandon,verb,bond,compound,Classical,everyday,{renounce}+{participle-ik}-{tor},,,,,compound,,"Built: make abandoned, from tuttuik"
+V4796,motionless,,uhf-lishuth,uhf-lhishuth,uhf-llishuth,əfliʃuθ,motionless,adjective,motion,compound,Classical,everyday,{without}-{go}+{action},,,,,compound,,Built: without movement
+V4797,overcome,,po-lish,po-lhish,po-llish,poliʃ,"overcome, surpass",verb,conflict,compound,Classical,everyday,{above}-{go},,,,,compound,,Built: above-go
+V4798,spill,,uhf-soshuk-ke'ik,uhf-soshuk-qe'ik,uhf-roshuk-qhe'ik,əfsoʃukeʔik,spill,verb,making,compound,Classical,everyday,{without}-{intend}-{pour},,,,,compound,,Built: unintended pour
+V4799,skate,,inul-sunol-kener,inul-sunolh-kener,inul-runoall-kinaer,inulsunolkener,skate (on ice),verb,motion,compound,Classical,everyday,{ice}-{smooth}-{fall},,,,,compound,,Built: ice-slip
+V4800,impel,,vurikt'au,vurikt'au,vurikthau,vuriktʔau,"impel, drive on",verb,motion,compound,Classical,everyday,{push}+{causative},,,,,compound,,Built: make push
+V4801,twisted,,shanu-e'osik,shanu-e'osik,rhanu-e'osik,ʃanueʔosik,twisted,adjective,quality,compound,Tribal,everyday,{squeeze}-{turn}+{participle-ik},,,,,compound,,Built: twisted
+V4802,doorsill,,lee'il-kin'ei,lee'il-kin'ei,lie'il-kin'ei,liːʔilkinʔei,doorsill,noun,making,compound,Classical,everyday,{door}-{foot},,,,,compound,,Built: door-foot
+V4803,pyramid,,kiruk-thakik,kiruk-thakik,kiruk-thakik,kirukθakik,pyramid,noun,making,compound,Classical,everyday,{point}-{tower},,,,,compound,,Built: point-tower
+V4804,underfloor,,fukhin-ur,fukhin-ur,fukhin-ur,fuxinur,space under the house,noun,making,compound,Classical,everyday,{house}-{under},,,,,compound,,Built: house-under
+V4805,writing-board,,shlil-ekar-shaka-feik,shlil-ekar-shaka-feik,rhlil-ekar-rhaka-fann,ʃlilekarʃakafeik,"blackboard, writing board",noun,discipline,compound,Classical,everyday,{write}-{flat}-{tree}-{bone},,,,,compound,,Built: write-board
+V4806,couch,,sela-silukh-spev,selha-silukh-spev,rilla-rilukh-spev,selasiluxspev,"couch, sofa",noun,making,compound,Classical,everyday,{soft}-{long}-{chair},,,,,compound,,Built: soft bench
+V4807,wardrobe,,talmil-shara,talmil-shara,talmil-rhara,talmilʃara,wardrobe,noun,making,compound,Classical,everyday,{robe}-{box},,,,,compound,,Built: robe-box
+V4808,food-rack,,kul-srak,kulh-srak,kull-hrann,kulsrak,rack for storing food,noun,food,compound,Classical,everyday,{food}-{shelf},,,,,compound,,Built: food-shelf
+V4809,ritual-ground,,utpuhl,utpuhl,utpuhl,utpəl,ritual ground,noun,ritual,compound,Classical,formal,{ut}+{place-suf},,,,,compound,,Built: rite-place
+V4810,porch,,lee'il-kesh,lee'il-kesh,lie'il-kish,liːʔilkeʃ,"porch, shaded entry",noun,making,compound,Classical,everyday,{door}-{shade},,,,,compound,,Built: door-shade
+V4811,indoors,,fukhin-tok,fukhin-tok,fukhin-tok,fuxintok,"indoors, inside a house",adverb,place,compound,Classical,everyday,{house}-{in},,,,,compound,,Built: house-in
+V4812,rocking-chair,,yeikuf-daul-spev,yeikuf-daul-spev,yakuf-naul-spev,jeikufdaulspev,rocking chair,noun,making,compound,Standard,everyday,{slow}-{shake}-{chair},,,,,compound,,Built: sway-chair
+V4813,light-globe,,troos-yashshoot,troos-yashshoot,troos-yashshoaot,truːsjaʃːuːt,"lightbulb, light globe",noun,making,compound,Standard,everyday,{light}-{egg},,,,,compound,,Built: light-egg
+V4814,doorknob,,lee'il-poth-kiresowash,lee'il-poth-kiresowash,lie'il-poth-kiraerowash,liːʔilpoθkiresowaʃ,"doorknob, door handle",noun,making,compound,Classical,everyday,{door}-{hand}-{hold}+{instrument},,,,,compound,,Built: door-handle
+V4815,dwelling-room,,shal-luhse,shalh-lhuhse,rhall-lluhsae,ʃaləse,"apartment, dwelling",noun,place,compound,Standard,everyday,{live}-{room},,,,,compound,,Built: live-room
+V4816,harrow,,kaleit-heik-t'omyan,kalheit-heik-t'omyan,kalleit-hann-thomyan,kaleiθeiktʔomjan,harrow,noun,plant,compound,Classical,everyday,{soil}-{comb}-{big},,,,,compound,,Built: big soil-comb
+V4817,crops,,seevikot,seevikot,rievikot,siːvikot,"crops, what is grown",noun,plant,compound,Classical,everyday,{grow}+{participle-ik}+{collective},,,,,compound,,Built: a body of grown things
+V4818,burn-land,,khriv-k'i'o,khriv-k'i'o,khriv-khi'o,xrivkʔiʔo,burn land (for planting),verb,plant,compound,Tribal,everyday,{ground}-{burn},,,,,compound,,Built: ground-burn
+V4819,floral,,simotuk,simotuk,rimoatuk,simotuk,floral,adjective,plant,compound,Classical,everyday,{flower}+{adjectival},,,,,compound,,Built: flower-like
+V4820,inner-bark,,tok-samuh,tok-samuh,tok-ramuh,toksamə,inner bark,noun,plant,compound,Tribal,everyday,{in}-{bark},,,,,compound,,Built: inner bark
+V4821,satiated,,kleif-tafil,kleif-tafil,kleif-tafil,kleiftafil,"satiated, full",adjective,food,compound,Tribal,everyday,{belly}-{full},,,,,compound,,Built: belly-full
+V4822,cleaver,,t'omyan-shekum,t'omyan-shekum,thomyan-rhekum,tʔomjanʃekum,cleaver,noun,food,compound,Classical,everyday,{big}-{knife},,,,,compound,,Built: big knife
+V4823,rolling-pin,,khokhuk-varuk-bifsowash,khokhuk-varuk-bifsowash,khokhuk-varuk-mnifrowash,xoxukvarukbifsowaʃ,rolling pin,noun,food,compound,Classical,everyday,{raw}-{bread}-{roll}+{instrument},,,,,compound,,Built: dough-rolling tool
+V4824,salad,,khokhuk-neyakhot,khokhuk-neyakhot,khokhuk-niyakhot,xoxuknejaxot,"salad, raw leaves",noun,food,compound,Classical,everyday,{raw}-{leaf}+{collective},,,,,compound,,Built: a body of raw leaves
+V4825,astringent,,kati-t'eikuk,kati-t'eikuk,kati-thannuk,katitʔeikuk,astringent,adjective,food,compound,Classical,everyday,{dry}-{taste}+{adjectival},,,,,compound,,Built: dry-tasting
+V4826,bullet,,vakik-tiru,vakiq-tiru,vakiqh-tiru,vakiktiru,"bullet, shot",noun,conflict,compound,Standard,everyday,{metal}-{arrow},,,,,compound,,Built: metal-arrow
+V4827,blowgun,,funa-tirusowash,funa-tirusowash,funa-tirurowash,funatirusowaʃ,blowgun,noun,conflict,compound,Classical,everyday,{breath}-{arrow}+{instrument},,,,,compound,,Built: breath-arrow tool
+V4828,spear-thrower,,dak-ainersowash,daq-ainersowash,naqh-anaerrowash,dakainersowaʃ,spear-thrower,noun,conflict,compound,Classical,everyday,{spear}-{throw}+{instrument},,,,,compound,,Built: spear-throwing tool
+V4829,waste,,uhf-t'ilo-shaul,uhf-t'ilho-shaul,uhf-thilloa-rhaul,əftʔiloʃaul,"waste, squander",verb,bond,compound,Classical,everyday,{without}-{use}-{lose},,,,,compound,,Built: useless-lose
+V4830,numb-v,,uhf-nal-sak'ar,uhf-nal-sak'ar,uhf-nal-rakhar,əfnalsakʔar,become numb,verb,body,compound,Classical,everyday,{without}-{feel}-{become},,,,,compound,,Built: numb-become
+V4831,tone,,sefik-soomus,sefik-soomus,rifik-roomus,sefiksuːmus,"tone, musical note",noun,speech,compound,Classical,everyday,{song}-{sound},,,,,compound,,Built: song-sound
+V4832,light-blue,,vit-zhokouk,vit-zhokouk,vit-zhokoauk,vitʒokouk,light blue,adjective,perception,compound,Classical,everyday,{white}-{void}+{adjectival},,,,,compound,,Built: white-blue
+V4833,dark-green,,sotit-plakuk,sotit-plakuk,rotit-plannuk,sotitplakuk,dark green,adjective,perception,compound,Classical,everyday,{dark}-{plak}+{adjectival},,,,,compound,,Built: dark green
+V4834,inclination,,kekru-khakik,kekru-khakik,kikru-khakik,kekruxakik,"inclination, bent of mind",noun,mind,compound,Classical,everyday,{heart}-{path},,,,,compound,,Built: heart-path
+V4835,amazing,,ak'wikmanuk,ak'wikmanuk,akhwikmanuk,akʔwikmanuk,"amazing, astonishing",adjective,emotion,compound,Classical,everyday,{surprise}+{adjectival},,,,,compound,,Built: surprise-ful
+V4836,splendor,,fasahol,fasahol,fasahol,fasahol,"splendour, magnificence",noun,quality,compound,Classical,formal,{shine}+{abstract},,,,,compound,,Built: shine-ness
+V4837,obedient,,taviik,taviik,taviik,taviik,obedient,adjective,emotion,compound,Standard,everyday,{obey}+{participle-ik},,,,,compound,,Built: obeying
+V4838,tense,,seekauvik-kekruuk,seeqauvik-kekruuk,rieqhauvik-kikruuk,siːkauvikekruuk,"tense, strained",adjective,emotion,compound,Classical,everyday,{pull}+{participle-ik}-{heart}+{adjectival},,,,,compound,,Built: tight-hearted
+V4839,chapter,,t'ehen-khasni,t'ehen-khasni,thehaen-khasni,tʔehenxasni,chapter,noun,speech,compound,Classical,everyday,{scroll}-{part},,,,,compound,,Built: scroll-part
+V4840,lute,,kaliv-kam-sefiksowash,kaliv-kam-sefiksowash,kaliv-kam-rifikrowash,kalivkamsefiksowaʃ,"lute, stringed instrument",noun,speech,compound,Classical,everyday,{rope}-{kam}-{song}+{instrument},,,,,compound,,Built: string-song tool
+V4841,come-here,,tan-sarlah,tan-sarla,tan-rarla,tansarla,come here!,interjection,speech,compound,Classical,everyday,{here}-{come},,,,,compound,,Built: here-come
+V4842,miracle,,suhk-kthiauk-wul,suhk-kthiauk-wul,ruhk-kthiauk-wul,səkθiaukwul,miracle,noun,ritual,compound,Unified,everyday,{not}-{kthia}+{adjectival}-{thing},,,,,compound,,Built: illogical-thing
+V4843,cathedral,,t'omyan-keiwapuhl,t'omyan-keiwapuhl,thomyan-kiiwapuhl,tʔomjankeiwapəl,great temple,noun,ritual,compound,Classical,formal,{big}-{deity}+{place-suf},,,,,compound,,Built: big temple
+V4844,gradually,,yeikuf-yeikuf,yeikuf-yeikuf,yakuf-yakuf,jeikufjeikuf,"gradually, step by step",adverb,time,compound,Classical,everyday,{slow}-{slow},,,,,compound,,"Built: slow-slow: doubling, as tir-tir"
+V4845,in-vain,,uhf-yeev,uhf-yeev,uhf-yiev,əfjiːv,in vain,adverb,quality,compound,Classical,everyday,{without}-{gain},,,,,compound,,Built: without gain
+V4846,profligate,,uhf-t'ilo-shaulik,uhf-t'ilho-shaulik,uhf-thilloa-rhaulik,əftʔiloʃaulik,"profligate, wasteful",adjective,bond,compound,Classical,everyday,{without}-{use}-{lose}+{participle-ik},,,,,compound,,Built: wasting
+V4847,affair,,hukhnuuth-wul,hukhnuuth-wul,hukhnuuth-wul,huxnuuθwul,"affair, matter",noun,bond,compound,Classical,everyday,{work}+{action}-{thing},,,,,compound,,Built: work-thing
+V4848,merchandise,,fezha-vrek-wulot,fezha-vrek-wulot,fizha-vrik-wulot,feʒavrekwulot,"merchandise, goods",noun,bond,compound,Classical,everyday,{price}-{give}-{thing}+{collective},,,,,compound,,Built: a body of things to sell
+V4849,throw-away,,torrir-ainer,torrir-ainer,torrir-anaer,torːirainer,throw away,verb,making,compound,Classical,everyday,{distant}-{throw},,,,,compound,,Built: far-throw
+V4850,reward,,ukhiv-sor,ukhiv-sor,ukhiv-ror,uxivsor,reward,noun,bond,compound,Classical,everyday,{good}-{wage},,,,,compound,,Built: good-wage
+V4851,main,,vauksakh-khasniuk,vauksakh-khasniuk,vaukrakh-khasniuk,vauksaxːasniuk,"main, principal",adjective,quality,compound,Classical,everyday,{one}+{ordinal}-{part}+{adjectival},,,,,compound,,Built: first-part
+V4852,result-in,,nawak-kuka,nawak-kuka,nawann-kuka,nawakuka,"result in, lead to",verb,mind,compound,Classical,everyday,{end}-{lead},,,,,compound,,Built: end-lead
+V4853,abuse,,wonul-t'ilo,wonul-t'ilho,wonul-thilloa,wonultʔilo,"abuse, mistreat",verb,law,compound,Classical,everyday,{bad}-{use},,,,,compound,,Built: bad-use
+V4854,runner,,keek-veh,keek-ve,kiik-vi,kiːkve,runner,noun,kin,compound,Classical,everyday,{run}-{ve},,,,,compound,,"Built: run-one, the regular agent noun"
+V4855,carrier,,shele-veh,shele-ve,rhelae-vi,ʃeleve,"porter, carrier",noun,kin,compound,Classical,everyday,{carry}-{ve},,,,,compound,,"Built: carry-one, the regular agent noun"
+V4856,searcher,,atik-veh,atik-ve,atik-vi,atikve,"searcher, seeker",noun,kin,compound,Classical,everyday,{search}-{ve},,,,,compound,,"Built: search-one, the regular agent noun"
+V4857,predictor,,pu-pokok-veh,pu-pokok-ve,pu-pokoak-vi,pupokokve,"forecaster, one who predicts",noun,kin,compound,Classical,everyday,{before}-{say}-{ve},,,,,compound,,"Built: predict-one, the regular agent noun"
+V4858,arranger,,nakh-tor-veh,nakh-tor-ve,nakh-tor-vi,naxtorve,arranger,noun,kin,compound,Classical,everyday,{order}-{tor}-{ve},,,,,compound,,"Built: arrange-one, the regular agent noun"
+V4859,verifier,,patu-tor-veh,patu-tor-ve,patu-tor-vi,patutorve,"verifier, checker",noun,kin,compound,Classical,everyday,{true}-{tor}-{ve},,,,,compound,,"Built: verify-one, the regular agent noun"
+V4860,elector,,vethi-num-veh,vethi-num-ve,vithi-num-vi,veθinumve,"elector, voter",noun,kin,compound,Classical,everyday,{vote}-{choose}-{ve},,,,,compound,,"Built: elect-one, the regular agent noun"
+V4861,invader,,tok-srav-veh,tok-srav-ve,tok-hrav-vi,toksrave,invader,noun,kin,compound,Classical,everyday,{in}-{attack}-{ve},,,,,compound,,"Built: invade-one, the regular agent noun"
+V4862,unifier,,kau-tor-veh,kau-tor-ve,kau-tor-vi,kautorve,unifier,noun,kin,compound,Classical,everyday,{kau}-{tor}-{ve},,,,,compound,,"Built: unite-one, the regular agent noun"
+V4863,reconciler,,kir-kau-veh,qir-kau-ve,qhir-kau-vi,kirkauve,reconciler,noun,kin,compound,Classical,everyday,{again}-{kau}-{ve},,,,,compound,,"Built: reconcile-one, the regular agent noun"
+V4864,dresser,,sekau-veh,sekau-ve,rikau-vi,sekauve,"dresser (of others), attendant",noun,kin,compound,Classical,everyday,{dress}-{ve},,,,,compound,,"Built: dress-one, the regular agent noun"
+V4865,adopter,,sirna-tor-veh,sirna-tor-ve,rirna-tor-vi,sirnatorve,"adoptive parent, adopter",noun,kin,compound,Classical,everyday,{ward}-{tor}-{ve},,,,,compound,,"Built: adopt-one, the regular agent noun"
+V4866,burier,,k'ookin-veh,k'ookin-ve,khookin-vi,kʔuːkinve,"gravedigger, burier",noun,kin,compound,Classical,everyday,{bury}-{ve},,,,,compound,,"Built: bury-one, the regular agent noun"
+V4867,pursuer,,stil-veh,stil-ve,stil-vi,stilve,pursuer,noun,kin,compound,Classical,everyday,{chase}-{ve},,,,,compound,,"Built: chase-one, the regular agent noun"
+V4868,teaser,,fukfa-veh,fukfa-ve,fukfa-vi,fukfave,teaser,noun,kin,compound,Classical,everyday,{tease}-{ve},,,,,compound,,"Built: tease-one, the regular agent noun"
+V4869,tempter,,lu'or-veh,lu'or-ve,lu'or-vi,luʔorve,tempter,noun,kin,compound,Classical,everyday,{tempt}-{ve},,,,,compound,,"Built: tempt-one, the regular agent noun"
+V4870,seducer,,lu'or-kuka-veh,lu'or-kuka-ve,lu'or-kuka-vi,luʔorkukave,seducer,noun,kin,compound,Classical,everyday,{tempt}-{lead}-{ve},,,,,compound,,"Built: seduce-one, the regular agent noun"
+V4871,sparring-partner,,poth-kau-veh,poth-kau-ve,poth-kau-vi,poθkauve,sparring partner,noun,kin,compound,Classical,everyday,{hand}-{kau}-{ve},,,,,compound,,"Built: spar-one, the regular agent noun"
+V4872,employer,,sor-vrek-veh,sor-vrek-ve,ror-vrik-vi,sorvrekve,employer,noun,kin,compound,Classical,everyday,{wage}-{give}-{ve},,,,,compound,,"Built: hire-one, the regular agent noun"
+V4873,thresher,,shak-sukil-veh,shak-sukil-ve,rhann-rukil-vi,ʃaksukilve,thresher,noun,kin,compound,Classical,everyday,{grain}-{strike}-{ve},,,,,compound,,"Built: thresh-one, the regular agent noun"
+V4874,plunderer,,kutli-srur-veh,kutli-srur-ve,kutli-hrur-vi,kutlisrurve,plunderer,noun,kin,compound,Classical,everyday,{war}-{take}-{ve},,,,,compound,,"Built: plunder-one, the regular agent noun"
+V4875,oppressor,,ur-kire-veh,ur-kire-ve,ur-kirae-vi,urkireve,oppressor,noun,kin,compound,Classical,everyday,{under}-{hold}-{ve},,,,,compound,,"Built: oppress-one, the regular agent noun"
+V4876,torturer,,kisuhkt'au-veh,kisuhkt'au-ve,kisuhkthau-vi,kisəktʔauve,torturer,noun,kin,compound,Classical,everyday,{pain}+{causative}-{ve},,,,,compound,,"Built: torture-one, the regular agent noun"
+V4877,courier,,shele-vrek-veh,shele-vrek-ve,rhelae-vrik-vi,ʃelevrekve,"courier, deliverer",noun,kin,compound,Classical,everyday,{carry}-{give}-{ve},,,,,compound,,"Built: deliver-one, the regular agent noun"
+V4878,slanderer,,seli-kauk-veh,seli-kauk-ve,rili-kauk-vi,selikaukve,slanderer,noun,kin,compound,Classical,everyday,{false}-{tell}-{ve},,,,,compound,,"Built: slander-one, the regular agent noun"
+V4879,mourner,,pelsa-veh,pelsa-ve,pilsa-vi,pelsave,mourner,noun,kin,compound,Classical,everyday,{mourn}-{ve},,,,,compound,,"Built: mourn-one, the regular agent noun"
+V4880,taunter,,ikik-veh,ikik-ve,ikik-vi,ikikve,taunter,noun,kin,compound,Classical,everyday,{taunt}-{ve},,,,,compound,,"Built: taunt-one, the regular agent noun"
+V4881,forgiver,,ral-veh,ral-ve,ral-vi,ralve,forgiver,noun,kin,compound,Classical,everyday,{forgive}-{ve},,,,,compound,,"Built: forgive-one, the regular agent noun"
+V4882,poisoner,,kat'ak-tor-veh,kat'ak-tor-ve,kathann-tor-vi,katʔaktorve,poisoner,noun,kin,compound,Classical,everyday,{venom}-{tor}-{ve},,,,,compound,,"Built: poison-one, the regular agent noun"
+V4883,bettor,,vukol-vrek-veh,vukol-vrek-ve,vukoal-vrik-vi,vukolvrekve,"bettor, one who wagers",noun,kin,compound,Classical,everyday,{chance}-{give}-{ve},,,,,compound,,"Built: wager-one, the regular agent noun"
+V4884,irrigator,,ekas-kuka-veh,ekas-kuka-ve,ekas-kuka-vi,ekaskukave,irrigator,noun,kin,compound,Classical,everyday,{water}-{lead}-{ve},,,,,compound,,"Built: irrigate-one, the regular agent noun"
+V4885,preparer,,pu-tor-veh,pu-tor-ve,pu-tor-vi,putorve,preparer,noun,kin,compound,Classical,everyday,{before}-{tor}-{ve},,,,,compound,,"Built: prepare-one, the regular agent noun"
+V4886,explainer,,peret-tor-veh,peret-tor-ve,piraet-tor-vi,peretorve,"explainer, expounder",noun,kin,compound,Classical,everyday,{clear}-{tor}-{ve},,,,,compound,,"Built: explain-one, the regular agent noun"
+V4887,rescuer-of-katra,,akaukh-tor-veh,akaukh-tor-ve,akaukh-tor-vi,akauxtorve,"one who spares, merciful one",noun,kin,compound,Classical,everyday,{mercy}-{tor}-{ve},,,,,compound,,"Built: spare-one, the regular agent noun"
+V4888,bather,,lu-kizhnu-veh,lhu-kizhnu-ve,llu-kizhnu-vi,lukiʒnuve,bather,noun,kin,compound,Classical,everyday,{self}-{wash}-{ve},,,,,compound,,"Built: bathe-one, the regular agent noun"
+V4889,climber-up,,kos-lish-veh,kos-lhish-ve,kos-llish-vi,kosliʃve,climber,noun,kin,compound,Classical,everyday,{up}-{go}-{ve},,,,,compound,,"Built: ascend-one, the regular agent noun"
+V4890,herder-on,,soowish-vurik-veh,soowish-vurik-ve,roowish-vurik-vi,suːwiʃvurikve,"drover, driver of beasts",noun,kin,compound,Classical,everyday,{herd}-{push}-{ve},,,,,compound,,"Built: drive-beasts-one, the regular agent noun"
+V4891,peeler,,uhf-var'e-veh,uhf-var'e-ve,uhf-var'e-vi,əfvarʔeve,peeler,noun,kin,compound,Classical,everyday,{without}-{skin}-{ve},,,,,compound,,"Built: peel-one, the regular agent noun"
+V4892,grieving-one,,kekal-nal-veh,kekal-nal-ve,kikal-nal-vi,kekalnalve,"the bereaved, one who grieves",noun,kin,compound,Classical,everyday,{grief}-{feel}-{ve},,,,,compound,,"Built: grieve-one, the regular agent noun"
+V4893,bathhouse,,lu-kizhnupuhl,lhu-kizhnupuhl,llu-kizhnupuhl,lukiʒnupəl,"bathhouse, baths",noun,place,compound,Classical,everyday,{self}-{wash}+{place-suf},,,,,compound,,"Built: bathe-place, with -puhl"
+V4894,waiting-place,,patakpuhl,patakpuhl,patannpuhl,patakpəl,"waiting place, waiting room",noun,place,compound,Classical,everyday,{wait}+{place-suf},,,,,compound,,"Built: wait-place, with -puhl"
+V4895,spinnery,,ikhik-e'ospuhl,ikhik-e'ospuhl,ikhik-e'ospuhl,ixikeʔospəl,spinning house,noun,place,compound,Classical,everyday,{thread}-{turn}+{place-suf},,,,,compound,,"Built: spin-thread-place, with -puhl"
+V4896,weaving-house,,khetrepuhl,khetrepuhl,khetraepuhl,xetrepəl,weaving house,noun,place,compound,Classical,everyday,{weave}+{place-suf},,,,,compound,,"Built: weave-place, with -puhl"
+V4897,smokehouse,,totirpuhl,totirpuhl,totirpuhl,totirpəl,smokehouse,noun,place,compound,Classical,everyday,{smoke}+{place-suf},,,,,compound,,"Built: smoke-place, with -puhl"
+V4898,drill-tool,,e'os-tikkusowash,e'os-tikkusowash,e'os-tikkurowash,eʔostikːusowaʃ,"boring tool, drill",noun,making,compound,Classical,everyday,{turn}-{pierce}+{instrument},,,,,compound,,"Built: bore-tool, with -sowash"
+V4899,peeler-tool,,uhf-var'esowash,uhf-var'esowash,uhf-var'erowash,əfvarʔesowaʃ,peeling knife,noun,making,compound,Classical,everyday,{without}-{skin}+{instrument},,,,,compound,,"Built: peel-tool, with -sowash"
+V4900,roasting-spit,,far-meiwisowash,far-meiwisowash,far-miiwirowash,farmeiwisowaʃ,roasting spit,noun,making,compound,Classical,everyday,{far}-{cook}+{instrument},,,,,compound,,"Built: roast-tool, with -sowash"
+V4901,whistle-n,,srik-paussowash,srik-paussowash,hrik-pausrowash,srikpausːowaʃ,whistle (instrument),noun,making,compound,Classical,everyday,{lip}-{sing}+{instrument},,,,,compound,,"Built: whistle-tool, with -sowash"
+V4902,fastener,,spush-klensowash,spush-klensowash,spush-klenrowash,spuʃklensowaʃ,"clasp, fastener",noun,making,compound,Classical,everyday,{join}-{tie}+{instrument},,,,,compound,,"Built: fasten-tool, with -sowash"
+V4903,measure-tool,,vetisowash,vetisowash,vitirowash,vetisowaʃ,measuring rod,noun,making,compound,Classical,everyday,{measure}+{instrument},,,,,compound,,"Built: measure-tool, with -sowash"
+V4904,grater,,nuhlnikh-lozhaksowash,nuhlnikh-lozhaksowash,nuhlnikh-lozhannrowash,nəlnixloʒaksowaʃ,grater,noun,making,compound,Classical,everyday,{rough}-{rub}+{instrument},,,,,compound,,"Built: grate-tool, with -sowash"
+V4905,stirrer,,nethshuhr-e'ossowash,nethshuhr-e'ossowash,nithshuhr-e'osrowash,neθʃəreʔosːowaʃ,stirring stick,noun,making,compound,Classical,everyday,{spoon}-{turn}+{instrument},,,,,compound,,"Built: stir-tool, with -sowash"
+V4906,sieve-tool,,nusa-shak-torsowash,nusa-shak-torsowash,nusa-rhann-torrowash,nusaʃaktorsowaʃ,winnowing fan,noun,making,compound,Classical,everyday,{wind}-{grain}-{tor}+{instrument},,,,,compound,,"Built: winnow-tool, with -sowash"
