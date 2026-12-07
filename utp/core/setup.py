@@ -139,8 +139,19 @@ def _run(cmd, log, cwd=None, check=True, env=None):
 def _detached(cmd, cwd, logfile, env=None):
     """Start a long-running server that outlives this program; its output goes to logfile."""
     out = open(logfile, "ab")
-    flags = {"creationflags": 0x00000008 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
-    return subprocess.Popen(cmd, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env, **flags)
+    if os.name != "nt":
+        return subprocess.Popen(cmd, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env,
+                                start_new_session=True)
+    # Windows: no console window and its own process group (a detached console program loses its output), and out
+    # of this program's job if allowed, so closing the app or the terminal does not stop the server
+    no_window, group, breakaway = 0x08000000, 0x00000200, 0x01000000
+    for flags in (no_window | group | breakaway, no_window | group):
+        try:
+            return subprocess.Popen(cmd, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                    env=env, creationflags=flags)
+        except OSError:
+            continue
+    raise RuntimeError(f"could not start {cmd[0]}")
 
 
 def _wait_up(url, log, seconds, what):
@@ -198,12 +209,20 @@ def setup_kokoro(log, docker=None):
         script = home / ("start-cpu.ps1" if os.name == "nt" else "start-cpu.sh")
         if not script.exists():
             raise RuntimeError(f"Kokoro-FastAPI no longer has {script.name}; see its README in {home}")
-        start = (["powershell", "-ExecutionPolicy", "Bypass", "-File", str(script)] if os.name == "nt" else ["bash", str(script)])
-        _write_launcher("Start Kokoro", start, home)
-        env = {**os.environ, "PATH": os.pathsep.join([os.path.dirname(uv), os.environ.get("PATH", "")])}
+        uv_dir = os.path.dirname(uv)
+        env = {**os.environ, "PATH": os.pathsep.join([uv_dir, os.environ.get("PATH", "")]), "PYTHONUTF8": "1"}
+        if not (home / ".venv").exists():                 # its start script installs into an environment, not makes one
+            _run([uv, "venv", "--python", sys.executable], log, cwd=home, env=env)
+        log("installing its packages (PyTorch for the CPU and the rest: a few hundred MB, once)")
+        _run([uv, "pip", "install", "-e", ".[cpu]"], log, cwd=home, env=env)
+        log("downloading the Kokoro model (about 330 MB, once)")
+        _run([uv, "run", "--no-sync", "python", "docker/scripts/download_model.py", "--output", "api/src/models/v1_0"],
+             log, cwd=home, env=env)
+        start = (["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)] if os.name == "nt"
+                 else ["bash", str(script)])
+        _write_launcher("Start Kokoro", start, home, path=uv_dir)
         _detached(start, home, services_dir() / "kokoro.log", env)
-        log(f"started; its output is in {services_dir() / 'kokoro.log'}. The first start installs its packages and "
-            "downloads the model, which takes a few minutes.")
+        log(f"started; its output is in {services_dir() / 'kokoro.log'}")
     C.update({"speech": {"url": "http://localhost:8880"}})
     up = _wait_up("http://localhost:8880/v1/audio/voices", log, 90, "Kokoro")
     return {"service": "kokoro", "up": up, "url": "http://localhost:8880",
@@ -221,13 +240,17 @@ def _user_script(name):
     return exe if os.path.exists(exe) else None
 
 
-def _write_launcher(title, cmd, cwd):
+def _write_launcher(title, cmd, cwd, path=None):
+    """A file to double-click that starts a service again (after a restart). path: a folder to put on its PATH."""
     d = services_dir()
     if os.name == "nt":
-        (d / f"{title}.bat").write_text(f'@echo off\r\ncd /d "{cwd}"\r\n' + subprocess.list2cmdline(cmd) + "\r\n", encoding="utf-8")
+        pre = f'set "PATH={path};%PATH%"\r\n' if path else ""
+        (d / f"{title}.bat").write_text(f'@echo off\r\n{pre}cd /d "{cwd}"\r\n' + subprocess.list2cmdline(cmd) + "\r\n",
+                                        encoding="utf-8")
     else:
         f = d / f"{title}.sh"
-        f.write_text(f'#!/bin/sh\ncd "{cwd}"\nexec ' + " ".join(f'"{c}"' for c in cmd) + "\n", encoding="utf-8")
+        pre = f'PATH="{path}:$PATH"\nexport PATH\n' if path else ""
+        f.write_text(f'#!/bin/sh\n{pre}cd "{cwd}"\nexec ' + " ".join(f'"{c}"' for c in cmd) + "\n", encoding="utf-8")
         f.chmod(0o755)
 
 
