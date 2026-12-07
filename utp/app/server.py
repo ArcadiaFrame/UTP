@@ -227,17 +227,33 @@ def system_prompt(language, mode, messages, files, resolver=None):
     return "\n\n".join(parts)
 
 
+LCARS = ("cerritos", "titan", "tng", "voyager", "utopia", "tos")   # the Terminal theme's LCARS colours (ui/lcars.css)
+PALETTES = ("amber-blue", "amber", "blue") + LCARS + ("custom",)     # custom: an LCARS base with your own act, go, label
+SHAPES = ("cut", "square", "rounded", "lcars")
+HEX = re.compile(r"#[0-9a-fA-F]{6}")
+
+
+def _custom(c):
+    """A Custom colour mix, cleaned: {base: an LCARS palette, act, go, label: #rrggbb} (bad colours dropped)."""
+    c = c if isinstance(c, dict) else {}
+    out = {"base": c.get("base") if c.get("base") in LCARS else "titan"}
+    out.update({k: c[k].lower() for k in ("act", "go", "label") if isinstance(c.get(k), str) and HEX.fullmatch(c[k])})
+    return out
+
+
 def theme_tag(prefs=None):
     """The theme and look for a page; on a shared server, the signed-in person's own choices win."""
     a = {**C.load().get("app", {}), **{k: v for k, v in (prefs or {}).items() if k in A.APPEARANCE}}
     t = a.get("theme", "system")
     t = t if t in ("system", "light", "dark", "terminal") else "system"
     look = {"layout": a.get("layout", "auto"), "year": a.get("year", 2371), "sounds": bool(a.get("sounds")),
-            "palette": a.get("palette") if a.get("palette") in ("amber-blue", "amber", "blue") else "amber-blue",
-            "shape": a.get("shape") if a.get("shape") in ("cut", "square", "rounded") else "cut"}
-    return ('<link rel="stylesheet" href="/ui/vendor/fonts/courier-prime.css">'
+            "palette": a.get("palette") if a.get("palette") in PALETTES else "amber-blue",
+            "shape": a.get("shape") if a.get("shape") in SHAPES else "cut",
+            "glass": bool(a.get("glass")), "custom": _custom(a.get("custom"))}
+    return ('<link rel="stylesheet" href="/ui/vendor/fonts/courier-prime.css"><link rel="stylesheet" href="/ui/lcars.css">'
+            '<script src="/ui/paint.js"></script>'
             f'<script>window.UTP_THEME={json.dumps(t)};window.UTP_LOOK={json.dumps(look)};'
-            'var d=document.documentElement;d.dataset.palette=UTP_LOOK.palette;d.dataset.shape=UTP_LOOK.shape;'
+            'var d=document.documentElement;utpPaint(d,UTP_LOOK,false);'
             'if(UTP_THEME!=="system")d.dataset.theme=UTP_THEME;</script>').encode()
 
 
@@ -522,11 +538,14 @@ class Handler(BaseHTTPRequestHandler):
     def tree(self, q):
         rel = q.get("path", "")
         entries = []
-        if self.server_mode and not rel.strip("/"):           # a shared server shows the languages, not the engine
+        if not rel.strip("/"):                 # the top shows each language's folder and the workspaces, not the engine
             tops = {}
             for name in available():
+                if name == "sample":                          # the test fixture, hidden like in the language list
+                    continue
                 try:
-                    tops.setdefault(Pack(name).home.resolve(), None)
+                    pk = Pack(name)
+                    tops.setdefault(pk.home.resolve(), pk.meta.get("language") or None)
                 except Exception:
                     continue
             for w in C.workspaces():
@@ -538,12 +557,6 @@ class Handler(BaseHTTPRequestHandler):
         p = self._path(rel)
         if p.is_dir():
             kids = [(c, None) for c in p.iterdir()]
-            if not rel:                                   # the top: the repository, plus folders that live elsewhere
-                lang = languages_dir().resolve()
-                if lang.parent != REPO:
-                    kids.append((lang, "languages"))
-                for w in C.workspaces():
-                    kids.append((w["path"], w["label"]))
             for c, label in sorted(kids, key=lambda k: (k[1] is not None, not k[0].is_dir(), k[0].name.lower())):
                 if c.name in HIDDEN or (c.name.startswith(".") and c.name != ".gitignore" and label is None):
                     continue

@@ -142,16 +142,29 @@ function draftConn() {
 }
 function say(el, ok, text) { el.className = "result " + (ok ? "ok" : "bad"); el.textContent = text; }
 
+/* the colour a Custom slot shows: the saved one, else what the base palette paints now */
+function customColour(k) {
+  const c = LOOK.custom || {}; if (/^#[0-9a-f]{6}$/i.test(c[k] || "")) return c[k];
+  const v = getComputedStyle(document.documentElement).getPropertyValue({act: "--accent", go: "--go", label: "--label"}[k]).trim();
+  return /^#[0-9a-f]{6}$/i.test(v) ? v : "#67caf0";
+}
 function appearanceHTML() {
   return `<section>
       <div><h2>Appearance</h2><p class="lead">For this app and every Lab and course it opens. Pages opened on their own have the same theme switch at the top.</p></div>
       <div class="form"><div class="grid2">
-        <label>Theme <select id="ap-theme">${Object.entries(THEMES).map(([k, t]) => `<option value="${k}" ${theme() === k ? "selected" : ""}>${k === "system" ? "Follow the system" : k === "terminal" ? "Terminal (Federation-style station console)" : t}</option>`).join("")}</select></label>
+        <label>Theme <select id="ap-theme">${Object.entries(THEMES).map(([k, t]) => `<option value="${k}" ${theme() === k ? "selected" : ""}>${k === "system" ? "Follow the system" : k === "terminal" ? "Terminal (station console: Courier or LCARS colours)" : t}</option>`).join("")}</select></label>
         <label>Layout <select id="ap-layout">${[["auto", "Automatic (PADD on narrow screens)"], ["desktop", "Desktop"], ["padd", "PADD (handheld, for tablets at the table)"]].map(([k, t]) => `<option value="${k}" ${LOOK.layout === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
         <label>Terminal colours <select id="ap-palette">${Object.entries(PALETTES).map(([k, t]) => `<option value="${k}" ${LOOK.palette === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
         <label>Terminal control shape <select id="ap-shape">${Object.entries(SHAPES).map(([k, t]) => `<option value="${k}" ${LOOK.shape === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
         <label>In-universe year, for the stardate <input id="ap-year" type="number" min="2151" max="3300" value="${esc(LOOK.year)}"></label>
         <label class="row" style="align-self:end"><input type="checkbox" id="ap-sounds" ${LOOK.sounds ? "checked" : ""}> Interface sounds</label>
+        <label class="row" style="align-self:end" title="Two soft glare columns and an edge vignette over the window, with a little glow (LCARS colours only)"><input type="checkbox" id="ap-glass" ${LOOK.glass ? "checked" : ""}> LCARS glass and glow</label>
+      </div>
+      <div class="grid2" id="ap-custom" ${LOOK.palette === "custom" ? "" : "hidden"}>
+        <label>Custom: base (fonts, greys, glass) <select id="ap-c-base">${UTP_LCARS.map(k => `<option value="${k}" ${(LOOK.custom || {}).base === k ? "selected" : ""}>${esc(PALETTES[k].split(":")[0])}</option>`).join("")}</select></label>
+        <div class="row" style="align-self:end">${[["act", "Act"], ["go", "Go"], ["label", "Labels"]].map(([k, t]) =>
+          `<label class="row">${t} <input type="color" id="ap-c-${k}" value="${esc(customColour(k))}"></label>`).join(" ")}
+          <button class="small" id="ap-c-reset" title="Take the base palette's own colours">From the base</button></div>
       </div><p class="lead">In the Terminal theme each colour has one job: <b style="color:var(--accent)">act</b> (main buttons, your
       choices), <b style="color:var(--go, var(--accent))">go</b> (tabs, steps, links), <b style="color:var(--label, var(--ink))">labels</b>,
       red to remove, green when done. A square box means "any of these", a diamond "one of these". The station header shows the
@@ -259,7 +272,20 @@ function bindSettings() {
 function bindAppearance() {
   $("#ap-theme").onchange = e => applyTheme(e.target.value);
   $("#ap-layout").onchange = e => setLook({layout: e.target.value});
-  $("#ap-palette").onchange = e => setLook({palette: e.target.value});
+  $("#ap-palette").onchange = e => {             // an LCARS colour set brings the LCARS shape with it (it can be changed after)
+    const p = e.target.value, lcars = LCARS_PALETTES.includes(p), was = LCARS_PALETTES.includes(LOOK.palette);
+    const shape = lcars && !was ? "lcars" : !lcars && LOOK.shape === "lcars" ? "cut" : LOOK.shape;
+    if (p === "custom" && !UTP_LCARS.includes((LOOK.custom || {}).base))   // start the mix from the palette in use
+      LOOK.custom = {base: UTP_LCARS.includes(LOOK.palette) ? LOOK.palette : "titan"};
+    setLook({palette: p, shape, ...(p === "custom" ? {custom: LOOK.custom} : {})}); renderSettings();
+  };
+  const mix = (patch, save = true) => setLook({custom: {...(LOOK.custom || {}), ...patch}}, save);
+  $("#ap-c-base").onchange = e => { mix({base: e.target.value}); renderSettings(); };
+  ["act", "go", "label"].forEach(k => {           // shown while you drag, saved when you let go
+    $(`#ap-c-${k}`).oninput = e => mix({[k]: e.target.value}, false);
+    $(`#ap-c-${k}`).onchange = e => mix({[k]: e.target.value}); });
+  $("#ap-c-reset").onclick = () => { setLook({custom: {base: LOOK.custom.base}}); renderSettings(); };
+  $("#ap-glass").onchange = e => setLook({glass: e.target.checked});
   $("#ap-shape").onchange = e => setLook({shape: e.target.value});
   $("#ap-year").onchange = e => { const y = Math.round(+e.target.value); if (y >= 2151 && y <= 3300) { setLook({year: y}); renderSettings(); } };
   $("#ap-sounds").onchange = e => { setLook({sounds: e.target.checked}); tone("done"); };

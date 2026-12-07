@@ -29,3 +29,9 @@ utp/packs/sample/course/
 .owncloudsync.log
 Desktop.ini
 desktop.ini
+
+# the LCARS kit (private, home use: its meWho artwork and sounds are not ours to publish); the UTP uses only its
+# colours and the OFL fonts, in utp/app/ui/lcars.css and utp/app/ui/vendor/fonts/
+lcars-kit*.zip
+lcars-kit*.bundle
+lcars-kit/

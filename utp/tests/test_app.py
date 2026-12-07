@@ -561,6 +561,22 @@ def main():
           and ':root[data-theme="terminal"]' in term_page and "/ui/look.js" in get("/") and '"palette": "blue"' in term_page
           and '"shape": "rounded"' in term_page and "courier-prime.css" in term_page and "Courier Prime" in get("/ui/vendor/fonts/courier-prime.css"),
           "terminal: the Terminal theme, colour scheme, control shape, PADD layout, stardate year and font reach every page")
+    post("/api/settings", {"app": {"palette": "titan", "shape": "lcars"}}, origin)
+    lc_page, lc_css = get("/files/languages/testlang/lab/index.html"), get("/ui/lcars.css")
+    post("/api/settings", {"app": {"palette": "custom", "glass": True,
+                                   "custom": {"base": "voyager", "act": "#FF977B", "go": "red", "label": "#93e1ff"}}}, origin)
+    mix_page, paint = get("/files/languages/testlang/lab/index.html"), get("/ui/paint.js")
+    post("/api/settings", {"app": {"palette": "no-such", "shape": "no-such", "glass": False}}, origin)
+    bad_page = get("/files/languages/testlang/lab/index.html")
+    check('"palette": "titan"' in lc_page and '"shape": "lcars"' in lc_page and "/ui/lcars.css" in lc_page and "/ui/lcars.css" in get("/")
+          and '[data-palette="cerritos"]' in lc_css and '[data-palette="titan"]' in lc_css and '[data-shape="lcars"]' in lc_css
+          and "Antonio" in lc_css and "OFL" in get("/ui/vendor/fonts/OFL-Antonio.txt")
+          and '"palette": "amber-blue"' in bad_page and '"shape": "cut"' in bad_page
+          and '"custom": {"base": "voyager", "act": "#ff977b", "label": "#93e1ff"}' in mix_page and '"glass": true' in mix_page
+          and "utpPaint(d,UTP_LOOK,false)" in mix_page and "window.utpPaint" in paint
+          and all(f'[data-palette="{k}"]' in lc_css for k in ("tng", "voyager", "utopia", "tos")) and '[data-glass="on"]' in lc_css,
+          "terminal: LCARS colours (Cerritos, Titan, TNG, Voyager, Utopia, TOS), a Custom mix (bad colours dropped), glass "
+          "and the LCARS shape reach every page; unknown choices fall back")
     import base64
     up = json.loads(post("/api/sources/add", {"language": "worklang", "tier": "licensed", "files": [
         {"name": "glossary.html", "data": base64.b64encode(b"<html><body><nav>x</nav><p>A thraal is a snow hare.</p></body></html>").decode()}]}, origin))

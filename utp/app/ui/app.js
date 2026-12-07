@@ -95,7 +95,15 @@ $("#tree").addEventListener("click", e => {
 $("#tree").addEventListener("keydown", e => { if (e.key === "Enter") e.target.click(); });
 async function revealFolder(path) {
   const parts = path.split("/"); let el = $("#tree");
-  for (let i = 1; i <= parts.length; i++) {
+  // the top level holds whole folders (languages/andorian, vulcan-conlang): start below the one that holds the path
+  const top = [...el.querySelectorAll(":scope > .item")].map(x => x.dataset.path)
+    .filter(p => path === p || path.startsWith(p + "/")).sort((a, b) => b.length - a.length)[0];
+  if (!top) return;
+  const start = top.split("/").length;
+  { const item = [...el.querySelectorAll(":scope > .item")].find(x => x.dataset.path === top);
+    await toggle(item, true); if (start === parts.length) return item.scrollIntoView({block: "nearest"});
+    el = item.querySelector(":scope > .kids"); }
+  for (let i = start + 1; i <= parts.length; i++) {
     const item = [...el.querySelectorAll(":scope > .item")].find(x => x.dataset.path === parts.slice(0, i).join("/"));
     if (!item) return;
     await toggle(item, true); el = item.querySelector(":scope > .kids");

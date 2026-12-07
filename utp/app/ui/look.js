@@ -1,13 +1,17 @@
 /* The look around the work: the PADD layout, the station header (stardate, readouts, link) and interface sounds.
    Settings > Appearance keeps the choices; the server hands them to every page as window.UTP_LOOK. */
-const LOOK = Object.assign({layout: "auto", year: 2371, sounds: false, palette: "amber-blue", shape: "cut"}, window.UTP_LOOK || {});
-const PALETTES = {"amber-blue": "Amber and blue on black", amber: "Amber on black", blue: "Blue on black"};
-const SHAPES = {cut: "Cut corners", square: "Square", rounded: "Rounded"};
+const LOOK = Object.assign({layout: "auto", year: 2371, sounds: false, palette: "amber-blue", shape: "cut", glass: false,
+  custom: {base: "titan"}}, window.UTP_LOOK || {});
+const PALETTES = {"amber-blue": "Amber and blue on black", amber: "Amber on black", blue: "Blue on black",
+  cerritos: "LCARS Cerritos: ambers, yellows and cream", titan: "LCARS Titan: steel and sky blues with coral",
+  tng: "LCARS TNG: orange, peach and periwinkle", voyager: "LCARS Voyager: warm oranges and violets",
+  utopia: "LCARS Utopia Planitia: teal, green and blue", tos: "LCARS TOS: primary colours, square corners",
+  custom: "Custom: your own colours over an LCARS base"};
+const LCARS_PALETTES = [...UTP_LCARS, "custom"];
+const SHAPES = {cut: "Cut corners", square: "Square", rounded: "Rounded", lcars: "LCARS: pills and elbow frames"};
 function applyStyle() {
-  const d = document.documentElement;
-  d.dataset.palette = LOOK.palette; d.dataset.shape = LOOK.shape;
-  document.querySelectorAll("iframe").forEach(f => { try {
-    const fd = f.contentDocument.documentElement; fd.dataset.palette = LOOK.palette; fd.dataset.shape = LOOK.shape; } catch (e) { } });
+  utpPaint(document.documentElement, LOOK, true);
+  document.querySelectorAll("iframe").forEach(f => { try { utpPaint(f.contentDocument.documentElement, LOOK, false); } catch (e) { } });
 }
 
 /* ---------- PADD layout ---------- */
@@ -77,5 +81,8 @@ activate = function (id) {
 };
 new MutationObserver(() => scanIn($("#ws-pane"))).observe($("#workshop-view"), {childList: true});
 
+/* a link from another LCARS app can carry its style: ?lcars-theme=titan (shown here, not saved) */
+{ const t = new URLSearchParams(location.search).get("lcars-theme");
+  if (UTP_LCARS.includes(t)) { LOOK.palette = t; if (LOOK.shape === "cut") LOOK.shape = "lcars"; applyTheme("terminal", false); } }
 applyLayout(); applyStyle();
 setTimeout(station, 600);

@@ -1,0 +1,144 @@
+/* LCARS colours and shape for the Terminal theme: one mode, selectable colour combinations.
+   Loaded by the app and by every Lab, course and etymology page the app serves (server.py theme_tag), after the
+   page's own styles. Settings > Appearance: Terminal colours (LCARS Cerritos, Titan, TNG, Voyager, Utopia, TOS, or Custom);
+   control shape "LCARS"; LCARS glass.
+   Colours follow the LCARS kit 0.3 tokens (Cerritos: the Project RITOS "Ritos Yellow" scheme; Titan: the Titan.DS
+   blues with coral). Fonts: Antonio and Oswald, SIL Open Font License 1.1 (vendor/fonts/OFL-*.txt).
+   Kit 0.4 adds TNG, Voyager, Utopia and TOS, the Custom mix, and glass and glow.
+   The kit's artwork and sounds (meWho) are for private home use and are not part of the UTP. */
+
+@font-face { font-family: 'Antonio'; src: url(/ui/vendor/fonts/antonio-latin.woff2) format('woff2'); font-weight: 100 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Antonio'; src: url(/ui/vendor/fonts/antonio-latin-ext.woff2) format('woff2'); font-weight: 100 700; font-display: swap;
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Oswald'; src: url(/ui/vendor/fonts/oswald-latin.woff2) format('woff2'); font-weight: 200 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Oswald'; src: url(/ui/vendor/fonts/oswald-latin-ext.woff2) format('woff2'); font-weight: 200 700; font-display: swap;
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ---------- colour combinations (each fills the app's and the pages' tokens) ----------
+   act (--accent, --act): main buttons and your choices · go: tabs, steps, links · label: headings.
+   Values follow the LCARS kit 0.4 themes (lcars.css and variants/lcars-variants.css).
+   "Custom" (Settings) keeps one of these as its base and swaps act, go and label (ui/paint.js). */
+:root[data-theme="terminal"][data-palette="cerritos"] {
+  /* U.S.S. Cerritos: Project RITOS "Ritos Yellow" */
+  --bg: #000000; --side: #0b0b0b; --surface: #100d09; --sunk: #1b150d; --ink: #fff5c7; --muted: #da9a4d; --line: #3b2a14;
+  --accent: #df8313; --accent-tint: #2c1a06; --go: #ffe359; --go-tint: #2a2408; --label: #ffc996;
+  --good: #00ff99; --good-tint: #04261a; --bad: #ff3d00; --bad-tint: #2e1004; --focus: #fff5eb; --signal: rgba(223, 131, 19, .28);
+  --lc-2: #ffd300; --lc-3: #d34e03; --lc-4: #875025;
+  --display: "Oswald", "Antonio", "Arial Narrow", sans-serif; --glare: 183, 175, 159; --glare-o: 1;
+}
+:root[data-theme="terminal"][data-palette="titan"] {
+  /* U.S.S. Titan: Titan.DS steel and sky blues with coral */
+  --bg: #000000; --side: #05080c; --surface: #0a0d12; --sunk: #121822; --ink: #dfe1e8; --muted: #9ea5ba; --line: #252d3c;
+  --accent: #67caf0; --accent-tint: #0b2431; --go: #ff977b; --go-tint: #2e140d; --label: #93e1ff;
+  --good: #8fffc9; --good-tint: #0b2619; --bad: #e7442a; --bad-tint: #2e0f09; --focus: #fcc59d; --signal: rgba(103, 202, 240, .28);
+  --lc-2: #9ea5ba; --lc-3: #2a7193; --lc-4: #52596e;
+  --display: "Antonio", "Oswald", "Arial Narrow", sans-serif; --glare: 140, 172, 190; --glare-o: .55;
+}
+:root[data-theme="terminal"][data-palette="tng"] {
+  /* The Next Generation: orange, peach, lilac and periwinkle (STA 1e Core page art) */
+  --bg: #000000; --side: #0a0805; --surface: #0d0b08; --sunk: #1a150e; --ink: #f8e8d0; --muted: #b89878; --line: #3a2c1c;
+  --accent: #f89808; --accent-tint: #2c1b04; --go: #9999ff; --go-tint: #17172e; --label: #f8b878;
+  --good: #99cc66; --good-tint: #18240e; --bad: #ff5544; --bad-tint: #2e0e0b; --focus: #99ccff; --signal: rgba(248, 152, 8, .28);
+  --lc-2: #e888b8; --lc-3: #a87808; --lc-4: #785818;
+  --display: "Antonio", "Oswald", "Arial Narrow", sans-serif; --glare: 183, 175, 159; --glare-o: .75;
+}
+:root[data-theme="terminal"][data-palette="voyager"] {
+  /* Voyager: warmer oranges, violets and blues */
+  --bg: #000000; --side: #0b0b12; --surface: #0d0c14; --sunk: #18161f; --ink: #f3e9dc; --muted: #b8afa4; --line: #2e2838;
+  --accent: #ff9966; --accent-tint: #2e1a10; --go: #9999cc; --go-tint: #191927; --label: #ffcc99;
+  --good: #99cc66; --good-tint: #18240e; --bad: #ff5544; --bad-tint: #2e0e0b; --focus: #99ccff; --signal: rgba(255, 153, 102, .28);
+  --lc-2: #cc6699; --lc-3: #cc6666; --lc-4: #664466;
+  --display: "Antonio", "Oswald", "Arial Narrow", sans-serif; --glare: 183, 175, 159; --glare-o: .6;
+}
+:root[data-theme="terminal"][data-palette="utopia"] {
+  /* Utopia Planitia: teal, green and blue (Starfleet Sourcebook page art) */
+  --bg: #02090b; --side: #041014; --surface: #08161a; --sunk: #0e2227; --ink: #e6f6fa; --muted: #98c8d0; --line: #18363c;
+  --accent: #08a8b8; --accent-tint: #062a2f; --go: #68c8e8; --go-tint: #0a2530; --label: #b8e8f8;
+  --good: #38a838; --good-tint: #0b240b; --bad: #ff4433; --bad-tint: #2e0e0b; --focus: #e8a808; --signal: rgba(8, 168, 184, .28);
+  --lc-2: #38a838; --lc-3: #086878; --lc-4: #185818;
+  --display: "Eurostile", "Microgramma", "Bahnschrift", "Oswald", sans-serif; --glare: 150, 200, 210; --glare-o: .7;
+}
+:root[data-theme="terminal"][data-palette="tos"] {
+  /* The Original Series: primary colours, square corners, no glass */
+  --bg: #0a0a0a; --side: #111111; --surface: #1a1a1a; --sunk: #242424; --ink: #f0f0f0; --muted: #b4b4b4; --line: #3a3a3a;
+  --accent: #e03c31; --accent-tint: #2e100d; --go: #8fc1ff; --go-tint: #14202e; --label: #f2c12e;
+  --good: #3fb56b; --good-tint: #0e2416; --bad: #ff3b30; --bad-tint: #2e0e0b; --focus: #8fc1ff; --signal: rgba(224, 60, 49, .28);
+  --lc-2: #3d7dd8; --lc-3: #a03028; --lc-4: #555555; --lc-round: 4px;
+  --display: "Bahnschrift", "Arial Narrow", Arial, sans-serif; --glare: 0, 0, 0; --glare-o: 0;
+}
+:root[data-theme="terminal"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) { --act: var(--accent); --body: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace; }
+/* LCARS colours read on flat black, without the Terminal's grid */
+:root[data-theme="terminal"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) body,
+:root[data-theme="terminal"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) .main { background-image: none; background-color: var(--bg); }
+:root[data-theme="terminal"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) :is(h1, h2, h3, .station, .tab, nav button) {
+  font-family: var(--display); font-weight: 500; letter-spacing: .03em; }
+:root[data-theme="terminal"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) h1 { color: var(--label); }
+
+/* ---------- glass and glow (Settings: LCARS glass; the app window only, never inside a Lab it shows) ----------
+   Two soft glare columns and a dark edge vignette over the whole screen, as Project RITOS draws them; buttons
+   and panels bleed a little light into the black. Blocks stay flat fills. */
+:root[data-theme="terminal"][data-glass="on"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) body::before,
+:root[data-theme="terminal"][data-glass="on"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+:root[data-theme="terminal"][data-glass="on"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) body::before {
+  --g: linear-gradient(to bottom, rgba(var(--glare), 0) 0%, rgba(var(--glare), .22) 15%, rgba(var(--glare), .42) 32%, rgba(var(--glare), 0) 100%);
+  background: var(--g) 49.45% 0 / 9% 88% no-repeat, var(--g) 82.02% 0 / 11% 100% no-repeat;
+  opacity: calc(var(--glare-o) * .55); filter: blur(1.5vw); }
+:root[data-theme="terminal"][data-glass="on"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) body::after { z-index: 98; box-shadow: inset 0 0 12vmin 4.5vmin rgba(0, 0, 0, .82);
+  opacity: min(1, calc(var(--glare-o) * 4)); }
+:root[data-theme="terminal"][data-glass="on"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) :is(button.primary, .tab[aria-selected="true"], .station::before) {
+  box-shadow: 0 0 calc(16px * min(1, var(--glare-o) * 4)) -3px color-mix(in srgb, var(--accent) 55%, transparent); }
+:root[data-theme="terminal"][data-glass="on"]:is([data-palette="cerritos"], [data-palette="titan"], [data-palette="tng"], [data-palette="voyager"], [data-palette="utopia"], [data-palette="tos"]) h1 { text-shadow: 0 0 14px color-mix(in srgb, currentColor 40%, transparent); }
+@media print { :root body::before, :root body::after { display: none; } }
+
+/* ---------- the LCARS shape: pills, flat fills, elbow frames ---------- */
+:root[data-theme="terminal"][data-shape="lcars"] { --cut: 0px; --panel-cut: 0px; --radius: 0px; --lc-gap: 4px; }
+[data-theme="terminal"][data-shape="lcars"] button:not(.ghost):not(.cite) {
+  clip-path: none; border-radius: var(--lc-round, 999px); border: 0; background: var(--lc-btn, var(--go)); color: var(--bg);
+  font-family: var(--display, var(--body)); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; padding: 6px 16px; }
+[data-theme="terminal"][data-shape="lcars"] button:not(.ghost):not(.cite):hover:not(:disabled) {
+  background: var(--lc-btn, var(--go)); color: var(--bg); filter: brightness(1.15); border: 0; }
+[data-theme="terminal"][data-shape="lcars"] button.primary { --lc-btn: var(--accent); }
+[data-theme="terminal"][data-shape="lcars"] :is(button[data-delete], button[data-rm], button[data-ws-del], button[data-skip]) { --lc-btn: var(--bad); }
+[data-theme="terminal"][data-shape="lcars"] button.ghost { clip-path: none; border-radius: var(--lc-round, 999px); }
+[data-theme="terminal"][data-shape="lcars"] button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: none; }
+[data-theme="terminal"][data-shape="lcars"] :is(input, select, textarea) { border-radius: 4px; }
+[data-theme="terminal"][data-shape="lcars"] input[type="checkbox"] { border-radius: 3px; }
+/* panels: a coloured elbow down the left and across the top */
+[data-theme="terminal"][data-shape="lcars"] :is(.form, .conn, .qcard, .hit.web, .card) {
+  clip-path: none; border: 0; border-left: 14px solid var(--lc-frame, var(--accent)); border-top: 6px solid var(--lc-frame, var(--accent));
+  border-radius: min(26px, var(--lc-round, 26px)) 0 0 0; background: var(--surface); }
+[data-theme="terminal"][data-shape="lcars"] .qcard.decided { --lc-frame: var(--good); }
+[data-theme="terminal"][data-shape="lcars"] .form:nth-of-type(3n+2) { --lc-frame: var(--lc-2, var(--go)); }
+[data-theme="terminal"][data-shape="lcars"] .form:nth-of-type(3n) { --lc-frame: var(--label); }
+/* tabs and steps: pill segments in the GO colour */
+[data-theme="terminal"][data-shape="lcars"] :is(.tab, nav button) { border: 0; border-radius: var(--lc-round, 999px) var(--lc-round, 999px) 0 0; box-shadow: none; }
+[data-theme="terminal"][data-shape="lcars"] :is(.tab[aria-selected="true"], nav button[aria-selected="true"]) {
+  background: var(--go); color: var(--bg); box-shadow: none; }
+[data-theme="terminal"][data-shape="lcars"] nav button:not([aria-selected="true"]):not(.ghost) { --lc-btn: var(--sunk); color: var(--label); }
+[data-theme="terminal"][data-shape="lcars"] .ws-steps button[aria-selected="true"] { background: var(--go); color: var(--bg); }
+[data-theme="terminal"][data-shape="lcars"] .ws-steps button:not([aria-selected="true"]) { --lc-btn: var(--sunk); color: var(--muted); }
+[data-theme="terminal"][data-shape="lcars"] .lang.active { box-shadow: none; border-left: 8px solid var(--accent); border-radius: 18px 0 0 18px; }
+/* the station header becomes an LCARS bar: a rounded cap, the title, then coloured segments */
+[data-theme="terminal"][data-shape="lcars"] .station { border: 0; background: transparent; gap: var(--lc-gap); padding: 6px 10px 6px 0;
+  font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: .08em; }
+[data-theme="terminal"][data-shape="lcars"] .station::before { content: ""; width: 34px; align-self: stretch; background: var(--accent);
+  border-radius: var(--lc-round, 999px) 0 0 var(--lc-round, 999px); margin-left: 10px; flex: none; }
+[data-theme="terminal"][data-shape="lcars"] .station > * { background: var(--sunk); padding: 2px 10px; align-self: stretch; display: flex; align-items: center;
+  white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; font-family: var(--display); }
+[data-theme="terminal"][data-shape="lcars"] .station { overflow: hidden; }
+@media (max-width: 1100px) { [data-theme="terminal"][data-shape="lcars"] .station .prog-sub { display: none; } }
+[data-theme="terminal"][data-shape="lcars"] .station .readout { flex: 1 1 0; display: block; line-height: 24px; color: var(--ink); }
+[data-theme="terminal"][data-shape="lcars"] .station .sd { margin-left: 0; }
+[data-theme="terminal"][data-shape="lcars"] .station :is(.prog, .sd) { flex: none; }
+[data-theme="terminal"][data-shape="lcars"] .station .prog { background: var(--label); color: var(--bg); }
+[data-theme="terminal"][data-shape="lcars"] .station .sd { background: var(--lc-2, var(--go)); color: var(--bg); }
+[data-theme="terminal"][data-shape="lcars"] .station::after { content: ""; width: 60px; flex: none; align-self: stretch; background: var(--go);
+  border-radius: 0 var(--lc-round, 999px) var(--lc-round, 999px) 0; }
+[data-theme="terminal"][data-shape="lcars"] .side { border-right: 0; box-shadow: inset -10px 0 0 var(--lc-4, var(--line)); }
+[data-theme="terminal"][data-shape="lcars"] pre.log { border-left-width: 8px; border-radius: 14px 0 0 14px; }
+/* colour pickers (Settings: Custom) show their colour, not a thin line */
+[data-theme="terminal"] input[type="color"] { width: 48px; height: 32px; padding: 2px; cursor: pointer; }
+[data-theme="terminal"] input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+[data-theme="terminal"] input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 3px; }

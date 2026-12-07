@@ -38,7 +38,9 @@ DEFAULTS = {
     "paths": {"languages": "", "workspaces": []},
     "app": {"port": 8765, "open": "auto", "theme": "system",    # open: auto = the desktop window if installed, else the browser
             "layout": "auto", "year": 2371, "sounds": False,     # layout: auto, desktop, padd; year: for the stardate
-            "palette": "amber-blue", "shape": "cut"},           # the Terminal theme: amber-blue, amber, blue; cut, square, rounded
+            "palette": "amber-blue", "shape": "cut",            # the Terminal theme: amber-blue, amber, blue, an LCARS set
+            "glass": False, "custom": {"base": "titan"}},       # (cerritos titan tng voyager utopia tos) or custom; shapes cut,
+                                                                # square, rounded, lcars; glass: LCARS glare and glow
     "library": {"embed_connection": "", "embed_model": ""},     # meaning-based search for sources (optional)
     "search": {"searxng": ""},                                  # your SearXNG, for finding sources on the web (optional)
     "desktop": {"python": "", "repo": ""},                    # repo: a git checkout for the installed app to use

@@ -16,6 +16,11 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   canon telepathy catalogue, the 18 Nov decisions). `utp.py expand vulcan` cites them.
 - **Andorian:** 9,584 words; 7 of 12 design questions decided; none of its 54 attested words has a proto-form yet;
   the course has no sentences.
+- **App look (6 Dec):** the Terminal theme takes LCARS colours from Arcadia's LCARS kit 0.4 (Cerritos, Titan, TNG,
+  Voyager, Utopia, TOS, or a Custom mix over one of them), an LCARS control shape (pills, elbow frames) and LCARS
+  glass and glow: `utp/app/ui/lcars.css`, `paint.js`, Settings > Appearance. Only the colours and the OFL fonts
+  (Antonio, Oswald) are in the repository; the kit and its meWho artwork stay private (`.gitignore`). The Files panel
+  shows only the language folders.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there.
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,
