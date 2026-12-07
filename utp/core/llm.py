@@ -85,10 +85,16 @@ def lookup(rows, text, std, limit=40):
     return [x[4] for x in scored[:limit]]
 
 
-def context(pack, text, rows=None, limit=40):
+def context(pack, text, rows=None, limit=40, compact=False):
+    """The grammar card and the dictionary entries that match text. compact: word, meaning and part of speech only,
+    for a small model (a shorter prompt is read much sooner on a CPU)."""
     std = pack.meta["derivation"]["standard"]
     rows = rows or pack.rows()
     hits = lookup(rows, text, std, limit)
+    if compact:
+        table = "\n".join(f"| {r[std]} | {r['gloss']} | {r['pos']} |" for r in hits if r[std])
+        return (grammar_card(pack) + "\n## Dictionary entries for this request\n\n| Word | Meaning | Part of speech |\n"
+                "|---|---|---|\n" + table + "\n")
     table = "\n".join(f"| {r[std]} | {r['gloss']} | {r['pos']} | {r.get('era', '')} | {r.get('parts', '')} |"
                       for r in hits if r[std])
     return (grammar_card(pack) + "\n## Dictionary entries for this request\n\n| Word | Meaning | Part of speech | Era | Built from |\n"

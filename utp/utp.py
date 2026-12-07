@@ -44,7 +44,7 @@ Settings (also on the app's Settings page; saved in ~/.utp/config.json)
 Local services (optional; each says what it downloads first, --dry to only see that; also Settings > Local services)
   python3 utp/utp.py setup                     what this computer has and runs, and the model that fits its memory
   python3 utp/utp.py setup kokoro [--docker|--native]   Kokoro-FastAPI on the CPU: read-aloud for every language
-  python3 utp/utp.py setup ollama [--model qwen3:4b] [--install]   a small local model for the chat and tutor
+  python3 utp/utp.py setup ollama [--model qwen3:1.7b] [--install]   a small local model for the chat and tutor
   python3 utp/utp.py setup webui | watchtower  Open WebUI beside the UTP, and container updates (both need Docker)
 
 Language packs

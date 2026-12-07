@@ -157,7 +157,9 @@ def upsert_connection(conn, key=None, cfg=None):
             n += 1
         cid, existing = f"{cid}-{n}", None
     clean = {"id": cid, "name": conn.get("name") or PROVIDERS[prov]["label"], "provider": prov,
-             "url": (conn.get("url") or PROVIDERS[prov]["url"]).rstrip("/"), "model": conn.get("model") or PROVIDERS[prov]["model"]}
+             "url": (conn.get("url") or PROVIDERS[prov]["url"]).rstrip("/"), "model": conn.get("model") or PROVIDERS[prov]["model"],
+             # a small model: shorter prompts and no thinking step (kept as it was when the caller does not say)
+             "light": bool(conn["light"]) if "light" in conn else bool((existing or {}).get("light"))}
     if existing:
         existing.update(clean)
     else:

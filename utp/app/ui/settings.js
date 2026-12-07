@@ -31,7 +31,7 @@ async function renderSettings() {
         ${roleOf(c.id).map(r => `<span class="badge role">${r === "chat" ? "chats" : "builds"}</span>`).join("")}
         ${c.key_set ? `<span class="badge ok">key saved</span>` : c.needs_key ? `<span class="badge bad">needs a key</span>` : ""}
         <span class="result" data-result></span></div>
-      <div class="meta">${esc(c.model)} · ${esc(c.url)}</div>
+      <div class="meta">${esc(c.model)} · ${esc(c.url)}${c.light ? " · small model: short prompts, no thinking" : ""}</div>
       <div class="acts">
         <button data-test>Test</button><button data-edit>Edit</button>
         ${roleOf(c.id).includes("chat") ? "" : `<button data-role="chat">Use for chat</button>`}
@@ -131,6 +131,8 @@ function connForm(c) {
       <label id="cf-key-row">API key <input id="cf-key" type="password" autocomplete="off" placeholder="${c.key_set ? "saved: leave blank to keep" : "paste the key"}"></label>
       ${c.key_set ? `<label class="row" style="align-self:end"><input type="checkbox" id="cf-key-clear"> Remove the saved key</label>` : "<span></span>"}
     </div>
+    <label class="row"><input type="checkbox" id="cf-light" ${c.light ? "checked" : ""}> Small model: send it short
+      prompts (fewer dictionary entries, no design notes) and ask it to skip its thinking step. For a 1 to 4B model on a laptop.</label>
     <p class="lead" id="cf-hint"></p>
     <div class="row"><button data-cf-test>Test</button><span class="spacer"></span><button data-cf-cancel>Cancel</button><button class="primary" data-cf-save>Save</button></div>
     <span class="result" id="cf-result"></span>
@@ -145,7 +147,7 @@ const HINTS = {
 function draftConn() {
   const f = $("#conn-form");
   return {id: f.dataset.id || null, name: $("#cf-name").value.trim(), provider: $("#cf-provider").value,
-          url: $("#cf-url").value.trim(), model: $("#cf-model").value.trim()};
+          url: $("#cf-url").value.trim(), model: $("#cf-model").value.trim(), light: $("#cf-light").checked};
 }
 function say(el, ok, text) { el.className = "result " + (ok ? "ok" : "bad"); el.textContent = text; }
 

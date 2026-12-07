@@ -73,6 +73,8 @@ class Model:
         self.key = (key or env.get("UTP_LLM_KEY") or env.get(f"{self.provider.upper()}_API_KEY")
                     or (c.get("key") if same else "") or "")
         self.timeout = timeout
+        # a small local model: the app sends it shorter prompts, and Ollama is asked to skip the thinking step
+        self.light = bool(c.get("light")) and same
 
     def __repr__(self):
         return f"Model({self.provider}, {self.model} @ {self.url})"
@@ -138,6 +140,11 @@ class Model:
             body["stream"] = True
         return body
 
+    def _no_think(self):
+        """Ollama skips a hybrid model's thinking step (qwen3:1.7b, 8b) when asked; a thinking-only model (qwen3:4b)
+        thinks anyway, so pick an instruct model (qwen3:4b-instruct) for a small computer."""
+        return {"reasoning_effort": "none"} if self.light and self.provider == "ollama" else {}
+
     def chat(self, messages, json_mode=False, temperature=0.3, max_tokens=4096, response_format=None):
         """messages: [{"role": "system"|"user"|"assistant", "content": text}] -> reply text.
         response_format: passed to an OpenAI-compatible server as is (structured.py chooses it)."""
@@ -145,7 +152,8 @@ class Model:
             out = self._json("/v1/messages", self._anthropic_body(messages, temperature, max_tokens))
             text = "".join(b.get("text", "") for b in out.get("content", []) if b.get("type") == "text")
         else:
-            payload = {"model": self.model, "messages": messages, "temperature": temperature, "stream": False}
+            payload = {"model": self.model, "messages": messages, "temperature": temperature, "stream": False,
+                       **self._no_think()}
             if response_format:
                 payload["response_format"] = response_format
             elif json_mode:
@@ -160,7 +168,7 @@ class Model:
             r = self._open("/v1/messages", self._anthropic_body(messages, temperature, max_tokens, stream=True))
         else:
             r = self._open("/chat/completions", {"model": self.model, "messages": messages,
-                                                 "temperature": temperature, "stream": True})
+                                                 "temperature": temperature, "stream": True, **self._no_think()})
         thinking = False
         with r:
             for raw in r:

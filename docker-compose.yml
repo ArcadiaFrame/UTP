@@ -51,8 +51,9 @@ services:
       - "8880"
 
   # Ollama (profile llm): a small local model. In Settings > Models add an Ollama connection at
-  # http://ollama:11434/v1, then pull a model: docker compose exec ollama ollama pull qwen3:4b
-  # (qwen3:4b fits 8 GB of memory; qwen3:8b wants 16 GB). With an NVIDIA GPU, add a deploy.resources block.
+  # http://ollama:11434/v1, then pull a model: docker compose exec ollama ollama pull qwen3:8b
+  # (qwen3:8b wants 16 GB of memory; on 8 GB use qwen3:4b-instruct and tick "Small model" on the connection).
+  # With an NVIDIA GPU, add a deploy.resources block.
   ollama:
     image: ollama/ollama:latest
     profiles: ["llm"]

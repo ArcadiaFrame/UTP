@@ -193,7 +193,9 @@ def languages():
 
 
 # ---------- chat ----------
-def system_prompt(language, mode, messages, files, resolver=None):
+def system_prompt(language, mode, messages, files, resolver=None, light=False):
+    """light: for a small local model (a connection marked "small model"): fewer, shorter dictionary entries, no
+    design notes or README, shorter files, and a reminder to keep to the entries."""
     resolve_file = resolver or resolve
     parts = []
     if language:
@@ -206,8 +208,8 @@ def system_prompt(language, mode, messages, files, resolver=None):
         else:
             parts.append(llm.section("Assistant in the app"))
         recent = " ".join(m["content"] for m in messages[-4:] if m["role"] == "user")
-        parts.append(llm.context(pack, recent, limit=40))
-        notes = X.design_notes(pack, 2500)
+        parts.append(llm.context(pack, recent, limit=15 if light else 40, compact=light))
+        notes = "" if light else X.design_notes(pack, 2500)
         if notes and mode != "tutor":
             parts.append("Design notes for this language:\n" + notes)
     else:
@@ -216,14 +218,17 @@ def system_prompt(language, mode, messages, files, resolver=None):
                      "Help the person design, build, learn and write in their languages. When they ask for new "
                      "vocabulary, suggest the Grow tool or `utp.py expand` rather than inventing words.")
         readme = REPO / "README.md"
-        if readme.exists():
+        if readme.exists() and not light:
             parts.append(readme.read_text(encoding="utf-8")[:3000])
     for rel in files or []:
         try:
             p = resolve_file(rel)
-            parts.append(f"File {rel}:\n```\n{p.read_text(errors='replace', encoding='utf-8')[:20000]}\n```")
+            parts.append(f"File {rel}:\n```\n{p.read_text(errors='replace', encoding='utf-8')[:4000 if light else 20000]}\n```")
         except Exception as e:
             parts.append(f"(could not read {rel}: {e})")
+    if light and language:
+        parts.append("Keep answers short. Use only words from the dictionary entries above; if a word is not there, "
+                     "say so rather than making one up.")
     return "\n\n".join(parts)
 
 
@@ -987,8 +992,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def chat(self, b):
         messages = [m for m in b.get("messages", []) if m.get("role") in ("user", "assistant") and m.get("content")]
-        system = system_prompt(b.get("language"), b.get("mode", "assistant"), messages, b.get("files"), resolver=self._path)
         model = M.Model(connection=b.get("connection") or None, role="chat")
+        system = system_prompt(b.get("language"), b.get("mode", "assistant"), messages, b.get("files"), resolver=self._path,
+                               light=model.light)
         # on a shared server the app's chat is kept for its person (the page sends "chat": an id, or "new")
         keep = self.server_mode and self.user and "chat" in b
         self._sse_start()

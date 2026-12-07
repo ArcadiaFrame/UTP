@@ -30,7 +30,8 @@ OLLAMA_URL = "http://localhost:11434"
 WEBUI_URL = "http://localhost:3000"
 # small multilingual models by the memory they leave room for (Ollama library tags); --model picks any other
 MODELS = [(0, "qwen3:1.7b", "about 1.4 GB; fast on a CPU, plain translation"),
-          (7, "qwen3:4b", "about 2.6 GB; the best fit for 8 GB machines such as a Surface Pro 5"),
+          (7, "qwen3:4b-instruct", "about 2.5 GB; the best fit for 8 GB machines such as a Surface Pro 5 (no thinking "
+                                   "step, so it answers sooner than qwen3:4b)"),
           (14, "qwen3:8b", "about 5 GB; for 16 GB of memory"),
           (30, "qwen3:14b", "about 9 GB; for 32 GB, or a GPU")]
 SERVICES = ("kokoro", "ollama", "webui", "watchtower")
@@ -115,7 +116,7 @@ def status():
         "tools": {t: bool(shutil.which(t)) for t in ("git", "uv", "docker", "ollama", "winget", "brew")},
         "docker": docker,
         "kokoro": {"url": kokoro, "up": k_code == 200, "installed_here": native.exists()},
-        "ollama": {"url": OLLAMA_URL, "up": o_code == 200, "installed": bool(shutil.which("ollama")), "models": models},
+        "ollama": {"url": OLLAMA_URL, "up": o_code == 200, "installed": bool(ollama_exe()), "models": models},
         "webui": {"url": WEBUI_URL, "up": w_code == 200},
         "recommended_model": recommend_model(mem),
     }
@@ -255,10 +256,20 @@ def _write_launcher(title, cmd, cwd, path=None):
 
 
 # ---------- Ollama ----------
+def ollama_exe():
+    """Ollama's program: on the PATH, or where its Windows installer puts it (a terminal opened before the install
+    does not have it on its PATH yet)."""
+    found = shutil.which("ollama")
+    if found or os.name != "nt":
+        return found
+    exe = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", "ollama.exe")
+    return exe if os.path.exists(exe) else None
+
+
 def plan_ollama(model=None, install=False):
     model = model or recommend_model()["model"]
     steps = []
-    if not shutil.which("ollama"):
+    if not ollama_exe():
         if not install:
             return {"how": "missing", "model": model, "downloads": "", "where": "",
                     "note": "Ollama is not installed. Install it from https://ollama.com/download, or have it "
@@ -275,7 +286,7 @@ def setup_ollama(log, model=None, install=False):
     if p["how"] == "missing":
         raise RuntimeError(p["note"])
     log(f"Ollama: downloads {p['downloads']}; goes to {p['where']}.")
-    if not shutil.which("ollama"):
+    if not ollama_exe():
         if os.name == "nt" and shutil.which("winget"):
             _run(["winget", "install", "--id", "Ollama.Ollama", "-e", "--accept-source-agreements",
                   "--accept-package-agreements"], log)
@@ -283,17 +294,19 @@ def setup_ollama(log, model=None, install=False):
             _run(["brew", "install", "ollama"], log)
         else:
             raise RuntimeError("install Ollama from https://ollama.com/download, then run this again")
-    exe = shutil.which("ollama") or os.path.expandvars(r"%LOCALAPPDATA%\Programs\Ollama\ollama.exe")
+    exe = ollama_exe()
     if _get(OLLAMA_URL + "/api/tags")[0] != 200:
         _detached([exe, "serve"], str(services_dir()), services_dir() / "ollama.log")
         if not _wait_up(OLLAMA_URL + "/api/tags", log, 60, "Ollama"):
             raise RuntimeError(f"Ollama did not start; see {services_dir() / 'ollama.log'}")
     _run([exe, "pull", p["model"]], log)
-    cid = C.upsert_connection({"name": "Ollama (this computer)", "provider": "ollama",
-                               "url": OLLAMA_URL + "/v1", "model": p["model"]}) if not _has_connection(p["model"]) else None
+    light = (memory_gb() or 8) < 15                    # under 16 GB: short prompts and no thinking step
+    cid = C.upsert_connection({"name": f"Ollama here: {p['model']}", "provider": "ollama", "url": OLLAMA_URL + "/v1",
+                               "model": p["model"], "light": light}) if not _has_connection(p["model"]) else None
     if cid:
         C.update({"roles": {"chat": cid}})
-        log(f"added the connection 'Ollama (this computer)' with {p['model']}, used for the chat and tutor")
+        log(f"added the connection 'Ollama here: {p['model']}', used for the chat and tutor"
+            + (" (marked as a small model: short prompts, no thinking step)" if light else ""))
     return {"service": "ollama", "up": True, "model": p["model"]}
 
 

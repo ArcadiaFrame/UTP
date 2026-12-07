@@ -22,9 +22,11 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   (Antonio, Oswald) are in the repository; the kit and its meWho artwork stay private (`.gitignore`). The Files panel
   shows only the language folders.
 - **Local services (6 Dec):** `utp.py setup` and Settings > Local services set up Kokoro (Docker or its own
-  folder), Ollama with a model fitted to the memory (qwen3:4b on the Surface), Open WebUI and Watchtower
-  (`utp/core/setup.py`); the compose file has the same as profiles `llm`, `webui`, `autoupdate`. Nothing is
-  installed until asked; none of it has been run on the Surface yet.
+  folder), Ollama with a model fitted to the memory, Open WebUI and Watchtower (`utp/core/setup.py`); the
+  compose file has the same as profiles `llm`, `webui`, `autoupdate`. Nothing is installed until asked.
+  On the Surface (7 Dec): Kokoro runs from `~/.utp/services` (Start Kokoro after a restart); Ollama has
+  qwen3:1.7b (the chat connection, about 25 s an answer) and qwen3:4b (too slow: it always thinks). Connections
+  marked "Small model" get short prompts and no thinking step. Build stays on the 27B model at 192.168.1.143.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there.
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,

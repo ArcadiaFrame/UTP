@@ -135,7 +135,7 @@ The compose file has three more services, each off until you name its profile:
 
 ```
 docker compose --profile llm --profile webui up -d                # or COMPOSE_PROFILES=llm,webui,autoupdate in .env
-docker compose exec ollama ollama pull qwen3:4b                   # 8 GB of memory; qwen3:8b for 16 GB, qwen3:14b for 32 GB
+docker compose exec ollama ollama pull qwen3:8b                   # 16 GB of memory; qwen3:4b-instruct for 8 GB, qwen3:14b for 32 GB
 ```
 
 Open WebUI is published on this machine only; put it behind the reverse proxy (with its own accounts) to reach it

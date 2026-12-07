@@ -587,10 +587,24 @@ def main():
     check({"machine", "docker", "kokoro", "ollama", "webui", "recommended_model", "plans"} <= set(sv)
           and set(sv["plans"]) == set(SU.SERVICES) and all(p.get("how") for p in sv["plans"].values())
           and (sv["plans"]["ollama"].get("model") == "qwen3:1.7b" or sv["plans"]["ollama"]["how"] == "missing")
-          and bad_service == 400 and SU.recommend_model(7.9)["model"] == "qwen3:4b"
+          and bad_service == 400 and SU.recommend_model(7.9)["model"] == "qwen3:4b-instruct"
           and SU.recommend_model(4)["model"] == "qwen3:1.7b" and SU.recommend_model(64)["model"] == "qwen3:14b",
           "local services: /api/services says what this computer has and what each setup downloads (it installs "
           f"nothing); an unknown service is refused; the model fits the memory {bad_service}")
+    from utp.core import config as C, models as M
+    small = C.upsert_connection({"name": "Small here", "provider": "ollama", "url": "http://127.0.0.1:9/v1",
+                                 "model": "qwen3:1.7b", "light": True})
+    C.upsert_connection({"id": small, "name": "Small here", "provider": "ollama", "url": "http://127.0.0.1:9/v1",
+                         "model": "qwen3:1.7b"})                       # an edit that does not say keeps it light
+    sm, big = M.Model(connection=small), M.Model(connection=small, provider="openai")
+    ask = [{"role": "user", "content": "the star is bright"}]
+    full, light = S.system_prompt("vulcan", "assistant", ask, None), S.system_prompt("vulcan", "assistant", ask, None, light=True)
+    check(sm.light and sm._no_think() == {"reasoning_effort": "none"} and not big.light and big._no_think() == {}
+          and len(light) < len(full) * 0.75 and "| Word | Meaning | Part of speech |\n" in light and "Design notes" not in light
+          and "Use only words from the dictionary" in light,
+          f"small models: a connection marked light gets short prompts ({len(light)} vs {len(full)} characters) and "
+          "Ollama is asked to skip the thinking step; the mark survives an edit")
+    C.delete_connection(small)
     import base64
     up = json.loads(post("/api/sources/add", {"language": "worklang", "tier": "licensed", "files": [
         {"name": "glossary.html", "data": base64.b64encode(b"<html><body><nav>x</nav><p>A thraal is a snow hare.</p></body></html>").decode()}]}, origin))

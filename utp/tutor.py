@@ -163,7 +163,9 @@ def talk(args, inp=input, out=print, llm=None):
         turn = list(messages)
         if pack:
             turn.append({"role": "system", "content": "Look these up; use no word that is not in them:\n"
-                                                      + context(pack, user + " " + last, rows, limit=30)})
+                                                      + context(pack, user + " " + last, rows,
+                                                                limit=12 if getattr(llm, "light", False) else 30,
+                                                                compact=getattr(llm, "light", False))})
         turn.append({"role": "user", "content": user})
         reply = llm.chat(turn, temperature=0.6)
         messages += [{"role": "user", "content": user}, {"role": "assistant", "content": reply}]
