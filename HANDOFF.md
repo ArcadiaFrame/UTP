@@ -27,6 +27,10 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   On the Surface (7 Dec): Kokoro runs from `~/.utp/services` (Start Kokoro after a restart); Ollama has
   qwen3:1.7b (the chat connection, about 25 s an answer) and qwen3:4b (too slow: it always thinks). Connections
   marked "Small model" get short prompts and no thinking step. Build stays on the 27B model at 192.168.1.143.
+  The local model froze the Surface twice (7 Dec: 4 threads, 4096 context, 2.5 GB free with Steam, Discord and
+  the Claude app open). Now guarded (`utp/core/guard.py`): refused unless there is room, below normal priority,
+  one request at a time; the chat uses `utp-edge-qwen3-1.7b` (2 threads, 2048 context). Not yet answered a
+  question since: it needs about 2.7 GB available, and the Surface had 0.7 GB.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there.
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,

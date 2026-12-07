@@ -15,6 +15,7 @@ what it downloads and where it goes before it starts. On a shared server, docker
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -137,16 +138,19 @@ def _run(cmd, log, cwd=None, check=True, env=None):
     return code
 
 
-def _detached(cmd, cwd, logfile, env=None):
-    """Start a long-running server that outlives this program; its output goes to logfile."""
+def _detached(cmd, cwd, logfile, env=None, low=True):
+    """Start a long-running server that outlives this program; its output goes to logfile. low: below normal
+    priority (and its children with it), so a busy model or voice never takes the desktop's turn."""
     out = open(logfile, "ab")
     if os.name != "nt":
+        nice = (lambda: os.nice(10)) if low else None
         return subprocess.Popen(cmd, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env,
-                                start_new_session=True)
+                                start_new_session=True, preexec_fn=nice)
     # Windows: no console window and its own process group (a detached console program loses its output), and out
     # of this program's job if allowed, so closing the app or the terminal does not stop the server
     no_window, group, breakaway = 0x08000000, 0x00000200, 0x01000000
-    for flags in (no_window | group | breakaway, no_window | group):
+    below = 0x00004000 if low else 0
+    for flags in (no_window | group | breakaway | below, no_window | group | below):
         try:
             return subprocess.Popen(cmd, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                     env=env, creationflags=flags)
@@ -211,7 +215,8 @@ def setup_kokoro(log, docker=None):
         if not script.exists():
             raise RuntimeError(f"Kokoro-FastAPI no longer has {script.name}; see its README in {home}")
         uv_dir = os.path.dirname(uv)
-        env = {**os.environ, "PATH": os.pathsep.join([uv_dir, os.environ.get("PATH", "")]), "PYTHONUTF8": "1"}
+        env = {**os.environ, "PATH": os.pathsep.join([uv_dir, os.environ.get("PATH", "")]), "PYTHONUTF8": "1",
+               **_thread_cap()}
         if not (home / ".venv").exists():                 # its start script installs into an environment, not makes one
             _run([uv, "venv", "--python", sys.executable], log, cwd=home, env=env)
         log("installing its packages (PyTorch for the CPU and the rest: a few hundred MB, once)")
@@ -221,7 +226,7 @@ def setup_kokoro(log, docker=None):
              log, cwd=home, env=env)
         start = (["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)] if os.name == "nt"
                  else ["bash", str(script)])
-        _write_launcher("Start Kokoro", start, home, path=uv_dir)
+        _write_launcher("Start Kokoro", start, home, path=uv_dir, env=_thread_cap())
         _detached(start, home, services_dir() / "kokoro.log", env)
         log(f"started; its output is in {services_dir() / 'kokoro.log'}")
     C.update({"speech": {"url": "http://localhost:8880"}})
@@ -241,17 +246,30 @@ def _user_script(name):
     return exe if os.path.exists(exe) else None
 
 
-def _write_launcher(title, cmd, cwd, path=None):
-    """A file to double-click that starts a service again (after a restart). path: a folder to put on its PATH."""
+def _thread_cap():
+    """PyTorch and other math libraries use every processor thread unless told; one per physical core is as fast
+    for a small model and leaves the desktop room."""
+    from . import guard
+    n = str(guard.physical_cores())
+    return {"OMP_NUM_THREADS": n, "MKL_NUM_THREADS": n, "TORCH_NUM_THREADS": n}
+
+
+def _write_launcher(title, cmd, cwd, path=None, env=None):
+    """A file to double-click that starts a service again (after a restart), below normal priority. path: a folder
+    to put on its PATH; env: settings for it."""
     d = services_dir()
     if os.name == "nt":
-        pre = f'set "PATH={path};%PATH%"\r\n' if path else ""
-        (d / f"{title}.bat").write_text(f'@echo off\r\n{pre}cd /d "{cwd}"\r\n' + subprocess.list2cmdline(cmd) + "\r\n",
-                                        encoding="utf-8")
+        pre = f'set "PATH={path};%PATH%"\n' if path else ""
+        pre += "".join(f'set "{k}={v}"\n' for k, v in (env or {}).items())
+        run = 'start "" /BELOWNORMAL /B /WAIT ' + subprocess.list2cmdline(cmd)
+        with open(d / f"{title}.bat", "w", encoding="utf-8", newline="\r\n") as f:   # CRLF once, not \r\r\n
+            f.write(f'@echo off\n{pre}cd /d "{cwd}"\n{run}\n')
     else:
         f = d / f"{title}.sh"
         pre = f'PATH="{path}:$PATH"\nexport PATH\n' if path else ""
-        f.write_text(f'#!/bin/sh\n{pre}cd "{cwd}"\nexec ' + " ".join(f'"{c}"' for c in cmd) + "\n", encoding="utf-8")
+        pre += "".join(f'export {k}="{v}"\n' for k, v in (env or {}).items())
+        f.write_text(f'#!/bin/sh\n{pre}cd "{cwd}"\nexec nice -n 10 ' + " ".join(f'"{c}"' for c in cmd) + "\n",
+                     encoding="utf-8")
         f.chmod(0o755)
 
 
@@ -301,13 +319,70 @@ def setup_ollama(log, model=None, install=False):
             raise RuntimeError(f"Ollama did not start; see {services_dir() / 'ollama.log'}")
     _run([exe, "pull", p["model"]], log)
     light = (memory_gb() or 8) < 15                    # under 16 GB: short prompts and no thinking step
-    cid = C.upsert_connection({"name": f"Ollama here: {p['model']}", "provider": "ollama", "url": OLLAMA_URL + "/v1",
-                               "model": p["model"], "light": light}) if not _has_connection(p["model"]) else None
-    if cid:
+    use = p["model"]
+    if light:
+        use = edge_model(log, exe, p["model"])
+        calm_ollama(log, exe)
+    old = next((c for c in C.load()["connections"] if c.get("provider") == "ollama"
+                and c.get("url", "").startswith(OLLAMA_URL) and c.get("model") in (p["model"], use)), None)
+    cid = C.upsert_connection({"id": old["id"] if old else None, "name": f"Ollama here: {p['model']}", "provider": "ollama",
+                               "url": OLLAMA_URL + "/v1", "model": use, "light": light})
+    if not old:
         C.update({"roles": {"chat": cid}})
-        log(f"added the connection 'Ollama here: {p['model']}', used for the chat and tutor"
-            + (" (marked as a small model: short prompts, no thinking step)" if light else ""))
-    return {"service": "ollama", "up": True, "model": p["model"]}
+    log(f"{'updated' if old else 'added'} the connection 'Ollama here: {p['model']}' ({use})"
+        + (", marked as a small model: short prompts, no thinking step" if light else ""))
+    return {"service": "ollama", "up": True, "model": use}
+
+
+EDGE_CTX = 2048       # enough for the small-model prompt (about 900 tokens) and an answer; 4096 cost 224 MB more
+
+
+def edge_name(model):
+    return "utp-edge-" + re.sub(r"[^a-z0-9.]+", "-", model.lower()).strip("-")
+
+
+def edge_model(log, exe, model):
+    """A copy of model for a small computer (no download: it shares the model's files): one thread per physical
+    core, so the desktop keeps two hyperthreads, and a 2048-token context."""
+    from . import guard
+    name, cores = edge_name(model), guard.physical_cores()
+    spec = services_dir() / f"{name}.Modelfile"
+    spec.write_text(f"FROM {model}\nPARAMETER num_thread {cores}\nPARAMETER num_ctx {EDGE_CTX}\n", encoding="utf-8")
+    _run([exe, "create", name, "-f", str(spec)], log)
+    log(f"made {name}: {model} with {cores} threads (one per core) and a {EDGE_CTX}-token context")
+    return name
+
+
+OLLAMA_CALM = {"OLLAMA_KEEP_ALIVE": "2m",            # unload two minutes after the last request, not five
+               "OLLAMA_MAX_LOADED_MODELS": "1",      # never two models in memory at once
+               "OLLAMA_NUM_PARALLEL": "1",           # one conversation at a time (each one costs its own context)
+               "OLLAMA_CONTEXT_LENGTH": str(EDGE_CTX)}
+
+
+def calm_ollama(log, exe):
+    """Ollama's own settings for a small computer, kept for the user (Windows: user environment variables), then
+    Ollama restarted below normal priority so they take effect."""
+    if os.name != "nt":
+        log("for a small computer, set these for Ollama's service and restart it: "
+            + " ".join(f"{k}={v}" for k, v in OLLAMA_CALM.items()))
+        return
+    import ctypes
+    import winreg
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment", 0, winreg.KEY_SET_VALUE) as key:
+        for k, v in OLLAMA_CALM.items():
+            winreg.SetValueEx(key, k, 0, winreg.REG_SZ, v)
+    ctypes.windll.user32.SendMessageTimeoutW(0xFFFF, 0x001A, 0, "Environment", 0x0002, 2000, None)
+    log("Ollama settings: " + ", ".join(f"{k}={v}" for k, v in OLLAMA_CALM.items()))
+    for image in ("ollama app.exe", "ollama.exe"):
+        subprocess.run(["taskkill", "/IM", image, "/F"], capture_output=True)
+    import time
+    time.sleep(2)
+    tray = os.path.join(os.path.dirname(exe), "ollama app.exe")
+    env = {**os.environ, **OLLAMA_CALM}
+    _detached([tray] if os.path.exists(tray) else [exe, "serve"], os.path.dirname(exe), services_dir() / "ollama.log", env)
+    if not _wait_up(OLLAMA_URL + "/api/tags", log, 60, "Ollama"):
+        raise RuntimeError(f"Ollama did not start again; start it from the Start menu (log: {services_dir() / 'ollama.log'})")
+    log("Ollama restarted below normal priority")
 
 
 def _has_connection(model):

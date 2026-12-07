@@ -127,6 +127,14 @@ python3 utp/utp.py setup watchtower                       # updates those contai
   `qwen3:4b-instruct` or `qwen3:1.7b`. Measured on a Surface Pro 5 (i7-7660U, 8 GB, with other apps open):
   `qwen3:1.7b` answers a Vulcan tutor or translation question through the app in about 25 seconds; `qwen3:4b`
   had not finished after 8 minutes. The first question after starting also waits while the model loads.
+- **It will not freeze the computer.** Ollama decides what a model may use from all of memory, not what is free, and
+  runs it on every processor thread: on the Surface that locked Windows up twice. So before each request to a model
+  on this computer the UTP checks there is room to load it (its size, its working memory and 1 GB for Windows) and
+  otherwise says how much is free and what to close; it puts Ollama below normal priority, and lets one local
+  request run at a time (`utp/core/guard.py`). On a computer under 16 GB the setup also makes an edge copy of the
+  model (`utp-edge-qwen3-1.7b`: one thread per physical core, a 2048-token context, no extra download), sets
+  Ollama to unload after 2 minutes and keep one model at a time, and starts Kokoro below normal priority with its
+  threads capped the same way.
 - **Open WebUI and Watchtower** need Docker. On a server, use the compose file's profiles instead
   (`docs/SERVER.md`, "Optional services").
 - Nothing is sent anywhere: the model and the voice run on this computer.

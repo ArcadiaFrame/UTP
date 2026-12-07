@@ -14,6 +14,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import time
 
 UTP = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(UTP.parent))
@@ -189,6 +190,76 @@ def main():
     docs = db.execute("SELECT COUNT(*) FROM docs").fetchone()[0]
     db.close()
     check(not errors and docs == 4, f"sources: 8 requests opening one library at once index its public files once {errors[:2]}")
+
+    from utp.core.llm import lookup
+    W = lambda key, form, gloss, kind="core", reg="everyday": {"key": key, "x": form, "gloss": gloss, "pos": "noun",
+                                                                  "kind": kind, "register": reg}
+    words = [W("voice", "star", "voice"), W("star", "mune", "star"), W("night", "kihzhoo", "night"),
+             W("drink-hon", "sesar", "drink (to a superior)", reg="honorific"), W("drink", "makha", "drink"),
+             W("translate", "p'i-shele", "translate", "compound"), W("water", "ekas", "water")] + \
+        [W(f"pot-{c}", f"ekas-{c}", f"water vessel {c}", "compound") for c in "abcdef"]
+    keys = lambda q, **kw: [r["key"] for r in lookup(words, q, "x", 15, **kw)]
+    asked, native = keys("Translate: the stars drink tonight."), keys("ekas", weak=2)
+    check(set(asked[:3]) == {"star", "night", "drink"} and "voice" not in asked and "translate" not in asked and asked.index("drink") < asked.index("drink-hon")
+          and native[0] == "water" and len(native) == 3 and "translate" in keys("What is the word for translate?"),
+          f"lookup: English words are not read as the language's words (star), the request's own words are skipped, "
+          f"plain words come before honorifics, tonight finds night, loose matches are capped {asked} {native}")
+
+    from utp.core import guard as G, models as M, setup as SU
+    real = (G.memory, G.need_gb, G.loaded, G.lower_priority)
+    try:
+        G.lower_priority = lambda *a, **k: 0
+        G.memory, G.need_gb, G.loaded = (lambda: (1.0, 8.0)), (lambda url, m: 1.7), (lambda url, m: False)
+        local = M.Model(url="http://localhost:9/v1", model="tiny", provider="ollama")
+        try:
+            local.chat([{"role": "user", "content": "hi"}])
+            refused = ""
+        except M.ModelError as e:
+            refused = str(e)
+        far_ok = True
+        try:
+            G.check("http://192.168.1.20:11434/v1", "tiny")        # another machine: its memory is not ours to judge
+        except G.NoRoom:
+            far_ok = False
+        G.loaded = lambda url, m: True
+        try:
+            G.check("http://127.0.0.1:11434/v1", "tiny")           # already loaded: nothing more to load
+            loaded_ok = True
+        except G.NoRoom:
+            loaded_ok = False
+        G.memory, G.loaded = (lambda: (4.0, 8.0)), (lambda url, m: False)
+        try:
+            G.check("http://127.0.0.1:11434/v1", "tiny")
+            roomy_ok = True
+        except G.NoRoom:
+            roomy_ok = False
+    finally:
+        G.memory, G.need_gb, G.loaded, G.lower_priority = real
+    order, busy = [], threading.Event()
+
+    def hold():
+        with G.one_at_a_time("http://localhost:11434/v1"):
+            order.append("first in"); busy.set(); time.sleep(0.3); order.append("first out")
+    th = threading.Thread(target=hold); th.start(); busy.wait(2)
+    with G.one_at_a_time("http://localhost:11434/v1"):
+        order.append("second in")
+    th.join()
+    check(refused.startswith("Only 1.0 GB of memory is free") and "could freeze" in refused and far_ok and loaded_ok
+          and roomy_ok and order == ["first in", "first out", "second in"],
+          "guard: a model on this computer is refused when it would not fit (with what to do), not when it is loaded "
+          "or there is room or it runs elsewhere; local requests take turns")
+    SU_dir = tmp / "svc"
+    SU_dir.mkdir()
+    real_dir = SU.services_dir
+    try:
+        SU.services_dir = lambda: SU_dir
+        SU._write_launcher("Start Test", ["python", "-c", "pass"], tmp, env={"OMP_NUM_THREADS": "2"})
+    finally:
+        SU.services_dir = real_dir
+    launcher = (SU_dir / ("Start Test.bat" if os.name == "nt" else "Start Test.sh")).read_bytes()
+    check(b"OMP_NUM_THREADS" in launcher and (b"/BELOWNORMAL" in launcher or b"nice -n 10" in launcher)
+          and b"\r\r" not in launcher and SU.edge_name("qwen3:1.7b") == "utp-edge-qwen3-1.7b",
+          "launchers start services below normal priority with their threads capped; the edge model's name")
     srv.shutdown()
     shutil.rmtree(tmp, ignore_errors=True)
     print("\n".join(report))

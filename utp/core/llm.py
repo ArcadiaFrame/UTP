@@ -49,7 +49,27 @@ STOP = set("a an the of to in on at by for with from and or but is are was were 
 IRREGULAR = {"came": "come", "went": "go", "saw": "see", "seen": "see", "said": "say", "gave": "give", "given": "give",
              "took": "take", "ate": "eat", "ran": "run", "knew": "know", "told": "tell", "thought": "think",
              "found": "find", "made": "make", "brought": "bring", "taught": "teach", "spoke": "speak", "wrote": "write",
-             "children": "child", "men": "man", "women": "woman", "feet": "foot", "teeth": "tooth", "felt": "feel"}
+             "children": "child", "men": "man", "women": "woman", "feet": "foot", "teeth": "tooth", "felt": "feel",
+             "tonight": "night", "today": "day", "mice": "mouse", "people": "person", "better": "good", "best": "good"}
+# everyday words first; then the other registers, the coarse and the euphemistic last (a learner asks for the plain word)
+REGISTER_RANK = {"": 0, "everyday": 0, "colloquial": 1, "formal": 1, "technical": 1, "clinical": 1, "intimate": 2,
+                 "honorific": 2, "upward": 2, "downward": 2, "humble": 2, "ceremonial": 2, "sacred": 2, "archaic": 3,
+                 "slang": 3, "euphemism": 3, "vulgar": 4}
+# words of the request itself ("translate: …", "teach me how to say …"), not of what is asked for; looked up only
+# when nothing else is asked (a question about the word for "translate")
+META = set("translate translation teach show explain word words mean means meaning sentence phrase "
+           "language vulcan andorian".split())
+_ENGLISH = {}
+
+
+def _english(rows):
+    """Every word the meanings use: a request's English words are then not mistaken for words of the language that
+    happen to be spelled the same (Vulcan star 'voice', i 'of the')."""
+    key = (id(rows), len(rows))
+    if key not in _ENGLISH:
+        _ENGLISH.clear()
+        _ENGLISH[key] = set(re.findall(r"[a-z]+", " ".join(r["gloss"].lower() for r in rows))) | STOP | set(IRREGULAR)
+    return _ENGLISH[key]
 
 
 def _lemmas(w):
@@ -60,29 +80,44 @@ def _lemmas(w):
     return out
 
 
-def lookup(rows, text, std, limit=40):
-    """Dictionary rows a request needs: by form (conlang text) and by meaning (English text)."""
-    tokens = [w.lower().strip("'") for w in re.findall(r"[A-Za-z'\-]+", text)]
-    forms = set(tokens)
-    content = set().union(*[_lemmas(w) for w in tokens if w not in STOP]) if tokens else set()
+def lookup(rows, text, std, limit=40, weak=None):
+    """Dictionary rows a request needs: by form (words of the language in the text) and by meaning (English words).
+    A word spelled like both (star) is read as English unless most of the text is in the language. Exact meanings
+    come first, base words before compounds, everyday words before other registers. weak: keep at most this many
+    loose matches (one shared word, or a compound that starts with a word in the text): a small model is misled by
+    them."""
+    tokens = [t for t in (w.lower().strip("'-") for w in re.findall(r"[A-Za-z'\-]+", text)) if t]
+    english, known = _english(rows), {r.get(std, "").lower() for r in rows if r.get(std)}
+    native = {t for t in tokens if t in known and t not in english}
+    both = {t for t in tokens if t in known and t in english}
+    ask = META if len([t for t in tokens if t not in STOP and t not in META]) else set()   # "translate: water" wants water
+    words = [t for t in tokens if t not in STOP and t not in ask]
+    forms = native | (both if words and 2 * len(native) >= len(words) else set())
+    content = set().union(*[_lemmas(w) for w in words if w not in native]) if words else set()
     scored = []
     for r in rows:
         form = r.get(std, "").lower()
         head = re.split(r"[,;(:]", r["gloss"].lower())[0].strip()
         head_words = set(re.findall(r"[a-z']+", head)) - STOP
         score = 0
-        if form and (form in forms or form.split("-")[0] in forms):
+        if form and form in forms:
             score = 4
         elif head in content:
             score = 3
         elif head_words and head_words <= content:
             score = 2
-        elif head_words & content and len(head_words) <= 2:
+        elif (head_words & content and len(head_words) <= 2) or (form and form.split("-")[0] in forms):
             score = 1
         if score:
-            scored.append((-score, r.get("kind") == "compound", len(r["gloss"]), r["key"], r))
-    scored.sort(key=lambda x: x[:4])
-    return [x[4] for x in scored[:limit]]
+            scored.append((-score, r.get("kind") == "compound", REGISTER_RANK.get(r.get("register", ""), 2),
+                           len(r["gloss"]), r["key"], r))
+    scored.sort(key=lambda x: x[:5])
+    out = [x[5] for x in scored]
+    if weak is not None:
+        loose = [i for i, x in enumerate(scored) if x[0] == -1][weak:]
+        drop = set(loose)
+        out = [r for i, r in enumerate(out) if i not in drop]
+    return out[:limit]
 
 
 def context(pack, text, rows=None, limit=40, compact=False):
@@ -90,7 +125,7 @@ def context(pack, text, rows=None, limit=40, compact=False):
     for a small model (a shorter prompt is read much sooner on a CPU)."""
     std = pack.meta["derivation"]["standard"]
     rows = rows or pack.rows()
-    hits = lookup(rows, text, std, limit)
+    hits = [r for r in lookup(rows, text, std, limit * 2, weak=4 if compact else None) if r.get(std)][:limit]
     if compact:
         table = "\n".join(f"| {r[std]} | {r['gloss']} | {r['pos']} |" for r in hits if r[std])
         return (grammar_card(pack) + "\n## Dictionary entries for this request\n\n| Word | Meaning | Part of speech |\n"

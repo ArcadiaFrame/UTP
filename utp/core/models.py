@@ -23,6 +23,7 @@ import urllib.parse
 import urllib.request
 
 from . import config as C
+from . import guard as G
 
 PROVIDERS = C.PROVIDERS
 ANTHROPIC_VERSION = "2023-06-01"
@@ -145,7 +146,36 @@ class Model:
         thinks anyway, so pick an instruct model (qwen3:4b-instruct) for a small computer."""
         return {"reasoning_effort": "none"} if self.light and self.provider == "ollama" else {}
 
+    def _local(self):
+        """For a model on this computer: one request at a time, below-normal priority, and room to load it
+        (guard.py); a model elsewhere passes straight through."""
+        model = self
+
+        class Local:
+            def __enter__(self):
+                self.held = G.one_at_a_time(model.url, model.provider)
+                try:
+                    self.held.__enter__()
+                    G.check(model.url, model.model, model.provider)
+                except G.NoRoom as e:
+                    self.held.__exit__(None, None, None)
+                    raise ModelError(str(e)) from None
+                return self
+
+            def __exit__(self, *a):
+                return self.held.__exit__(*a)
+        return Local()
+
     def chat(self, messages, json_mode=False, temperature=0.3, max_tokens=4096, response_format=None):
+        with self._local():
+            return self._chat(messages, json_mode, temperature, max_tokens, response_format)
+
+    def stream(self, messages, temperature=0.5, max_tokens=4096):
+        """Yield the reply in pieces as the model writes it."""
+        with self._local():
+            yield from self._stream(messages, temperature, max_tokens)
+
+    def _chat(self, messages, json_mode=False, temperature=0.3, max_tokens=4096, response_format=None):
         """messages: [{"role": "system"|"user"|"assistant", "content": text}] -> reply text.
         response_format: passed to an OpenAI-compatible server as is (structured.py chooses it)."""
         if self.provider == "anthropic":
@@ -162,8 +192,7 @@ class Model:
             text = out["choices"][0]["message"]["content"] or ""
         return THINK.sub("", text).strip()               # reasoning models put their thinking in <think>
 
-    def stream(self, messages, temperature=0.5, max_tokens=4096):
-        """Yield the reply in pieces as the model writes it."""
+    def _stream(self, messages, temperature=0.5, max_tokens=4096):
         if self.provider == "anthropic":
             r = self._open("/v1/messages", self._anthropic_body(messages, temperature, max_tokens, stream=True))
         else:
