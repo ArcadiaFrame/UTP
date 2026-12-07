@@ -160,10 +160,17 @@ class Model:
                 except G.NoRoom as e:
                     self.held.__exit__(None, None, None)
                     raise ModelError(str(e)) from None
+                local = model.provider == "ollama" and G.is_local(model.url)
+                self.watch = G.Watch(model.url, model.model).__enter__() if local else None
                 return self
 
-            def __exit__(self, *a):
-                return self.held.__exit__(*a)
+            def __exit__(self, kind, err, tb):
+                if self.watch:
+                    self.watch.__exit__(kind, err, tb)
+                self.held.__exit__(kind, err, tb)
+                if self.watch and self.watch.tripped is not None:       # the model was stopped: say why
+                    raise ModelError(self.watch.message()) from None
+                return False
         return Local()
 
     def chat(self, messages, json_mode=False, temperature=0.3, max_tokens=4096, response_format=None):

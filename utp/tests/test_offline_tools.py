@@ -248,6 +248,21 @@ def main():
           and roomy_ok and order == ["first in", "first out", "second in"],
           "guard: a model on this computer is refused when it would not fit (with what to do), not when it is loaded "
           "or there is room or it runs elsewhere; local requests take turns")
+    real_stop, stopped = G.stop_runner, []
+    try:
+        G.stop_runner = lambda url, model: stopped.append(model) or 1
+        w = G.Watch("http://localhost:11434/v1", "tiny", floor=10 ** 6, every=0.05)   # any memory is "too little"
+        with w:
+            time.sleep(0.3)
+        calm = G.Watch("http://localhost:11434/v1", "tiny", floor=-1, every=0.05)
+        with calm:
+            time.sleep(0.2)
+    finally:
+        G.stop_runner = real_stop
+    check(w.tripped is not None and stopped == ["tiny"] and w.message().startswith("Stopped the local model")
+          and calm.tripped is None,
+          "watch: while a local model answers, memory running short stops it at once (and says why); otherwise it "
+          "is left alone")
     SU_dir = tmp / "svc"
     SU_dir.mkdir()
     real_dir = SU.services_dir

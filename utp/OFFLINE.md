@@ -129,9 +129,12 @@ python3 utp/utp.py setup watchtower                       # updates those contai
   had not finished after 8 minutes. The first question after starting also waits while the model loads.
 - **It will not freeze the computer.** Ollama decides what a model may use from all of memory, not what is free, and
   runs it on every processor thread: on the Surface that locked Windows up twice. So before each request to a model
-  on this computer the UTP checks there is room to load it (its size, its working memory and 1 GB for Windows) and
-  otherwise says how much is free and what to close; it puts Ollama below normal priority, and lets one local
-  request run at a time (`utp/core/guard.py`). On a computer under 16 GB the setup also makes an edge copy of the
+  on this computer the UTP checks there is room to load it (its size, its working memory and 0.5 GB for Windows)
+  and otherwise says how much is free and what to close; it puts Ollama below normal priority, lets one local
+  request run at a time, and watches memory every second while the model answers: below 0.3 GB it stops the
+  model at once and says why (`utp/core/guard.py`). Tested on the Surface with the Claude app open (2.75 GB
+  free): eight tutor and translator questions in 11 to 13 seconds each (38 for the first, which loads the
+  model), the desktop never more than 220 ms late and mostly under 15 ms, at least 1 GB left free throughout. On a computer under 16 GB the setup also makes an edge copy of the
   model (`utp-edge-qwen3-1.7b`: one thread per physical core, a 2048-token context, no extra download), sets
   Ollama to unload after 2 minutes and keep one model at a time, and starts Kokoro below normal priority with its
   threads capped the same way.

@@ -29,8 +29,10 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   marked "Small model" get short prompts and no thinking step. Build stays on the 27B model at 192.168.1.143.
   The local model froze the Surface twice (7 Dec: 4 threads, 4096 context, 2.5 GB free with Steam, Discord and
   the Claude app open). Now guarded (`utp/core/guard.py`): refused unless there is room, below normal priority,
-  one request at a time; the chat uses `utp-edge-qwen3-1.7b` (2 threads, 2048 context). Not yet answered a
-  question since: it needs about 2.7 GB available, and the Surface had 0.7 GB.
+  one request at a time, and stopped mid-answer if memory falls below 0.3 GB; the chat uses
+  `utp-edge-qwen3-1.7b` (2 threads, 2048 context). It needs about 2.2 GB available: quit Steam, Discord and
+  the browser from the tray first. Live test (7 Dec): no freeze, 11 to 13 s an answer, 14 of 16 words real
+  (but often the wrong word: "water pot" for child).
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there.
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,
