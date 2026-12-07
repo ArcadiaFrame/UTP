@@ -326,6 +326,7 @@ class Handler(BaseHTTPRequestHandler):
         "/api/sources": ("sources", "linguist"), "/api/sources/search": ("sources_search", "linguist"),
         "/api/sources/passage": ("sources_passage", "linguist"), "/api/attested": ("attested", "linguist"),
         "/api/design": ("design", "linguist"), "/api/sounds": ("sounds", "linguist"), "/api/search": ("web_search", "linguist"),
+        "/api/services": ("services", "off"),              # Kokoro, Ollama, Open WebUI on this computer
     }
     POST = {
         "/api/login": ("login", None), "/api/logout": ("logout", None), "/api/setup": ("first_admin", None),
@@ -353,6 +354,7 @@ class Handler(BaseHTTPRequestHandler):
         "/api/users/save": ("save_user", "admin"), "/api/users/delete": ("delete_user", "admin"),
         "/api/server/settings": ("set_server_settings", "admin"),
         "/api/shortcut": ("shortcut", "off"),              # makes icons on the computer the server runs on
+        "/api/services/setup": ("services_setup", "off"),  # downloads and starts one of them (asked for in Settings)
     }
 
     def do_GET(self):
@@ -961,6 +963,21 @@ class Handler(BaseHTTPRequestHandler):
     def shortcut(self, b):
         from utp.app.launch import install_shortcuts
         self._json({"made": install_shortcuts()})
+
+    def services(self, q):
+        """What this computer has (memory, Docker), what runs, the model that fits, and what each setup downloads."""
+        from utp.core import setup as SU
+        s = SU.status()
+        model = q.get("model") or s["recommended_model"]["model"]
+        s["plans"] = {k: SU.plan(k, model=model, install=q.get("install") == "1") for k in SU.SERVICES}
+        self._json(s)
+
+    def services_setup(self, b):
+        from utp.core import setup as SU
+        if b.get("service") not in SU.SERVICES:
+            return self._error(f"service must be one of {', '.join(SU.SERVICES)}")
+        kw = {"docker": b.get("docker"), "model": b.get("model") or None, "install": bool(b.get("install"))}
+        self._answer(b, lambda log: SU.run(b["service"], log, **kw))
 
     def check_path(self, b):
         p = pathlib.Path(b.get("path", "")).expanduser()

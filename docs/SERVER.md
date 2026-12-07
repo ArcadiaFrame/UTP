@@ -123,6 +123,32 @@ The volume is named after the folder that holds `docker-compose.yml`; `docker vo
 `UTP_KOKORO_URL=http://192.168.1.20:8880` in `.env` and remove the `kokoro` service. With an NVIDIA GPU, use the
 `kokoro-fastapi-gpu` image instead.
 
+## Optional services
+
+The compose file has three more services, each off until you name its profile:
+
+| profile | service | what it is |
+|---|---|---|
+| `llm` | `ollama` | a local model for the chat and tutor; add it in Settings → Models as `http://ollama:11434/v1` |
+| `webui` | `open-webui` | Open WebUI on `127.0.0.1:3000`, using Ollama and reading aloud through Kokoro |
+| `autoupdate` | `watchtower` | pulls new images for `kokoro`, `ollama` and `open-webui` once a day |
+
+```
+docker compose --profile llm --profile webui up -d                # or COMPOSE_PROFILES=llm,webui,autoupdate in .env
+docker compose exec ollama ollama pull qwen3:4b                   # 8 GB of memory; qwen3:8b for 16 GB, qwen3:14b for 32 GB
+```
+
+Open WebUI is published on this machine only; put it behind the reverse proxy (with its own accounts) to reach it
+from elsewhere. The first account made there is its admin. To give it the dictionaries, follow "Setting up a chat
+app" in `LLM-INSTRUCTIONS.md`. With Ollama elsewhere, set `OLLAMA_BASE_URL` in `.env` and leave `llm` off.
+
+Watchtower updates only containers labelled `com.centurylinklabs.watchtower.enable=true`; UTP itself is built from
+the checkout and updated with `git pull`. It mounts the Docker socket, which is root on the host, so leave
+`autoupdate` off if that is not acceptable. The `containrrr/watchtower` image is no longer actively maintained;
+a maintained fork that reads the same labels and settings can be put in its place.
+
+On a single computer without the server, `utp.py setup` does the same for one person (`utp/OFFLINE.md`).
+
 ## Reaching a model server
 
 The app talks to models from inside the container, so `localhost` there means the container itself, not your

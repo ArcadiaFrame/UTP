@@ -2,6 +2,11 @@
 #   1. set UTP_ALLOWED_HOSTS below (or in a .env file next to this one) to the name people use, e.g. utp.example.org
 #   2. docker compose up -d --build
 #   3. point your reverse proxy at 127.0.0.1:8765, open the site, and create the first admin
+# Optional extras, each off until you name its profile (docs/SERVER.md, "Optional services"):
+#   llm         Ollama, a local model for the chat and tutor:  docker compose --profile llm up -d
+#   webui       Open WebUI, a chat page on 127.0.0.1:3000 that uses Ollama and Kokoro
+#   autoupdate  Watchtower: pulls new images for kokoro, ollama and open-webui once a day
+#   or all at once: COMPOSE_PROFILES=llm,webui,autoupdate in .env
 services:
   utp:
     build: .
@@ -40,8 +45,62 @@ services:
   kokoro:
     image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
     restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
     expose:
       - "8880"
 
+  # Ollama (profile llm): a small local model. In Settings > Models add an Ollama connection at
+  # http://ollama:11434/v1, then pull a model: docker compose exec ollama ollama pull qwen3:4b
+  # (qwen3:4b fits 8 GB of memory; qwen3:8b wants 16 GB). With an NVIDIA GPU, add a deploy.resources block.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    volumes:
+      - ollama-data:/root/.ollama
+    expose:
+      - "11434"
+
+  # Open WebUI (profile webui): a chat page beside UTP, on this machine only. It talks to Ollama (profile llm,
+  # or set OLLAMA_BASE_URL to yours) and reads aloud through Kokoro. The first account made there is its admin.
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    profiles: ["webui"]
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      AUDIO_TTS_ENGINE: openai
+      AUDIO_TTS_OPENAI_API_BASE_URL: http://kokoro:8880/v1
+      AUDIO_TTS_OPENAI_API_KEY: not-needed
+      AUDIO_TTS_MODEL: kokoro
+      AUDIO_TTS_VOICE: af_heart
+    volumes:
+      - open-webui-data:/app/backend/data
+    ports:
+      - "127.0.0.1:${WEBUI_PUBLISH_PORT:-3000}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Watchtower (profile autoupdate): once a day, pulls new images for the services labelled above and restarts
+  # them; UTP itself is built from this checkout, so update it with git pull (docs/SERVER.md). It needs the
+  # Docker socket, which is root on this host: leave this profile off if that is not acceptable.
+  watchtower:
+    image: containrrr/watchtower:latest
+    profiles: ["autoupdate"]
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      WATCHTOWER_LABEL_ENABLE: "true"
+      WATCHTOWER_CLEANUP: "true"
+      WATCHTOWER_POLL_INTERVAL: "86400"
+
 volumes:
   utp-data:
+  ollama-data:
+  open-webui-data:

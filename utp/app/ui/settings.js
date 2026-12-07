@@ -76,6 +76,13 @@ async function renderSettings() {
         <label>Voice (blank: each language's own) <input id="sp-voice" value="${esc(SET.speech.voice || "")}" placeholder="bm_george"></label></div>
         <div class="row"><button data-sp-test>Test</button><button class="primary" data-sp-save>Save</button><span class="result" id="sp-result"></span></div></div>
     </section>
+    <section ${SESSION ? "hidden" : ""}>
+      <div><h2>Local services</h2><p class="lead">Optional programs that run on this computer: Kokoro reads words aloud
+      on the CPU (about 1 GB of memory); Ollama runs a small model for the chat and the Lab's tutor; Open WebUI is a chat
+      page beside the UTP; Watchtower keeps their Docker containers up to date. Each says what it downloads before you
+      start it. Nothing is installed until you press its button. From a terminal: <span class="mono">utp.py setup</span>.</p></div>
+      <div class="form" id="ls-body"><span class="muted">Looking at this computer…</span></div>
+    </section>
     <section>
       <div><h2>Folders</h2><p class="lead">Where new languages are made, and other folders to show in the file list (your writing, research, exports). Changing the languages folder does not move existing languages.</p></div>
       <div class="form">
@@ -266,6 +273,57 @@ function bindSettings() {
   });
   v.querySelector("[data-shortcut]")?.addEventListener("click", async () => {
     const r = await api("/api/shortcut", {}); say($("#ap-result"), true, r.made.join(" · "));
+  });
+  if (!SESSION && $("#ls-body")) loadServices();
+}
+
+/* ---------- Local services: Kokoro, Ollama, Open WebUI, Watchtower ---------- */
+const SERVICE_NAMES = {kokoro: "Kokoro (speech)", ollama: "Ollama (a local model)", webui: "Open WebUI", watchtower: "Watchtower (updates)"};
+async function loadServices(model) {
+  const box = $("#ls-body"); if (!box) return;
+  const install = $("#ls-install")?.checked, docker = $("#ls-docker")?.checked;
+  let s;
+  try { s = await api(`/api/services?model=${encodeURIComponent(model || "")}&install=${install ? 1 : 0}`); }
+  catch (e) { if (box.isConnected) box.innerHTML = `<span class="result bad">${esc(e.message)}</span>`; return; }
+  if (!box.isConnected) return;                  // Settings was drawn again while this was asked: that one asks for itself
+  const m = s.machine, rec = s.recommended_model, state = {
+    kokoro: s.kokoro.up ? `running at ${s.kokoro.url}` : s.kokoro.installed_here ? "set up here, not running (Start Kokoro)" : "not running",
+    ollama: s.ollama.up ? `running${s.ollama.models.length ? ": " + s.ollama.models.join(", ") : ", no models yet"}` : s.ollama.installed ? "installed, not running" : "not installed",
+    webui: s.webui.up ? `running at ${s.webui.url}` : "not running",
+    watchtower: s.docker ? "runs inside Docker" : "needs Docker",
+  };
+  box.innerHTML = `<p class="lead">This computer: ${esc(m.system)}, ${esc(m.memory_gb ?? "?")} GB of memory, ${esc(m.cpus)} processors;
+      Docker ${s.docker ? "running" : s.tools.docker ? "installed, not running" : "not installed"}.
+      For its memory: <b class="mono">${esc(rec.model)}</b> (${esc(rec.note)}).</p>
+    <div class="grid2">
+      <label>Model for Ollama <input id="ls-model" value="${esc(model || rec.model)}" placeholder="${esc(rec.model)}"></label>
+      <span class="row" style="align-self:end;gap:14px">
+        <label class="row"><input type="checkbox" id="ls-install" ${install ? "checked" : ""}> Install Ollama itself too</label>
+        <label class="row" title="Kokoro only: in a Docker container rather than its own folder"><input type="checkbox" id="ls-docker" ${docker ?? s.docker ? "checked" : ""} ${s.docker ? "" : "disabled"}> Kokoro in Docker</label></span>
+    </div>
+    ${Object.keys(SERVICE_NAMES).map(k => { const p = s.plans[k]; return `<div class="row" style="align-items:flex-start;gap:10px">
+      <b style="min-width:190px">${SERVICE_NAMES[k]}</b>
+      <span style="flex:1"><span class="${/running/.test(state[k]) && !/not/.test(state[k]) ? "good" : "muted"}">${esc(state[k])}</span><br>
+        <span class="muted" style="font-size:12.5px">${p.how === "missing" ? esc(p.note) : `Downloads ${esc(p.downloads)}; ${esc(p.where)}.`}</span></span>
+      <button data-ls-setup="${k}" ${p.how === "missing" ? "disabled" : ""}>Set up</button></div>`; }).join("")}
+    <pre class="log" id="ls-log" hidden></pre><span class="result" id="ls-result"></span>`;
+  const refresh = () => loadServices($("#ls-model").value.trim());
+  $("#ls-install").onchange = refresh; $("#ls-model").onchange = refresh;
+  box.querySelectorAll("[data-ls-setup]").forEach(b => b.onclick = async () => {
+    const service = b.dataset.lsSetup, p = s.plans[service];
+    if (!confirm(`Set up ${SERVICE_NAMES[service]}?\n\nIt downloads ${p.downloads}.\nIt goes to ${p.where}.`)) return;
+    const log = $("#ls-log"); log.hidden = false; log.textContent = "";
+    box.querySelectorAll("[data-ls-setup]").forEach(x => x.disabled = true);
+    try {
+      await stream("/api/services/setup", {service, stream: true, model: $("#ls-model").value.trim(), install: $("#ls-install").checked,
+                                            docker: service === "kokoro" && s.docker ? $("#ls-docker").checked : undefined}, ev => {
+        if (ev.line !== undefined) { log.textContent += ev.line + "\n"; log.scrollTop = log.scrollHeight; }
+        if (ev.done) log.textContent += `\n${ev.up === false ? "Started, but not answering yet. " + (ev.note || "") : "Done."}\n`;
+      });
+      if (service === "kokoro" || service === "ollama") SET = await api("/api/settings");
+      await loadServices($("#ls-model")?.value.trim());
+      $("#ls-log").hidden = false; $("#ls-log").textContent = log.textContent;
+    } catch (e) { log.textContent += `\nStopped: ${e.message}\n`; box.querySelectorAll("[data-ls-setup]").forEach(x => x.disabled = false); }
   });
 }
 

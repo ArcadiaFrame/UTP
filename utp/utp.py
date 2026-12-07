@@ -41,6 +41,12 @@ Settings (also on the app's Settings page; saved in ~/.utp/config.json)
   python3 utp/utp.py models [--role build]     the models a connection's server offers
   python3 utp/utp.py shortcut                  a desktop and menu shortcut that opens the app with a double-click
 
+Local services (optional; each says what it downloads first, --dry to only see that; also Settings > Local services)
+  python3 utp/utp.py setup                     what this computer has and runs, and the model that fits its memory
+  python3 utp/utp.py setup kokoro [--docker|--native]   Kokoro-FastAPI on the CPU: read-aloud for every language
+  python3 utp/utp.py setup ollama [--model qwen3:4b] [--install]   a small local model for the chat and tutor
+  python3 utp/utp.py setup webui | watchtower  Open WebUI beside the UTP, and container updates (both need Docker)
+
 Language packs
   python3 utp/utp.py packs                     list language packs
   python3 utp/utp.py tree vulcan               family tree of branches
@@ -325,6 +331,9 @@ def main(argv):
     ap.add_argument("--ai", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--canon", action="store_true", help="new: a canon language, taken in from its sources (starts empty, private)")
+    ap.add_argument("--docker", action="store_true", help="setup kokoro: in a Docker container")
+    ap.add_argument("--native", action="store_true", help="setup kokoro: without Docker")
+    ap.add_argument("--install", action="store_true", help="setup ollama: install Ollama itself too (winget, Homebrew)")
     a = ap.parse_args(argv)
     a.file = a.rest[0] if a.rest else None
     if a.cmd == "packs":
@@ -388,6 +397,29 @@ def main(argv):
             return 1
     if a.cmd in ("sources", "audit", "attest", "design", "sounds"):
         return cmd_workshop(a)
+    if a.cmd == "setup":
+        from utp.core import setup as SU
+        if not a.pack or a.pack == "status":
+            print(SU.text(SU.status()))
+            return 0
+        if a.pack not in SU.SERVICES:
+            print(f"setup what? {', '.join(SU.SERVICES)}")
+            return 1
+        kw = {"docker": True if a.docker else False if a.native else None, "model": a.model, "install": a.install}
+        p = SU.plan(a.pack, **kw)
+        if p.get("note") and p.get("how") == "missing":
+            print(p["note"])
+            return 1
+        print(f"{a.pack}: downloads {p['downloads']}\n  goes to {p['where']}")
+        if a.dry:
+            return 0
+        try:
+            r = SU.run(a.pack, print, **kw)
+        except Exception as e:
+            print(f"stopped: {e}")
+            return 1
+        print(json.dumps(r))
+        return 0
     if a.cmd == "shortcut":
         from utp.app import launch
         for line in launch.install_shortcuts():

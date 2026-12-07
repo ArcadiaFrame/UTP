@@ -577,6 +577,20 @@ def main():
           and all(f'[data-palette="{k}"]' in lc_css for k in ("tng", "voyager", "utopia", "tos")) and '[data-glass="on"]' in lc_css,
           "terminal: LCARS colours (Cerritos, Titan, TNG, Voyager, Utopia, TOS), a Custom mix (bad colours dropped), glass "
           "and the LCARS shape reach every page; unknown choices fall back")
+    from utp.core import setup as SU
+    sv = json.loads(get("/api/services?model=qwen3:1.7b"))
+    try:
+        post("/api/services/setup", {"service": "nope"}, origin)
+        bad_service = None
+    except urllib.error.HTTPError as e:
+        bad_service = e.code
+    check({"machine", "docker", "kokoro", "ollama", "webui", "recommended_model", "plans"} <= set(sv)
+          and set(sv["plans"]) == set(SU.SERVICES) and all(p.get("how") for p in sv["plans"].values())
+          and (sv["plans"]["ollama"].get("model") == "qwen3:1.7b" or sv["plans"]["ollama"]["how"] == "missing")
+          and bad_service == 400 and SU.recommend_model(7.9)["model"] == "qwen3:4b"
+          and SU.recommend_model(4)["model"] == "qwen3:1.7b" and SU.recommend_model(64)["model"] == "qwen3:14b",
+          "local services: /api/services says what this computer has and what each setup downloads (it installs "
+          f"nothing); an unknown service is refused; the model fits the memory {bad_service}")
     import base64
     up = json.loads(post("/api/sources/add", {"language": "worklang", "tier": "licensed", "files": [
         {"name": "glossary.html", "data": base64.b64encode(b"<html><body><nav>x</nav><p>A thraal is a snow hare.</p></body></html>").decode()}]}, origin))

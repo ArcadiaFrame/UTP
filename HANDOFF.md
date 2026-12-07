@@ -21,6 +21,10 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   glass and glow: `utp/app/ui/lcars.css`, `paint.js`, Settings > Appearance. Only the colours and the OFL fonts
   (Antonio, Oswald) are in the repository; the kit and its meWho artwork stay private (`.gitignore`). The Files panel
   shows only the language folders.
+- **Local services (6 Dec):** `utp.py setup` and Settings > Local services set up Kokoro (Docker or its own
+  folder), Ollama with a model fitted to the memory (qwen3:4b on the Surface), Open WebUI and Watchtower
+  (`utp/core/setup.py`); the compose file has the same as profiles `llm`, `webui`, `autoupdate`. Nothing is
+  installed until asked; none of it has been run on the Surface yet.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there.
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,

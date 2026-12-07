@@ -81,7 +81,8 @@ EPUB) is read with Python alone. For search by meaning as well as by words, pull
 
 ## 3. Kokoro speech (optional)
 
-Run Kokoro-FastAPI in Docker on any machine with a GPU to spare, or on CPU:
+Run Kokoro-FastAPI in Docker on any machine with a GPU to spare, or on CPU (or let `utp.py setup kokoro` do it,
+with or without Docker: see "Local services" below):
 
 ```
 docker run -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest      # or kokoro-fastapi-gpu:latest
@@ -95,6 +96,34 @@ What to expect:
 - Kokoro has no ɬ and no ejective stops. The Vulcan pack says ɬ as ʃl and an ejective as a stop plus a glottal stop; change `speech` → `map` in `packs/vulcan/pack.json` to taste.
 - Stress is still an open design question. First-syllable stress is a placeholder.
 - The voice is `bm_george` by default. Try `am_onyx`, `bm_lewis` or a voice blend.
+
+## Local services: set up Kokoro and a small model here
+
+`utp.py setup` (or **Settings → Local services** in the app) puts the optional programs on this computer for you.
+Each one says what it downloads and where it goes before anything starts, and `--dry` shows only that.
+
+```
+python3 utp/utp.py setup                                  # this computer's memory, Docker, what runs, the model that fits
+python3 utp/utp.py setup kokoro                           # Kokoro-FastAPI on the CPU: Docker if it runs, else its own folder
+python3 utp/utp.py setup kokoro --native                  # without Docker: git, uv, then ~/.utp/services/kokoro-fastapi
+python3 utp/utp.py setup ollama --model qwen3:4b          # pull a model into Ollama and add it as the chat connection
+python3 utp/utp.py setup ollama --install                 # install Ollama itself first (winget on Windows, Homebrew on macOS)
+python3 utp/utp.py setup webui                            # Open WebUI on http://localhost:3000, using Ollama and Kokoro (Docker)
+python3 utp/utp.py setup watchtower                       # updates those containers once a day (Docker)
+```
+
+- **Kokoro** runs on the CPU in about 1 GB of memory, so it suits a laptop such as a Surface Pro 5. Set up
+  without Docker, it gets a **Start Kokoro** launcher in `~/.utp/services`; the speech address in Settings is
+  set to `http://localhost:8880` either way.
+- **A local model** wants memory. The setup suggests one by what this computer has: `qwen3:1.7b` under 7 GB,
+  `qwen3:4b` for 8 GB (a Surface Pro 5), `qwen3:8b` for 16 GB, `qwen3:14b` from 32 GB. These are multilingual
+  and good enough for the chat and the tutor, because the UTP gives the model the dictionary entries for each
+  question (the "dictionary-first" chat): the model writes the sentence, the dictionary supplies the words.
+  Growing languages (`expand`, `sentences`) is better done with a larger model or a hosted one: keep a second
+  connection for **build**.
+- **Open WebUI and Watchtower** need Docker. On a server, use the compose file's profiles instead
+  (`docs/SERVER.md`, "Optional services").
+- Nothing is sent anywhere: the model and the voice run on this computer.
 
 ## 4. Lessons
 
