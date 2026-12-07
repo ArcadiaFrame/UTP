@@ -4889,3 +4889,71 @@ measure-tool,measuring rod,noun,making,compound,,{measure}+{instrument},,,,every
 grater,grater,noun,making,compound,,{rough}-{rub}+{instrument},,,,everyday,Classical,,,"Built: grate-tool, with -sowash"
 stirrer,stirring stick,noun,making,compound,,{spoon}-{turn}+{instrument},,,,everyday,Classical,,,"Built: stir-tool, with -sowash"
 sieve-tool,winnowing fan,noun,making,compound,,{wind}-{grain}-{tor}+{instrument},,,,everyday,Classical,,,"Built: winnow-tool, with -sowash"
+dung-oath,shit! (coarse oath at a mishap),interjection,speech,compound,,{dung}-{pejorative},,,,vulgar,Classical,,,"Built: dung with the pejorative ending: the commonest old oath, said at a mishap"
+dungy,"shitty, worthless (coarse)",adjective,quality,compound,,{dung}+{adjectival},,,,vulgar,Classical,,,Built from older words
+dung-head,shithead (coarse insult),noun,speech,compound,,{dung}-{head},,,,vulgar,Tribal,,,Built from older words
+dung-eater,dung-eater (coarse insult: one who will swallow anything),noun,speech,compound,,{dung}-{eat}-{ve},,,,vulgar,Tribal,,,Built from older words
+dung-mouth,"foul-mouth, one whose speech is dung (coarse)",noun,speech,compound,,{dung}-{mouth},,,,vulgar,Tribal,,,Built from older words
+dung-born,"dung-born, low-born (coarse insult)",adjective,speech,compound,,{dung}-{birth}+{participle-ik},,,,vulgar,Classical,,,Built from older words
+mate-oath,fuck! (coarse oath),interjection,speech,compound,,{mate-v}-{pejorative},,,,vulgar,Classical,,,Built: the coarse verb with the pejorative ending; sex words become oaths in many languages
+mating-adj,fucking (coarse intensifier: that fucking sehlat),adjective,speech,compound,,{mate-v}+{adjectival},,,,vulgar,Classical,,,Built from older words
+mate-er,fucker (coarse insult),noun,speech,compound,,{mate-v}-{ve},,,,vulgar,Tribal,,,Built from older words
+mother-mater,motherfucker (the worst kin insult of the tribes),noun,speech,compound,,{mother}-{mate-v}-{ve},,,,vulgar,Tribal,,,"Built: culture: the insult falls on the mother, the most-guarded kin, as in many languages"
+sehlat-mater,sehlat-fucker (herders' coarse insult),noun,speech,compound,,{sehlat}-{mate-v}-{ve},,,,vulgar,Tribal,,,Built: herding peoples insult with their own beasts
+mated-ruined,"fucked, ruined beyond use (coarse)",adjective,quality,compound,,{mate-v}+{participle-ik},,,,vulgar,Classical,,,Built from older words
+penis-insult,prick (coarse insult),noun,speech,compound,,{penis-v}-{pejorative},,,,vulgar,Classical,,,Built from older words
+vagina-insult,cunt (the coarsest insult),noun,speech,compound,,{vagina-v}-{pejorative},,,,vulgar,Classical,,,Built from older words
+arse-insult,"ass, arse (coarse insult: a fool)",noun,speech,compound,,{arse}-{pejorative},,,,vulgar,Classical,,,Built from older words
+arse-hole,"arsehole (coarse: of the body, and of a person)",noun,body,compound,,{arse}-{hole},,,,vulgar,Tribal,,,Built from older words
+hand-licker,"toady, arse-licker (coarse: one who licks the hands of the powerful)",noun,speech,compound,,{hand}-{lick}-{ve},,,,vulgar,Tribal,,,"Built: culture: Vulcan hands are intimate, so licking them is servile and obscene at once"
+piss-coarse,piss (coarse),noun,body,compound,,{urinate}-{water}-{pejorative},,,,vulgar,Classical,,,Built from older words
+fart-er,"farter, windbag (coarse insult)",noun,speech,compound,,{belly}-{wind}-{ve},,,,vulgar,Tribal,,,Built from older words
+slime-belly,"slime-belly, coward (coarse)",noun,speech,compound,,{wet}-{mud}-{belly},,,,vulgar,Tribal,,,Built from older words
+worm-insult,"crawler, worm (coarse insult)",noun,speech,compound,,{worm}-{pejorative},,,,vulgar,Classical,,,Built from older words
+louse-insult,"parasite, louse (coarse insult)",noun,speech,compound,,{louse}-{pejorative},,,,vulgar,Classical,,,Built from older words
+beast-born,born of beasts (coarse insult: no better than an animal),adjective,speech,compound,,{beast}-{birth}+{participle-ik},,,,vulgar,Classical,,,Built from older words
+god-curse,damn it! (oath: the gods' curse),interjection,speech,compound,,{deity}-{curse-v},,,,vulgar,Classical,,,Built: the pre-Reform oath: the gods are called to curse
+god-cursed,"damned, god-cursed",adjective,speech,compound,,{deity}-{curse-v}+{participle-ik},,,,vulgar,Classical,,,Built from older words
+sun-burn-curse,sun-burn you! (curse: may the sun burn you),interjection,speech,compound,,{sun}-{burn},,,,vulgar,Tribal,,,Built: the desert's oldest threat
+sand-curse,"eat sand! (curse: be gone, and die in the desert)",phrase,speech,compound,,{sand}-{eat},,,,vulgar,Tribal,,,"Built: culture: exile into the desert was death, so 'eat sand' is 'go and die'"
+katra-curse,katra-lost! (the gravest curse: may your katra go unkept),interjection,speech,compound,,{katra}-{lose}+{participle-ik},,,,vulgar,Classical,,,Built: culture: a katra not carried to the Hall of Ancient Thought is lost for ever
+ancestor-shamer,shamer of ancestors (grave insult),noun,speech,compound,,{ancestors}-{shame}+{causative}-{ve},,,,vulgar,Classical,,,Built from older words
+lineage-stain,"disgrace to the lineage, stain on the House (grave insult)",noun,speech,compound,,{lineage}-{shame},,,,vulgar,Classical,,,Built from older words
+bondless-born,"bastard, born outside a bond (insult)",adjective,speech,compound,,{without}-{koon}-{birth}+{participle-ik},,,,vulgar,Classical,,,Built: culture: a child belongs to a House through the parents' bond
+lematya-born,spawn of a le-matya (insult: a vicious person),adjective,speech,compound,,{lematya}-{birth}+{participle-ik},,,,vulgar,Classical,,,Built from older words
+serpent-tongue,"serpent-tongue, liar (insult)",noun,speech,compound,,{serpent}-{tongue},,,,vulgar,Tribal,,,Built from older words
+half-reasoner,half-reasoner (cutting: one who stops at the first answer),noun,mind,compound,,{half}-{reason}-{tor}-{ve},,,,formal,Unified,,,"Built: the Reform's insults go to the mind, not the body"
+child-minded,child-minded (cutting: reasons like a child),adjective,mind,compound,,{infant}-{kash}+{adjectival},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+untaught,"untaught, of an untrained mind (cutting)",adjective,mind,compound,,{without}-{teach}+{participle-ik},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+slow-minded,slow-minded (cutting),adjective,mind,compound,,{slow}-{kash}+{adjectival},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+shallow-minded,shallow-minded (cutting),adjective,mind,compound,,{shallow}-{kash}+{adjectival},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+empty-minded,empty-minded (cutting),adjective,mind,compound,,{empty}-{kash},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+evidence-blind,evidence-blind (cutting: will not see what is shown),adjective,mind,compound,,{evidence}-{blind},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+reason-deaf,deaf to reason (cutting),adjective,mind,compound,,{reason}-{deaf},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+emotion-mastered,ruled by feeling (cutting: the reverse of controlled),adjective,discipline,compound,,{emotion}-{master}+{participle-ik},,,,formal,Unified,,,Built: k'akik 'controlled' turned round: the feeling is the master
+noise-speaker,noise-speaker (cutting: one who talks and says nothing),noun,speech,compound,,{loud}-{sound}-star+i+mpen-{ve},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+approximator,approximator (cutting: one content with 'about'),noun,mind,compound,,{near}+{adverbial}-{ve},,,,formal,Unified,,,"Built: precision is a virtue, so 'about' is an accusation"
+careless-thinker,careless thinker (cutting),noun,mind,compound,,{without}-{attention}-{think}-{ve},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+unproven,unproven (cutting: of a person who has shown nothing),adjective,mind,compound,,{without}-{proof},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+logicless,without logic (cutting: of a person),adjective,discipline,compound,,{without}-{kthia},,,,formal,Unified,,,Built from older words
+known-sayer,one who says what is already known (cutting: of a redundant speaker),noun,speech,compound,,{know}+{participle-ik}-{say}-{ve},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+conclusion-first,one who concludes before the evidence (cutting),noun,mind,compound,,{before}-{conclude}-{ve},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+wasted-teaching,wasted teaching (cutting: a pupil not worth the teacher's time),noun,mind,compound,,{without}-{use}-{lose}-{teach}+{action},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+error-maker,maker of errors (cutting),noun,mind,compound,,{mistake}-{tor}-{ve},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+imprecise,imprecise (cutting),adjective,mind,compound,,{without}-{precise},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+merely-adequate,merely adequate (cutting faint praise),adjective,mind,compound,,{only}-{adequate},,,,formal,Unified,,,Built: adequate is a fair word; 'only adequate' is the sting
+unmeasured,unmeasured (cutting: of a claim never tested),adjective,mind,compound,,{without}-{measure}+{participle-ik},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+slow-learner,slow learner (cutting),noun,mind,compound,,{slow}-{learn}-{ve},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+record-lacking,speaking from too few records (cutting),adjective,mind,compound,,{record}-{lack}+{participle-ik},,,,formal,Unified,,,"Built: after the Reform, insults go to the mind, not the body"
+meat-eater,meat-eater (offensive: of Humans and other flesh-eaters),noun,speech,compound,,{meat}-{eat}-{ve},,,,vulgar,Standard,,,"Built: culture: Vulcans eat no meat, so the word for those who do is an insult"
+round-ear,round-ear (offensive: a Human),noun,speech,compound,,{round}-{ear},,,,vulgar,Standard,,,Built from older words
+blue-skin,blue-skin (offensive: an Andorian),noun,speech,compound,,{void}+{adjectival}-{skin},,,,vulgar,Standard,,,Built from older words
+blood-drinker,blood-drinker (offensive: a Klingon),noun,speech,compound,,{plak}-{drink}-{ve},,,,vulgar,Standard,,,Built from older words
+departer,one who walked away (contemptuous: a Romulan),noun,speech,compound,,{depart}-{ve},,,,vulgar,Classical,,,"Built: the mirror of the Romulans' own word for Vulcans, 'one who stayed behind'"
+sand-oath,sand! (mild oath in place of dung!),interjection,speech,compound,,{sand}-{pejorative},,,,euphemism,Standard,,,Built: a minced oath: one sound-shape from the coarse one
+heat-oath,heat and stone! (mild oath),interjection,speech,compound,,{heat}-{stone},,,,euphemism,Unified,,,Built from older words
+dung-speak,"speak coarsely, use foul words",verb,speech,compound,,{dung}-star+i+mpen,,,,everyday,Classical,,,Built from older words
+dung-speech,"coarse speech, swearing",noun,speech,compound,,{dung}-star+i+mpen+{action},,,,everyday,Classical,,,Built from older words
+insulter,insulter,noun,speech,compound,,{shame}-{word}-{tor}-{ve},,,,everyday,Classical,,,Built from older words
+curse-word,"curse word, oath",noun,speech,compound,,{curse-v}+{action}-{word},,,,everyday,Classical,,,Built from older words
+cutting-word,"cutting word, a remark that wounds",noun,speech,compound,,{cut}+{participle-ik}-{word},,,,everyday,Classical,,,Built from older words

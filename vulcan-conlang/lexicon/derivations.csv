@@ -2972,3 +2972,71 @@ measure-tool,measuring rod,noun,making,Classical,everyday,{measure}+{instrument}
 grater,grater,noun,making,Classical,everyday,{grate}+{instrument},"grate-tool, with -sowash"
 stirrer,stirring stick,noun,making,Classical,everyday,{stir}+{instrument},"stir-tool, with -sowash"
 sieve-tool,winnowing fan,noun,making,Classical,everyday,{winnow}+{instrument},"winnow-tool, with -sowash"
+dung-oath,shit! (coarse oath at a mishap),interjection,speech,Classical,vulgar,{dung}-{pejorative},"dung with the pejorative ending: the commonest old oath, said at a mishap"
+dungy,"shitty, worthless (coarse)",adjective,quality,Classical,vulgar,{dung}+{adjectival},
+dung-head,shithead (coarse insult),noun,speech,Tribal,vulgar,{dung}-{head},
+dung-eater,dung-eater (coarse insult: one who will swallow anything),noun,speech,Tribal,vulgar,{dung}-{eat}-{ve},
+dung-mouth,"foul-mouth, one whose speech is dung (coarse)",noun,speech,Tribal,vulgar,{dung}-{mouth},
+dung-born,"dung-born, low-born (coarse insult)",adjective,speech,Classical,vulgar,{dung}-{born},
+mate-oath,fuck! (coarse oath),interjection,speech,Classical,vulgar,{mate-v}-{pejorative},the coarse verb with the pejorative ending; sex words become oaths in many languages
+mating-adj,fucking (coarse intensifier: that fucking sehlat),adjective,speech,Classical,vulgar,{mate-v}+{adjectival},
+mate-er,fucker (coarse insult),noun,speech,Tribal,vulgar,{mate-v}-{ve},
+mother-mater,motherfucker (the worst kin insult of the tribes),noun,speech,Tribal,vulgar,{mother}-{mate-v}-{ve},"culture: the insult falls on the mother, the most-guarded kin, as in many languages"
+sehlat-mater,sehlat-fucker (herders' coarse insult),noun,speech,Tribal,vulgar,{sehlat}-{mate-v}-{ve},herding peoples insult with their own beasts
+mated-ruined,"fucked, ruined beyond use (coarse)",adjective,quality,Classical,vulgar,{mate-v}+{participle-ik},
+penis-insult,prick (coarse insult),noun,speech,Classical,vulgar,{penis-v}-{pejorative},
+vagina-insult,cunt (the coarsest insult),noun,speech,Classical,vulgar,{vagina-v}-{pejorative},
+arse-insult,"ass, arse (coarse insult: a fool)",noun,speech,Classical,vulgar,{arse}-{pejorative},
+arse-hole,"arsehole (coarse: of the body, and of a person)",noun,body,Tribal,vulgar,{arse}-{hole},
+hand-licker,"toady, arse-licker (coarse: one who licks the hands of the powerful)",noun,speech,Tribal,vulgar,{hand}-{lick}-{ve},"culture: Vulcan hands are intimate, so licking them is servile and obscene at once"
+piss-coarse,piss (coarse),noun,body,Classical,vulgar,{urine}-{pejorative},
+fart-er,"farter, windbag (coarse insult)",noun,speech,Tribal,vulgar,{fart}-{ve},
+slime-belly,"slime-belly, coward (coarse)",noun,speech,Tribal,vulgar,{slime}-{belly},
+worm-insult,"crawler, worm (coarse insult)",noun,speech,Classical,vulgar,{worm}-{pejorative},
+louse-insult,"parasite, louse (coarse insult)",noun,speech,Classical,vulgar,{louse}-{pejorative},
+beast-born,born of beasts (coarse insult: no better than an animal),adjective,speech,Classical,vulgar,{beast}-{born},
+god-curse,damn it! (oath: the gods' curse),interjection,speech,Classical,vulgar,{deity}-{curse-v},the pre-Reform oath: the gods are called to curse
+god-cursed,"damned, god-cursed",adjective,speech,Classical,vulgar,{deity}-{curse-v}+{participle-ik},
+sun-burn-curse,sun-burn you! (curse: may the sun burn you),interjection,speech,Tribal,vulgar,{sun}-{burn},the desert's oldest threat
+sand-curse,"eat sand! (curse: be gone, and die in the desert)",phrase,speech,Tribal,vulgar,{sand}-{eat},"culture: exile into the desert was death, so 'eat sand' is 'go and die'"
+katra-curse,katra-lost! (the gravest curse: may your katra go unkept),interjection,speech,Classical,vulgar,{katra}-{lost},culture: a katra not carried to the Hall of Ancient Thought is lost for ever
+ancestor-shamer,shamer of ancestors (grave insult),noun,speech,Classical,vulgar,{ancestors}-{shame-v}-{ve},
+lineage-stain,"disgrace to the lineage, stain on the House (grave insult)",noun,speech,Classical,vulgar,{lineage}-{shame},
+bondless-born,"bastard, born outside a bond (insult)",adjective,speech,Classical,vulgar,{without}-{koon}-{born},culture: a child belongs to a House through the parents' bond
+lematya-born,spawn of a le-matya (insult: a vicious person),adjective,speech,Classical,vulgar,{lematya}-{born},
+serpent-tongue,"serpent-tongue, liar (insult)",noun,speech,Tribal,vulgar,{serpent}-{tongue},
+half-reasoner,half-reasoner (cutting: one who stops at the first answer),noun,mind,Unified,formal,{half}-{reason-v}-{ve},"the Reform's insults go to the mind, not the body"
+child-minded,child-minded (cutting: reasons like a child),adjective,mind,Unified,formal,{infant}-{kash}+{adjectival},"after the Reform, insults go to the mind, not the body"
+untaught,"untaught, of an untrained mind (cutting)",adjective,mind,Unified,formal,{without}-{teach}+{participle-ik},"after the Reform, insults go to the mind, not the body"
+slow-minded,slow-minded (cutting),adjective,mind,Unified,formal,{slow}-{kash}+{adjectival},"after the Reform, insults go to the mind, not the body"
+shallow-minded,shallow-minded (cutting),adjective,mind,Unified,formal,{shallow}-{kash}+{adjectival},"after the Reform, insults go to the mind, not the body"
+empty-minded,empty-minded (cutting),adjective,mind,Unified,formal,{empty}-{kash},"after the Reform, insults go to the mind, not the body"
+evidence-blind,evidence-blind (cutting: will not see what is shown),adjective,mind,Unified,formal,{evidence}-{blind},"after the Reform, insults go to the mind, not the body"
+reason-deaf,deaf to reason (cutting),adjective,mind,Unified,formal,{reason}-{deaf},"after the Reform, insults go to the mind, not the body"
+emotion-mastered,ruled by feeling (cutting: the reverse of controlled),adjective,discipline,Unified,formal,{emotion}-{master}+{participle-ik},k'akik 'controlled' turned round: the feeling is the master
+noise-speaker,noise-speaker (cutting: one who talks and says nothing),noun,speech,Unified,formal,{noise}-{speak}-{ve},"after the Reform, insults go to the mind, not the body"
+approximator,approximator (cutting: one content with 'about'),noun,mind,Unified,formal,{approximately}-{ve},"precision is a virtue, so 'about' is an accusation"
+careless-thinker,careless thinker (cutting),noun,mind,Unified,formal,{careless}-{think}-{ve},"after the Reform, insults go to the mind, not the body"
+unproven,unproven (cutting: of a person who has shown nothing),adjective,mind,Unified,formal,{without}-{proof},"after the Reform, insults go to the mind, not the body"
+logicless,without logic (cutting: of a person),adjective,discipline,Unified,formal,{without}-{kthia},
+known-sayer,one who says what is already known (cutting: of a redundant speaker),noun,speech,Unified,formal,{known}-{say}-{ve},"after the Reform, insults go to the mind, not the body"
+conclusion-first,one who concludes before the evidence (cutting),noun,mind,Unified,formal,{before}-{conclude}-{ve},"after the Reform, insults go to the mind, not the body"
+wasted-teaching,wasted teaching (cutting: a pupil not worth the teacher's time),noun,mind,Unified,formal,{waste}-{teach}+{action},"after the Reform, insults go to the mind, not the body"
+error-maker,maker of errors (cutting),noun,mind,Unified,formal,{mistake}-{tor}-{ve},"after the Reform, insults go to the mind, not the body"
+imprecise,imprecise (cutting),adjective,mind,Unified,formal,{without}-{precise},"after the Reform, insults go to the mind, not the body"
+merely-adequate,merely adequate (cutting faint praise),adjective,mind,Unified,formal,{only}-{adequate},adequate is a fair word; 'only adequate' is the sting
+unmeasured,unmeasured (cutting: of a claim never tested),adjective,mind,Unified,formal,{without}-{measure}+{participle-ik},"after the Reform, insults go to the mind, not the body"
+slow-learner,slow learner (cutting),noun,mind,Unified,formal,{slow}-{learn}-{ve},"after the Reform, insults go to the mind, not the body"
+record-lacking,speaking from too few records (cutting),adjective,mind,Unified,formal,{record}-{lack}+{participle-ik},"after the Reform, insults go to the mind, not the body"
+meat-eater,meat-eater (offensive: of Humans and other flesh-eaters),noun,speech,Standard,vulgar,{meat}-{eat}-{ve},"culture: Vulcans eat no meat, so the word for those who do is an insult"
+round-ear,round-ear (offensive: a Human),noun,speech,Standard,vulgar,{round}-{ear},
+blue-skin,blue-skin (offensive: an Andorian),noun,speech,Standard,vulgar,{blue}-{skin},
+blood-drinker,blood-drinker (offensive: a Klingon),noun,speech,Standard,vulgar,{plak}-{drink}-{ve},
+departer,one who walked away (contemptuous: a Romulan),noun,speech,Classical,vulgar,{depart}-{ve},"the mirror of the Romulans' own word for Vulcans, 'one who stayed behind'"
+sand-oath,sand! (mild oath in place of dung!),interjection,speech,Standard,euphemism,{sand}-{pejorative},a minced oath: one sound-shape from the coarse one
+heat-oath,heat and stone! (mild oath),interjection,speech,Unified,euphemism,{heat}-{stone},
+dung-speak,"speak coarsely, use foul words",verb,speech,Classical,everyday,{dung}-{speak},
+dung-speech,"coarse speech, swearing",noun,speech,Classical,everyday,{dung-speak}+{action},
+insulter,insulter,noun,speech,Classical,everyday,{insult-v}-{ve},
+curse-word,"curse word, oath",noun,speech,Classical,everyday,{curse-n}-{word},
+cutting-word,"cutting word, a remark that wounds",noun,speech,Classical,everyday,{cut}+{participle-ik}-{word},

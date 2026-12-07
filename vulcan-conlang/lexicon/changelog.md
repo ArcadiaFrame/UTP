@@ -522,3 +522,32 @@ classifiers), so the remaining gaps are real ones: 35 in tier 2 and 459 in tier 
   searcher, forecaster, verifier, voter, invader, unifier, reconciler, pursuer, tempter, employer, courier, mourner,
   poisoner, irrigator, bather; bathhouse, waiting place, smokehouse, weaving house; drill, grater, roasting spit,
   winnowing fan, measuring rod. Nine planned (buyer, suitor, archer, court, hospital...) already existed.
+
+## Swearing and insults (6 Dec 2026): 68 entries, 4,958 in all
+
+Asked for by Arcadia: how Vulcans swore before the Reform, and how they wound after it. Every word is built from older
+Vulcan words and Vulcan ideas (the katra, the desert, Houses, the bond, a meatless diet), not from English idioms. No
+earlier form or id changed; 0 errors; the one new warning (W3 on *shaffal-staribenuth*) is the known artifact of a
+fused ending on a compound.
+
+- **The old coarse layer (Tribal and Classical, vulgar):** *shaffal-tith* "shit!" and *shath-tith* "fuck!" (the coarse
+  word with the pejorative ending -tith, the commonest way to make an oath); *shathuk* "fucking", *shathik* "fucked,
+  ruined", *shath-veh* "fucker", *mamweekh-shath-veh* the kin insult, the herders' *sehlat-shath-veh*; *shaffal-pur*
+  "shithead", dung-eater, dung-mouth, dung-born; *keknil-tith*, *tineeth-tith*, *mitan-tith*, arsehole; *poth-kuf-veh*
+  "hand-licker", the toady (Vulcan hands are intimate, so licking them is servile and obscene at once); farter,
+  slime-belly, worm, louse, born of beasts.
+- **Curses by the old powers (Classical):** *keiwa-yuht* "damn it!" (the gods' curse) and *keiwa-yuhtik* "damned";
+  *vran-k'i'o* "sun-burn you!"; *mazhiv-sokzha* "eat sand!" (exile into the desert was death); *katra-shaulik*
+  "katra-lost!", the gravest curse; shamer of ancestors, stain on the lineage, *uhf-koon-faushik* "born outside a bond"
+  (bastard), spawn of a le-matya, serpent-tongue.
+- **After the Reform: insults to the mind (Unified, formal register):** half-reasoner, child-minded, untaught, slow-,
+  shallow- and empty-minded, evidence-blind, deaf to reason, *tuhn-k'akik* "ruled by feeling" (*k'akik* "controlled"
+  turned round), noise-speaker, *weellirfu-veh* "approximator" (one content with "about"), careless thinker, unproven,
+  without logic, one who says what is known, one who concludes before the evidence, wasted teaching, maker of errors,
+  imprecise, *puh-nesh* "merely adequate", unmeasured, slow learner, speaking from too few records.
+- **Slurs (Standard, vulgar, marked offensive):** *tivto-sokzha-veh* "meat-eater" and *takhar-p'eren* "round-ear" for
+  Humans, *zhokouk-var'e* "blue-skin" for Andorians, *plak-makha-veh* "blood-drinker" for Klingons, and *vilo-veh* "one
+  who walked away" for Romulans (the mirror of their word for Vulcans).
+- **Mild oaths and the words about swearing:** *mazhiv-tith* "sand!" in place of *shaffal-tith*, *peltakh-sheka* "heat
+  and stone!"; speak coarsely, swearing, insulter, curse word, cutting word.
+- Not added (already there): show-off *suthnoo-veh*, one who boasts, one who shouts, oath-breaker, one who guesses.

@@ -6,7 +6,7 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
 
 ## State (2 Dec 2026, tag `checkpoint-2026-12-02`)
 
-- **Vulcan:** 4,890 dictionary entries after batch 29, 0 errors, 67 accepted warnings. Coverage: tier 1 322 of 323,
+- **Vulcan:** 4,958 dictionary entries after batch 29 and the swearing batch (6 Dec), 0 errors, 68 accepted warnings. Coverage: tier 1 322 of 323,
   tier 2 1,121 of 1,219, tier 3 1,641 of 2,558 (`vulcan-conlang/analysis/coverage.md`). Roots *feira* "boat" and
   *soomus* "sound" approved by Arcadia on 2 Dec. This repository is the only current copy. The claude.ai project's
   `vulcan-conlang/` folder stopped at batch 23 and must never be copied back over these files.

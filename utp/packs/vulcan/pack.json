@@ -336,7 +336,7 @@
   "roadmap": {
     "about": "The plan to the goal, in tiers of batches. A tier is finished when all its batches are done or skipped; the target is the dictionary size it should end near. Batches of words are about 400 entries; course units come every second batch. Mark a batch done here when it is committed.",
     "checkpoint": "checkpoint-2026-12-02",
-    "updated": "2026-12-02",
+    "updated": "2026-12-06",
     "done": [
       {
         "id": "27",
@@ -352,6 +352,11 @@
         "id": "29",
         "topic": "tier 3: actions, animals, body, house; template words",
         "added": 330
+      },
+      {
+        "id": "S1",
+        "topic": "swearing and insults, off the tier plan (asked for by Arcadia)",
+        "added": 68
       }
     ],
     "decisions": [

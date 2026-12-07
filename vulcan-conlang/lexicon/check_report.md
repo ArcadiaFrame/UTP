@@ -1,6 +1,6 @@
 # Dictionary check
 
-4890 entries. 0 errors, 67 warnings or accepted exceptions.
+4958 entries. 0 errors, 68 warnings or accepted exceptions.
 
 Sound-law test cases: all pass.
 
@@ -19,6 +19,7 @@ Sound-law test cases: all pass.
 - V3401 W3: 'action' on a noun (kal): check the morphology spec
 - V3749 W3: 'action' on a noun (reason): check the morphology spec
 - V3824 W3: 'action' on a noun (council): check the morphology spec
+- V4971 W3: 'action' on a noun (dung): check the morphology spec
 - V0002 X: accepted exception: Canon spelling kept: sehlat, as in TOS and every later source
 - V0008 X: accepted exception: Screen spelling kept: kroykah, as heard on screen (audit, Nov 2026)
 - V0010 X: accepted exception: Screen spelling kept: ahn-woon, as heard on screen (audit, Nov 2026)
