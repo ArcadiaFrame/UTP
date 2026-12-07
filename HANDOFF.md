@@ -25,14 +25,16 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   folder), Ollama with a model fitted to the memory, Open WebUI and Watchtower (`utp/core/setup.py`); the
   compose file has the same as profiles `llm`, `webui`, `autoupdate`. Nothing is installed until asked.
   On the Surface (7 Dec): Kokoro runs from `~/.utp/services` (Start Kokoro after a restart); Ollama has
-  qwen3:1.7b (the chat connection, about 25 s an answer) and qwen3:4b (too slow: it always thinks). Connections
+  qwen3:1.7b only (the chat connection, about 25 s an answer; qwen3:4b was removed: it always thinks). Connections
   marked "Small model" get short prompts and no thinking step. Build stays on the 27B model at 192.168.1.143.
   The local model froze the Surface twice (7 Dec: 4 threads, 4096 context, 2.5 GB free with Steam, Discord and
   the Claude app open). Now guarded (`utp/core/guard.py`): refused unless there is room, below normal priority,
   one request at a time, and stopped mid-answer if memory falls below 0.3 GB; the chat uses
   `utp-edge-qwen3-1.7b` (2 threads, 2048 context). It needs about 2.2 GB available: quit Steam, Discord and
   the browser from the tray first. Live test (7 Dec): no freeze, 11 to 13 s an answer, 14 of 16 words real
-  (but often the wrong word: "water pot" for child).
+  (but often the wrong word: "water pot" for child). So every answer now carries a dictionary check
+  (unknown words, English left in, made-up compounds, wrong meanings, untranslated words).
+  To raise with Arcadia: the plural is *k'oo* in one place and *-nsu* in another.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there.
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,

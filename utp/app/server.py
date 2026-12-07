@@ -1003,6 +1003,17 @@ class Handler(BaseHTTPRequestHandler):
             for piece in model.stream([{"role": "system", "content": system}] + messages):
                 reply.append(piece)
                 self._sse({"text": piece})
+            if b.get("language"):                       # the answer's words, checked against the dictionary
+                try:
+                    asked = next((m["content"] for m in reversed(messages) if m["role"] == "user"), None)
+                    res = llm.check_reply(Pack(b["language"]), "".join(reply),
+                                          asked=llm.request_text(asked, b.get("mode") == "translator"))
+                    note = llm.check_note(res)
+                except Exception:
+                    res, note = None, ""
+                if note:
+                    reply.append(note)
+                    self._sse({"text": note, "check": res})
             done = {"done": True}
             if keep:
                 cid = b["chat"] if isinstance(b["chat"], int) else None

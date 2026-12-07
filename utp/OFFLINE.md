@@ -138,6 +138,16 @@ python3 utp/utp.py setup watchtower                       # updates those contai
   model (`utp-edge-qwen3-1.7b`: one thread per physical core, a 2048-token context, no extra download), sets
   Ollama to unload after 2 minutes and keep one model at a time, and starts Kokoro below normal priority with its
   threads capped the same way.
+- **Every answer is checked against the dictionary.** A small model often writes a word that does not exist,
+  leaves English in, joins two real words into a compound the dictionary lacks, gives a real word the wrong
+  meaning ("ekh (walk)": *ekh* is "we"), picks a word that adds a meaning nobody asked for ("water pot" for
+  "we", "star system" for "stars"), or drops a word it was asked to translate ("How do I say: ..." in any mode,
+  every message in the translator; a dropped pronoun is not counted, since Vulcan drops them). Under each answer in the app's
+  chat and in `tutor.py talk` the UTP reads the language lines (TARGET, Sentence, Translation, Line) and the
+  "word (meaning)" pairs and lists what it finds, with the nearest real word, or "all N words are in the
+  dictionary" (`check_reply` in `utp/core/llm.py`). It knows the endings and prefixes of the grammar card, so
+  *wan-un* passes. It cannot judge the meaning of a whole phrase: "kener-mune t'ei" glossed as "see the star"
+  passes word by word. It runs for every model, large ones too.
 - **Open WebUI and Watchtower** need Docker. On a server, use the compose file's profiles instead
   (`docs/SERVER.md`, "Optional services").
 - Nothing is sent anywhere: the model and the voice run on this computer.

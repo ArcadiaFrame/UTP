@@ -136,6 +136,182 @@ def context(pack, text, rows=None, limit=40, compact=False):
             "|---|---|---|---|---|\n" + table + "\n")
 
 
+# ---------- check: a model's answer against the dictionary ----------
+# the lines where a model writes the language: the tutor's TARGET, a translation's Sentence or Translation
+LANG_LINE = re.compile(r"^[\s>*_-]*(?:TARGET|Sentence|Translation|Line)[\s*_]*:[\s*_]*(.+)$", re.M | re.I)
+PAIR = re.compile(r"([^\s()|:*,;\"]+)\s*\(([^()]{1,60})\)")       # word (meaning), or meaning (word)
+
+
+def _norm(w):
+    return w.lower().replace("’", "'").replace("‘", "'").strip("'-.,;:!?\"*_")
+
+
+def _affixes(pack, rows, std):
+    """Endings and prefixes a correct word may carry: from the grammar card (-un, -pil, -wizh, ki'-) and the
+    dictionary's suffix and prefix entries."""
+    card = grammar_card(pack).lower()
+    suf = set(re.findall(r"(?<![a-z'])-([a-z']{1,6})\b", card))
+    pre = set(re.findall(r"(?<![a-z'])([a-z']{1,4})-(?=[\s,;)])", card))
+    for r in rows:
+        f = _norm(r.get(std, ""))
+        if f and r.get("pos") == "suffix":
+            suf.add(f)
+        elif f and r.get("pos") == "prefix":
+            pre.add(f)
+    return suf, pre
+
+
+def _is_word(w, forms, suf, pre, depth=2):
+    """The dictionary form under w: w itself, or w less up to two endings (with or without a hyphen) and a prefix.
+    None when it is not a word of the language."""
+    if w in forms:
+        return w
+    for p in pre:
+        if w.startswith(p) and len(w) > len(p) + 1:
+            base = _is_word(w[len(p):].lstrip("-"), forms, suf, set(), depth)
+            if base:
+                return base
+    if depth:
+        for s in suf:
+            if w.endswith(s) and len(w) > len(s) + 1:
+                base = _is_word(w[: -len(s)].rstrip("-"), forms, suf, set(), depth - 1)
+                if base:
+                    return base
+    return None
+
+
+def _means(claim, glosses):
+    """Does the meaning a model claims fit any of the word's dictionary meanings?"""
+    want = set().union(*[_lemmas(w) for w in re.findall(r"[a-z']+", claim.lower()) if w not in STOP] or [set()])
+    if not want:
+        return True
+    for g in glosses:
+        have = set().union(*[_lemmas(w) for w in re.findall(r"[a-z']+", g.lower())] or [set()])
+        if want & have:
+            return True
+    return False
+
+
+def check_reply(pack, reply, rows=None, asked=None):
+    """Read the language in a model's answer and compare it with the dictionary. Returns {words, issues}: each issue
+    {word, kind, text}. kind: unknown (not a word; the nearest one suggested), english (left in English), compound
+    (a compound the dictionary does not have, made of real words), meaning (a real word given the wrong meaning),
+    missing (asked: the text to translate; a word of it that nothing in the answer means)."""
+    import difflib
+    std = pack.meta["derivation"]["standard"]
+    rows = rows or pack.rows()
+    by = {}
+    for r in rows:
+        if r.get(std):
+            by.setdefault(_norm(r[std]), []).append(r)
+    forms = set(by)
+    phrases = sorted((f for f in forms if " " in f), key=len, reverse=True)
+    suf, pre = _affixes(pack, rows, std)
+    english = _english(rows)
+    head = lambda f: re.split(r"[,;(]", by[f][0]["gloss"])[0].strip()
+    issues, seen, checked, used = [], set(), 0, []
+
+    def add(word, kind, text):
+        if (word, kind) not in seen:
+            seen.add((word, kind))
+            issues.append({"word": word, "kind": kind, "text": text})
+
+    def by_meaning(meaning):
+        hits = [r for r in lookup(rows, meaning, std, 5) if r.get(std)]
+        return f"*{hits[0][std]}* ({head(_norm(hits[0][std]))})" if hits else ""
+
+    for line in LANG_LINE.findall(reply):
+        line = re.split(r"\s\|\s|\s{3,}|\(", line)[0].lower().replace("’", "'")
+        for ph in phrases:
+            if ph in line:
+                line = line.replace(ph, " ")
+                checked += 1
+                used.append(ph)
+        left_english = []
+        for tok in re.findall(r"[a-z'\-]+", line):
+            w = _norm(tok)
+            if not w:
+                continue
+            checked += 1
+            base = _is_word(w, forms, suf, pre)
+            if base:
+                used.append(base)
+                continue
+            parts = [p for p in w.split("-") if p]
+            if len(parts) > 1 and all(_is_word(p, forms, suf, pre) for p in parts):
+                used.extend(_is_word(p, forms, suf, pre) for p in parts)
+                add(w, "compound", f"*{w}* is not in the dictionary: a made-up compound of "
+                    + ", ".join(f"*{p}* ({head(p) if p in by else 'an inflected word'})" for p in parts))
+            elif w in english or w in STOP:
+                left_english.append(w)
+            else:
+                near = difflib.get_close_matches(w, forms, n=1, cutoff=0.75)
+                add(w, "unknown", f"*{w}* is not in the dictionary" + (f"; perhaps *{near[0]}* ({head(near[0])})" if near else ""))
+        if left_english:
+            add(" ".join(left_english), "english", "left in English: " + ", ".join(left_english))
+    for a, b in PAIR.findall(reply):
+        a, b = _norm(a), b.strip()
+        if a in by and not _norm(b) in by:
+            word, claim = a, b
+        elif _norm(b) in by and a not in by and a in english:
+            word, claim = _norm(b), a
+        else:
+            continue
+        if not _means(claim, [r["gloss"] for r in by[word]]):
+            better = by_meaning(claim)
+            add(word, "meaning", f"*{word}* means {head(word)}, not {claim}" + (f"; for {claim}: {better}" if better else ""))
+    if asked and used:                                  # a translation: is every word of the request said?
+        said = set().union(*[_lemmas(x) for f in used for r in by.get(f, [])
+                             for x in re.findall(r"[a-z']+", r["gloss"].lower())] or [set()])
+        text = re.split(r"(?i)\btranslate\b\s*:?", asked)[-1]
+        want = [w for w in re.findall(r"[a-z']+", text.lower())
+                if w not in STOP and w not in META and w not in forms and len(w) >= 3]
+        wanted = set().union(*[_lemmas(w) for w in want] or [set()])
+        for w in want:
+            if not (_lemmas(w) & said):
+                better = by_meaning(w)
+                if better and any(better in i["text"] for i in issues):
+                    continue                            # already suggested for a misspelt word
+                add(w, "missing", f"nothing in the answer means {w}" + (f"; the dictionary has {better}" if better else ""))
+        for f in dict.fromkeys(used):                   # a word that adds a meaning nobody asked for ("water pot")
+            senses = [[x for x in re.findall(r"[a-z']+", s) if x not in STOP]
+                      for r in by.get(f, []) for s in re.split(r"[,;()/]", r["gloss"].lower())]
+            senses = [s for s in senses if s]
+            if not senses or any(all(_lemmas(x) & wanted for x in s) for s in senses):
+                continue
+            near = max(senses, key=lambda s: sum(bool(_lemmas(x) & wanted) for x in s))
+            extra = [x for x in near if not (_lemmas(x) & wanted)]
+            if len(extra) < len(near):
+                add(f, "extra", f"*{f}* means {head(f)}: the request has no {' '.join(extra)}")
+    return {"words": checked, "issues": issues}
+
+
+REQUEST = re.compile(r"(?i)\b(?:translate|say|write)\b[^:\n]{0,40}:\s*(.+)")
+
+
+def request_text(asked, translator=False):
+    """What a person asked to have put in the language ("How do I say: ...", "Translate: ..."), for the check's
+    coverage; in the translator every request is one. None when the message asks for no translation."""
+    if not asked:
+        return None
+    m = REQUEST.search(asked)
+    return m.group(1) if m else (asked if translator else None)
+
+
+def check_note(result, markdown=True):
+    """The check as a few lines to put under the answer ("" when the answer wrote nothing in the language)."""
+    if not result["words"] and not result["issues"]:
+        return ""
+    if not result["issues"]:
+        text = f"Dictionary check: {'the word is' if result['words'] == 1 else 'all ' + str(result['words']) + ' words are'} in the dictionary."
+        return f"\n\n---\n✓ {text}" if markdown else text
+    head = f"Dictionary check: {len(result['issues'])} {'problem' if len(result['issues']) == 1 else 'problems'}"
+    lines = [i["text"] for i in result["issues"]]
+    if markdown:
+        return "\n\n---\n**" + head + "**\n" + "".join(f"\n- {t}" for t in lines)
+    return head + "\n" + "\n".join("  - " + t.replace("*", "") for t in lines)
+
+
 # ---------- propose: derivations for later meanings ----------
 def propose(pack, rows, llm, limit=40, batch=20, out=None):
     """Ask the model how tier-3 root meanings could be built from older meanings; keep only valid answers."""

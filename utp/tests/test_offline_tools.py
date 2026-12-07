@@ -205,6 +205,32 @@ def main():
           f"lookup: English words are not read as the language's words (star), the request's own words are skipped, "
           f"plain words come before honorifics, tonight finds night, loose matches are capped {asked} {native}")
 
+    # answers checked against the dictionary (a small language: the suffix -un, a phrase, a hyphenated compound)
+    from utp.core.llm import check_note, check_reply
+
+    class Tiny:
+        name = "tiny"; meta = {"derivation": {"standard": "x"}}; typology = {"x": {"plural": "-un"}}  # noqa: E702
+    tiny = words + [W("child", "wan", "child"), W("we", "ekh", "we"), W("mountain", "heya", "mountain"),
+                    W("hello", "tonk peh", "hello", "phrase"), W("teapot", "ekas-makha", "teapot", "compound")]
+    ck = lambda reply, asked=None: check_reply(Tiny, reply, tiny, asked)
+    good = ck("TARGET: wan-un makha ekas\nGLOSS: children drink water", "Translate: the child drinks water.")
+    kinds = lambda r: {i["word"]: i["kind"] for i in r["issues"]}
+    bad = kinds(ck("Sentence: ekas-heya makhq the mountain\nGloss: ekh (walk) heya (mountain)"))
+    miss = kinds(ck("Sentence: ekas makha ekas", "Translate: the child drinks water."))
+    phrase = ck("TARGET: tonk peh\nTARGET: ekas-makha")
+    from utp.core.llm import request_text
+    extra = kinds(ck("Sentence: ekas-a makha ekas", request_text("How do I say: we drink water?")))
+    check(extra == {"ekas-a": "extra"} and request_text("What is the word for water?") is None
+          and request_text("the child drinks", translator=True) == "the child drinks",
+          f"answer check: a word that adds a meaning nobody asked for is named (water vessel for water); requests are read "
+          f"from 'How do I say:' anywhere and from every translator message {extra}")
+    check(not good["issues"] and good["words"] == 3 and not phrase["issues"] and phrase["words"] == 2
+          and bad == {"ekas-heya": "compound", "makhq": "unknown", "the mountain": "english", "ekh": "meaning"}
+          and miss == {"child": "missing"} and "wan" in check_note(ck("Sentence: ekas makha ekas", "Translate: the child"))
+          and check_note(good).startswith("\n\n---\n✓") and check_note({"words": 0, "issues": []}) == "",
+          f"answer check: endings, phrases and compounds pass; made-up compounds, unknown words, English left in, wrong "
+          f"meanings and untranslated words are named {bad} {miss}")
+
     from utp.core import guard as G, models as M, setup as SU
     real = (G.memory, G.need_gb, G.loaded, G.lower_priority)
     try:

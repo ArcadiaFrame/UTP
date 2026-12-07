@@ -25,7 +25,7 @@ import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from utp.core import Pack  # noqa: E402
-from utp.core.llm import LLM, context, grammar_card, section  # noqa: E402
+from utp.core.llm import LLM, check_note, check_reply, context, grammar_card, request_text, section  # noqa: E402
 from utp.core.speech import LANGUAGE_VOICES, Kokoro  # noqa: E402
 
 HOME = pathlib.Path.home() / ".utp"
@@ -172,6 +172,10 @@ def talk(args, inp=input, out=print, llm=None):
         parts = parse_turn(reply)
         out("tutor: " + (reply if not parts else "\n       ".join(f"{k.lower()}: {v}" for k, v in parts.items())))
         last = parts.get("TARGET", "")
+        if pack:                                         # its words, checked against the dictionary
+            note = check_note(check_reply(pack, reply, rows, asked=request_text(user)), markdown=False)
+            if note:
+                out("       " + note.replace("\n", "\n       "))
         voice.say(last)
         first = None
     return 0
