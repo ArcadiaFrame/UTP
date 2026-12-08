@@ -250,6 +250,28 @@ def main():
           f"listen: a recording goes to the transcription server; 'Wan mocha eh kas' is heard as wan makha ekas and "
           f"scored right, plain English stays English, a poor try is 'again', one wrong word is only 'close' {said['said']!r} {said['score']['score']}")
     del os.environ["UTP_WHISPER_URL"]
+
+    # free speech (no line to say): a human language Whisper is sure of is heard as itself; anything else is heard in
+    # Latin letters, listening for the words of the reply being answered
+    pieces = lambda text: [(m["heard"], m["word"]) for m in H.match(Tiny, text, tiny, english=True)]
+    hint = H.hint(Tiny, tiny, context="**Wan** drinks. Try: *wan makha ekas*, the child drinks water.")
+    calls, real_detect, real_tr = [], H.detect, H.transcribe
+    H.transcribe = lambda audio, **kw: calls.append(kw) or {"text": {"es": "El niño bebe agua."}.get(kw.get("language"), "wan makha eka s"),
+                                                            "language": kw.get("language") or "en", "probability": 1.0}
+    try:
+        H.detect = lambda audio, ctype=None: {"language": "es", "probability": 0.99}
+        spanish = H.listen(b"x", pack=Tiny, rows=tiny, context="wan makha ekas")
+        H.detect = lambda audio, ctype=None: {"language": "de", "probability": 0.71}     # what Whisper makes of Vulcan
+        vulcan = H.listen(b"x", pack=Tiny, rows=tiny, context="Try: wan makha ekas")
+    finally:
+        H.detect, H.transcribe = real_detect, real_tr
+    check(pieces("wan ekh") == [("wan", "wan"), ("ekh", "ekh")] and pieces("ek wan")[0] == ("ek", None)
+          and pieces("eka s")[0] == ("eka s", "ekas") and hint.lower().split()[:3] == ["wan", "makha", "ekas"]
+          and "drinks" not in hint and "child" not in hint
+          and spanish["said"] == "El niño bebe agua." and calls[0]["language"] == "es" and not calls[0].get("prompt")
+          and vulcan["said"] == "wan makha ekas" and calls[1]["language"] == "en" and calls[1]["prompt"].startswith("wan makha ekas"),
+          f"listen: free speech: Spanish Whisper is sure of stays Spanish (not translated into English); Vulcan is heard "
+          f"listening for the reply's words ({hint!r}); short words must match exactly, split pieces join {pieces('eka s wan')}")
     real_installed, real_decode = H.installed, H._decode
     H._decode = lambda audio: [0.0]                  # the checks before a model loads, not the sound itself
     from utp.core import guard as G

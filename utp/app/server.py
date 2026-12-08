@@ -746,14 +746,16 @@ class Handler(BaseHTTPRequestHandler):
     def listen(self, b):
         """A recording (the request body) to text, through faster-whisper or the transcription server in Settings.
         language: a language of the UTP, whose words are then matched to its dictionary; expected: what the person was
-        asked to say (scored); task translate: other languages into English."""
+        asked to say (scored); context: the reply the person is answering, whose words of the language Whisper listens
+        for; task translate: other languages into English."""
         from utp.core import hearing as H
         if len(b["audio"]) > self.MAX_AUDIO:
             return self._error("the recording is too long (keep it under a few minutes)", 413)
         pack = Pack(b["language"]) if b.get("language") else None
         try:
             r = H.listen(b["audio"], pack=pack, expected=(b.get("expected") or "").strip()[:400] or None,
-                         task="translate" if b.get("task") == "translate" else "transcribe", ctype=b.get("type"))
+                         task="translate" if b.get("task") == "translate" else "transcribe", ctype=b.get("type"),
+                         context=(b.get("context") or "")[-1500:] or None)
         except H.HearingError as e:
             return self._error(str(e), 502)
         self._json(r)

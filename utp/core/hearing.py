@@ -11,8 +11,9 @@ Kokoro speaks a language (speech.py); this hears it. Two ways, set in Settings >
 Whisper knows human languages, not constructed ones: it writes a Vulcan sentence as English letters that sound
 alike ("eh kas"). So for a language of the UTP, each word heard is matched by its sound to the dictionary
 (`match`), and when the person was asked to say something (the tutor's TARGET), what they said is scored against
-it (`score`). Whisper also says which human language it heard (detect), and can put other languages into English
-(task "translate").
+it (`score`). Speaking freely, a human language Whisper is sure of is heard as itself (`detect`); anything else is
+heard in English letters, listening for the words of the reply being answered (`hint`). Whisper can also put other
+languages into English (task "translate").
 """
 import difflib
 import io
@@ -30,7 +31,8 @@ MODELS = {"tiny": (75, 0.3, "fastest, rough"), "base": (145, 0.4, "a laptop such
           "small": (470, 0.8, "16 GB of memory"), "medium": (1500, 1.8, "a server"),
           "large-v3-turbo": (1600, 2.0, "a server; the best for many languages")}
 IDLE = 120                 # seconds without a request before the local model leaves memory
-LATIN = re.compile(r"[a-z]", re.I)
+SURE = 0.85                # how sure Whisper must be of a human language to hear it as that, not as the UTP's
+SPELL = 0.8                # how alike a heard word must be to be written as the dictionary word it sounds like
 _LOCK = threading.Lock()
 _LOADED = {"name": None, "model": None, "used": 0.0}
 
@@ -135,7 +137,9 @@ def _local(audio, model, language, prompt, task):
         m = _load(model)
         _LOADED["used"] = time.time()
         segments, info = m.transcribe(samples, language=language, task=task, initial_prompt=prompt or None,
-                                      beam_size=1, vad_filter=True, condition_on_previous_text=False)
+                                      beam_size=1, vad_filter=True, condition_on_previous_text=False,
+                                      temperature=0.0)   # one pass: falling back to warmer ones took 3.8 s, not 1.1,
+                                                         # and made a phrase come out differently each time
         text = " ".join(s.text.strip() for s in segments).strip()
         _LOADED["used"] = time.time()
     return {"text": text, "language": info.language, "probability": round(float(info.language_probability), 2),
@@ -186,6 +190,24 @@ def transcribe(audio, language=None, prompt=None, task="transcribe", ctype="audi
     return _local(audio, s["model"], language, prompt, task)
 
 
+def detect(audio, ctype="audio/webm"):
+    """Which human language the recording is in: {language, probability}, and text when finding out meant hearing it
+    all (a server has no way to only detect). In this program only the start is looked at, which is quick."""
+    if not audio:
+        raise HearingError("no sound was recorded")
+    s = settings()
+    if s["url"]:
+        return _remote(audio, s["url"], s["model"], None, None, "transcribe", ctype)
+    samples = _decode(audio)
+    if not len(samples):
+        raise HearingError("the recording has no sound in it")
+    with _LOCK:
+        m = _load(s["model"])
+        _LOADED["used"] = time.time()
+        lang, prob, _ = m.detect_language(audio=samples, vad_filter=True)
+    return {"language": lang, "probability": round(float(prob), 2)}
+
+
 # ---------- what was said, in a language of the UTP ----------
 SOUND = [("ay", "e"), ("ey", "e"), ("ai", "e"), ("ph", "f"), ("ck", "k"), ("qu", "kw"), ("c", "k"), ("q", "k"), ("x", "ks"), ("y", "i"), ("ee", "i"),
          ("oo", "u"), ("ou", "u"), ("ah", "a"), ("eh", "e"), ("uh", "u")]
@@ -218,39 +240,45 @@ def _forms(pack, rows=None):
     return by
 
 
+def _needed(key, cutoff):
+    """How alike a heard sound must be to a dictionary word's: short words match nearly anything ("er", "the" for
+    te), so up to three sounds must be the same, and four or five may differ by little."""
+    return 1.0 if len(key) <= 3 else max(cutoff, 0.8) if len(key) <= 5 else cutoff
+
+
 def match(pack, text, rows=None, cutoff=0.72, english=False):
     """Each word heard, with the dictionary word it sounds most like: [{heard, word, gloss, score}] (word None when
-    nothing is close). Two heard words are also tried together, since Whisper splits words it does not know.
-    english: English words may stand for the language's words ("mocha" for makha), as when the person was asked to
-    say something; otherwise an English word heard is taken as English."""
+    nothing is close). Up to three heard pieces are also tried together, since Whisper splits words it does not know
+    ("na-sh-veh" for nash-ve). english: English words may stand for the language's words ("mocha" for makha), as when
+    the person was asked to say something; otherwise an English word heard is taken as English."""
     from . import llm
     rows = rows or pack.rows()
     by = _forms(pack, rows)
     keys = list(by)
     plain = set() if english else llm._english(rows) | llm.STOP
-    toks = re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", text or "")
-    out, i = [], 0
-    while i < len(toks):
-        best = None
-        for n in (2, 1):
-            if i + n > len(toks) or any(t.lower() in plain for t in toks[i:i + n]):
-                continue
-            heard = " ".join(toks[i:i + n])
-            k = sound_key(heard)
-            hit = difflib.get_close_matches(k, keys, n=1, cutoff=cutoff) if k else []
-            if hit:
-                sc = _similar(k, hit[0])
-                if n == 2 and (sc < 0.85 or (best and best["score"] >= sc)):
-                    continue
-                best = {"heard": heard, "word": by[hit[0]][0], "gloss": by[hit[0]][1], "score": round(sc, 2), "n": n}
-                break
-        if best:
-            i += best.pop("n")
-            out.append(best)
-        else:
-            out.append({"heard": toks[i], "word": None, "gloss": "", "score": 0.0})
-            i += 1
-    return out
+    toks = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)*", text or "")
+
+    def word(i, n):
+        if any(t.lower() in plain for t in toks[i:i + n]):
+            return None
+        heard = " ".join(toks[i:i + n])
+        k = sound_key(heard)
+        hit = difflib.get_close_matches(k, keys, n=1, cutoff=_needed(k, cutoff)) if k else []
+        if not hit or (n > 1 and _similar(k, hit[0]) < 0.85):
+            return None
+        return {"heard": heard, "word": by[hit[0]][0], "gloss": by[hit[0]][1], "score": round(_similar(k, hit[0]), 2)}
+
+    # the split of the whole that places the most, best: "Sik tok" is sik + tok (two exact words), not seetok; "nash
+    # veir" is nash-veh, not nash and an unknown
+    best = [(0.0, [])] * (len(toks) + 1)
+    for i in range(len(toks) - 1, -1, -1):
+        options = [(best[i + 1][0], [{"heard": toks[i], "word": None, "gloss": "", "score": 0.0}] + best[i + 1][1])]
+        for n in (1, 2, 3):
+            w = word(i, n) if i + n <= len(toks) else None
+            if w:
+                options.append((w["score"] * n + best[i + n][0], [w] + best[i + n][1]))
+        best[i] = max(options, key=lambda o: (round(o[0], 6), -len(o[1])))   # a tie goes to fewer, longer words: "eh kas" is ekas
+    return best[0][1]
 
 
 def score(heard, expected):
@@ -272,31 +300,77 @@ def score(heard, expected):
     return {"score": round(s, 2), "verdict": verdict, "words": words}
 
 
-def listen(audio, pack=None, expected=None, task="transcribe", ctype="audio/webm", rows=None):
+_SAMPLE = {}
+
+
+def hint(pack, rows=None, context=None, size=12, limit=600):
+    """What Whisper is told before it listens for the language: the language's words in `context` (what was just
+    said to the person, which they will likely answer with), as written there, then a fixed sample of its vocabulary.
+    Without it Whisper hears a Vulcan sentence as German, Welsh or Arabic. Measured on the Surface (Kokoro speaking,
+    base model), mean likeness of what was heard to what was said: no hint 0.68; the reply's words and twelve sample
+    words 0.84, with tonk'peh and wan makha ekas heard as written. A long sample is worse: its words appear in the
+    transcript ("ikhik-e'os" for ekas)."""
+    from . import llm
+    rows = rows or pack.rows()
+    by = _forms(pack, rows)
+    plain = llm._english(rows) | llm.STOP
+    seen, words = set(), []
+    for t in re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", context or ""):
+        k = sound_key(t)
+        if k in by and k not in seen and t.lower() not in plain:
+            seen.add(k)
+            words.append(t)
+    words = words[-60:]
+    if pack.name not in _SAMPLE:
+        import random
+        forms = sorted({f for f, _ in by.values() if 2 < len(f) < 12})
+        _SAMPLE[pack.name] = random.Random(pack.name).sample(forms, min(size, len(forms)))
+    sample = [f for f in _SAMPLE[pack.name] if sound_key(f) not in seen]
+    text = "" if words else f"{pack.meta.get('language', pack.name)}: "
+    for w in words + sample:
+        if len(text) + len(w) + 1 > limit:
+            break
+        text += w + " "
+    return text.strip()
+
+
+def _english_share(pack, text, rows):
+    from . import llm
+    plain = llm._english(rows) | llm.STOP
+    toks = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)*", text or "")
+    return sum(1 for t in toks if t.lower() in plain) / len(toks) if toks else 0.0
+
+
+def listen(audio, pack=None, expected=None, task="transcribe", ctype="audio/webm", rows=None, context=None):
     """Speech in, what it says out. With a language of the UTP: its words matched to the dictionary, and (expected:
-    what the person was asked to say) a score. {text, language, heard: in English or the language, said: the text to
-    use (the dictionary's spelling when it was the language), matches, in_language, score?}"""
+    what the person was asked to say) a score. context: what was last said to the person (the tutor's or chat's
+    reply), whose words of the language Whisper is told to listen for. {text, language, heard: in English or the
+    language, said: the text to use (the dictionary's spelling when it was the language), matches, in_language,
+    score?}"""
     t0 = time.time()
-    english = "en" if (expected and pack) else None     # their language in Latin letters, close to its sounds
-    r = transcribe(audio, language=english, prompt=expected, task=task, ctype=ctype)
+    rows = (rows or pack.rows()) if pack else None
+    if not pack or task == "translate":
+        r = transcribe(audio, task=task, ctype=ctype)
+        return {**r, "said": r["text"], "seconds": round(time.time() - t0, 1)}
+    if not expected:
+        # A human language Whisper is sure of (Spanish 0.99) is heard as itself: told to write English, Whisper would
+        # translate it. Vulcan is never sure (German 0.71, Welsh 0.35, Arabic 0.38), and English goes on as below.
+        d = detect(audio, ctype)
+        if d["language"] != "en" and (d.get("probability") or 0) >= SURE:
+            r = d if "text" in d else transcribe(audio, language=d["language"], task=task, ctype=ctype)
+            return {**r, "said": r["text"], "matches": [], "in_language": 0.0, "seconds": round(time.time() - t0, 1)}
+    # the language in Latin letters, close to its sounds, listening for its words; English comes through as English
+    r = transcribe(audio, language="en", prompt=expected or hint(pack, rows, context), task=task, ctype=ctype)
     out = {**r, "said": r["text"]}
-    if pack and r["text"] and task != "translate":
-        rows = rows or pack.rows()
-        share = lambda m: sum(1 for x in m if x["word"]) / len(m) if m else 0.0
-        m = match(pack, r["text"], rows, english=bool(expected))
-        if not english and share(m) < 0.5 and (r["language"] != "en" or not LATIN.search(r["text"])
-                                               or (r.get("probability") or 1) < 0.6):
-            # not clearly English: perhaps the language itself, which Whisper took for German or wrote in another
-            # script. Heard again as English letters, the nearest it has to the language's sounds.
-            again = transcribe(audio, language="en", task=task, ctype=ctype)
-            m2 = match(pack, again["text"], rows, english=True)
-            if share(m2) > share(m):
-                m, out["text"] = m2, again["text"]
-        out.update(matches=m, in_language=round(share(m), 2))
-        if share(m) >= 0.5:
-            out["said"] = " ".join(x["word"] or x["heard"] for x in m)
-            out["heard_as"] = pack.meta.get("language", pack.name)
-        if expected:
-            out["score"] = score(out["text"], expected)
+    m = match(pack, r["text"], rows, english=bool(expected)) if r["text"] else []
+    share = sum(1 for x in m if x["word"]) / len(m) if m else 0.0
+    out.update(matches=m, in_language=round(share, 2))
+    if share >= 0.5:
+        out["said"] = " ".join(x["word"] if x["word"] and x["score"] >= SPELL else x["heard"] for x in m)
+        out["heard_as"] = pack.meta.get("language", pack.name)
+    elif not expected and _english_share(pack, r["text"], rows) < 0.6:
+        out["language"] = None             # neither: English was only how it was written down, so do not call it that
+    if expected:
+        out["score"] = score(out["text"], expected)
     out["seconds"] = round(time.time() - t0, 1)
     return out

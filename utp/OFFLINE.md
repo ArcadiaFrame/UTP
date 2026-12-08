@@ -109,6 +109,20 @@ sound alike ("Wan mocha eh kas"). The UTP then matches each word to the dictiona
 *makha* drink, *ekas* water) and, when that is most of what was said, puts the dictionary's spelling in the
 message box. It also says which human language it heard, and can put another language into English.
 
+Speaking freely (no line to say back) is harder, and is done in two steps. Whisper first checks whether it is
+sure of a human language: Spanish comes out 99% Spanish and is written as Spanish. Vulcan never does: it comes
+out 71% German, 35% Welsh or 38% Arabic. Anything Whisper isn't sure of is heard in English letters, with Whisper
+told to listen for the Vulcan words in the reply being answered. Measured on the Surface (Kokoro speaking, base
+model), the mean likeness of what was heard to what was said:
+
+| What Whisper was told | Likeness |
+|---|---|
+| nothing | 0.68 ("The Tunk Bay" for *tonk'peh*) |
+| the reply's words, plus twelve sample words | 0.84 (*tonk'peh* and *wan makha ekas* exactly) |
+
+Words outside the reply are still often missed, and a word that only roughly matches is shown with a "?". Each
+recording takes 2–3.5 s.
+
 ```
 python3 utp/utp.py setup whisper                                  # faster-whisper for this Python, and the base model
 python3 utp/utp.py listen --language vulcan --expect "wan makha ekas"   # Kokoro says it, Whisper hears it, scored

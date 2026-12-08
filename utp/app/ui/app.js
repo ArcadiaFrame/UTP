@@ -302,7 +302,7 @@ function showHeard(j, expected) {
   const lang = j.heard_as || (j.language ? langName(j.language) : "");
   let html = `Heard${lang ? ` (${esc(lang)})` : ""}: <i>${esc(j.text)}</i>`;
   const found = (j.matches || []).filter(m => m.word);
-  if (found.length) html += ` · ${found.map(m => `<b>${esc(m.word)}</b> ${esc(m.gloss)}`).join(", ")}`;
+  if (found.length) html += ` · ${found.map(m => `<b>${esc(m.word)}</b>${m.score < 0.8 ? "?" : ""} ${esc(m.gloss)}`).join(", ")}`;
   if (j.score) {
     const s = j.score, pct = Math.round(s.score * 100), off = s.words.filter(w => w.score < 0.8);
     html += `<br><span class="${s.verdict === "right" ? "good" : s.verdict === "again" ? "bad" : ""}">${s.verdict === "right" ? "✓ Well said" : s.verdict === "close" ? "Close" : "Not yet"}</span>: ${pct}% like <b>${esc(expected)}</b>`
@@ -328,7 +328,8 @@ $("#mic").onclick = async () => {
     const blob = new Blob(chunks, {type: r.mimeType || "audio/webm"});
     listenNote("Listening…");
     try {
-      const q = new URLSearchParams({language: S.lang || "", expected});
+      const last = [...S.history].reverse().find(m => m.role === "assistant");   // its words are listened for
+      const q = new URLSearchParams({language: S.lang || "", expected, context: S.lang && last ? last.content.slice(-1500) : ""});
       const res = await fetch(`/api/listen?${q}`, {method: "POST", headers: {"Content-Type": blob.type}, body: blob});
       const j = await res.json().catch(() => ({error: res.statusText}));
       if (!res.ok || j.error) throw new Error(j.error || res.statusText);
