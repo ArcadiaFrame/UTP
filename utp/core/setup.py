@@ -1,8 +1,9 @@
 """Optional local services, set up on this computer when you ask: nothing here runs by itself.
 
   kokoro      Kokoro-FastAPI: read-aloud for every language. Small (82M parameters) and runs on the CPU in about
-              1 GB of memory, so it suits a tablet such as a Surface Pro. With Docker: one container. Without:
-              its own Python environment (uv), in $UTP_HOME/services/kokoro-fastapi, started by a launcher.
+              1.4 GB of memory, so it suits a tablet such as a Surface Pro. With Docker: one container. Without:
+              its own Python environment (uv), in $UTP_HOME/services/kokoro-fastapi, started by a launcher
+              (utp.py start kokoro: no reinstall, and only when there is memory for it).
   ollama      Ollama with a small multilingual model, for the chat and tutor. Optional: on 8 GB of memory a 2 to
               4 GB model runs on the CPU, slowly; the chat looks every word up in the dictionary first, so a small
               model translates far better here than it would alone.
@@ -14,6 +15,7 @@ what it downloads and where it goes before it starts. On a shared server, docker
 (profiles llm, webui, autoupdate; docs/SERVER.md)."""
 import json
 import os
+import pathlib
 import platform
 import re
 import shutil
@@ -211,9 +213,8 @@ def setup_kokoro(log, docker=None):
             _run(["git", "-C", str(home), "pull", "--ff-only"], log, check=False)
         else:
             _run(["git", "clone", "--depth", "1", KOKORO_REPO, str(home)], log)
-        script = home / ("start-cpu.ps1" if os.name == "nt" else "start-cpu.sh")
-        if not script.exists():
-            raise RuntimeError(f"Kokoro-FastAPI no longer has {script.name}; see its README in {home}")
+        if not (home / "api" / "src" / "main.py").exists():
+            raise RuntimeError(f"Kokoro-FastAPI is no longer laid out as expected (api/src/main.py); see its README in {home}")
         uv_dir = os.path.dirname(uv)
         env = {**os.environ, "PATH": os.pathsep.join([uv_dir, os.environ.get("PATH", "")]), "PYTHONUTF8": "1",
                **_thread_cap()}
@@ -224,15 +225,61 @@ def setup_kokoro(log, docker=None):
         log("downloading the Kokoro model (about 330 MB, once)")
         _run([uv, "run", "--no-sync", "python", "docker/scripts/download_model.py", "--output", "api/src/models/v1_0"],
              log, cwd=home, env=env)
-        start = (["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)] if os.name == "nt"
-                 else ["bash", str(script)])
-        _write_launcher("Start Kokoro", start, home, path=uv_dir, env=_thread_cap())
-        _detached(start, home, services_dir() / "kokoro.log", env)
-        log(f"started; its output is in {services_dir() / 'kokoro.log'}")
+        write_kokoro_launcher()
     C.update({"speech": {"url": "http://localhost:8880"}})
-    up = _wait_up("http://localhost:8880/v1/audio/voices", log, 90, "Kokoro")
+    up = _wait_up(KOKORO_VOICES, log, 90, "Kokoro") if p["how"] == "docker" else start_kokoro(log, wait=90)
     return {"service": "kokoro", "up": up, "url": "http://localhost:8880",
             "note": "" if up else "still starting: test it in Settings > Speech in a few minutes"}
+
+
+KOKORO_GB = 1.4        # Kokoro-FastAPI on the CPU, measured on a Surface Pro 5 (PyTorch and the 82M model)
+KOKORO_VOICES = "http://localhost:8880/v1/audio/voices"
+
+
+def kokoro_command(home=None):
+    """(command, environment) that runs Kokoro-FastAPI's server from its installed environment: what its own
+    start-cpu script ends with, without the package install and model download it runs first on every start
+    (slow, and they fail with no network). It listens on this computer only."""
+    home = home or services_dir() / "kokoro-fastapi"
+    py = home / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    env = {**os.environ, "PYTHONUTF8": "1", "USE_GPU": "false", "PYTHONPATH": os.pathsep.join([str(home), str(home / "api")]),
+           "MODEL_DIR": "src/models", "VOICES_DIR": "src/voices/v1_0", "WEB_PLAYER_PATH": str(home / "web"), **_thread_cap()}
+    espeak = (pathlib.Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "eSpeak NG" / "libespeak-ng.dll"
+              if os.name == "nt" else None)
+    if espeak and espeak.exists():
+        env["PHONEMIZER_ESPEAK_LIBRARY"] = str(espeak)
+    return [str(py), "-m", "uvicorn", "api.src.main:app", "--host", "127.0.0.1", "--port", "8880"], env
+
+
+def start_kokoro(log, wait=180):
+    """Start Kokoro installed without Docker (the launcher runs this): not when it is running already, and not when
+    there is too little memory for it (it would push Windows into paging, as a model did). True once it answers."""
+    from . import guard
+    if _get(KOKORO_VOICES, timeout=3)[0] == 200:
+        log("Kokoro is running already")
+        return True
+    home = services_dir() / "kokoro-fastapi"
+    cmd, env = kokoro_command(home)
+    if not os.path.exists(cmd[0]):
+        raise RuntimeError(f"Kokoro is not set up on this computer ({home}): run utp.py setup kokoro, or Settings > "
+                           f"Local services")
+    avail = guard.memory()[0]
+    if avail is not None and avail < KOKORO_GB + guard.MARGIN_GB:
+        raise RuntimeError(f"Only {avail:.1f} GB of memory is free, and Kokoro needs about {KOKORO_GB} GB plus room for "
+                           f"Windows ({KOKORO_GB + guard.MARGIN_GB:.1f} GB in all). Starting it now could freeze this "
+                           f"computer. Close some programs (games, chat apps, browser tabs, or a local model) and try again.")
+    _detached(cmd, home, services_dir() / "kokoro.log", env)
+    log(f"starting Kokoro below normal priority (about a minute); its output is in {services_dir() / 'kokoro.log'}")
+    up = _wait_up(KOKORO_VOICES, log, wait, "Kokoro")
+    if not up:
+        log(f"Kokoro has not answered yet; see {services_dir() / 'kokoro.log'}")
+    return up
+
+
+def write_kokoro_launcher():
+    """'Start Kokoro' in the services folder: runs utp.py start kokoro (the memory check, then the server)."""
+    utp = pathlib.Path(__file__).resolve().parents[1] / "utp.py"
+    _write_launcher("Start Kokoro", [sys.executable, str(utp), "start", "kokoro"], utp.parent, hold=True)
 
 
 def _user_script(name):
@@ -254,16 +301,17 @@ def _thread_cap():
     return {"OMP_NUM_THREADS": n, "MKL_NUM_THREADS": n, "TORCH_NUM_THREADS": n}
 
 
-def _write_launcher(title, cmd, cwd, path=None, env=None):
+def _write_launcher(title, cmd, cwd, path=None, env=None, hold=False):
     """A file to double-click that starts a service again (after a restart), below normal priority. path: a folder
-    to put on its PATH; env: settings for it."""
+    to put on its PATH; env: settings for it; hold: on Windows, keep the window open to read why it did not start."""
     d = services_dir()
     if os.name == "nt":
         pre = f'set "PATH={path};%PATH%"\n' if path else ""
         pre += "".join(f'set "{k}={v}"\n' for k, v in (env or {}).items())
         run = 'start "" /BELOWNORMAL /B /WAIT ' + subprocess.list2cmdline(cmd)
+        after = "if errorlevel 1 pause\n" if hold else ""
         with open(d / f"{title}.bat", "w", encoding="utf-8", newline="\r\n") as f:   # CRLF once, not \r\r\n
-            f.write(f'@echo off\n{pre}cd /d "{cwd}"\n{run}\n')
+            f.write(f'@echo off\n{pre}cd /d "{cwd}"\n{run}\n{after}')
     else:
         f = d / f"{title}.sh"
         pre = f'PATH="{path}:$PATH"\nexport PATH\n' if path else ""

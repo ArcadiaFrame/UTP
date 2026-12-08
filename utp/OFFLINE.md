@@ -110,11 +110,17 @@ python3 utp/utp.py setup ollama --model qwen3:1.7b        # pull a model into Ol
 python3 utp/utp.py setup ollama --install                 # install Ollama itself first (winget on Windows, Homebrew on macOS)
 python3 utp/utp.py setup webui                            # Open WebUI on http://localhost:3000, using Ollama and Kokoro (Docker)
 python3 utp/utp.py setup watchtower                       # updates those containers once a day (Docker)
+python3 utp/utp.py start kokoro                           # start Kokoro set up without Docker (after a restart)
 ```
 
-- **Kokoro** runs on the CPU in about 1 GB of memory, so it suits a laptop such as a Surface Pro 5. Set up
-  without Docker, it gets a **Start Kokoro** launcher in `~/.utp/services`; the speech address in Settings is
-  set to `http://localhost:8880` either way.
+- **Kokoro** runs on the CPU in about 1.4 GB of memory, so it suits a laptop such as a Surface Pro 5. Set up
+  without Docker, it gets a **Start Kokoro** launcher in `~/.utp/services` (the same as `utp.py start kokoro`):
+  it starts the server straight from its installed environment, below normal priority, on this computer only
+  (127.0.0.1), with no package install or download, so it starts offline too; and not at all when less than
+  1.9 GB is free, saying what to close instead. The speech address in Settings is `http://localhost:8880` either
+  way. Measured on the Surface: answering about 90 seconds after starting, then 4 to 5 seconds a line, the
+  desktop never more than 5 ms late. Kokoro and the local model together need about 3.6 GB free: with the
+  Claude app open they do not both fit, and the model is refused rather than freezing the computer.
 - **A local model** wants memory. The setup suggests one by what this computer has: `qwen3:1.7b` under 7 GB,
   `qwen3:4b-instruct` for 8 GB (a Surface Pro 5), `qwen3:8b` for 16 GB, `qwen3:14b` from 32 GB. These are
   multilingual and good enough for the chat and the tutor, because the UTP gives the model the dictionary entries

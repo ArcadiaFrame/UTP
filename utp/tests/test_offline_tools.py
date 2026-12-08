@@ -295,6 +295,30 @@ def main():
     try:
         SU.services_dir = lambda: SU_dir
         SU._write_launcher("Start Test", ["python", "-c", "pass"], tmp, env={"OMP_NUM_THREADS": "2"})
+        # Kokoro: started straight from its environment (no install, no download), and not without memory for it
+        (SU_dir / "kokoro-fastapi" / ".venv" / ("Scripts" if os.name == "nt" else "bin")).mkdir(parents=True)
+        fake_py = SU.kokoro_command()[0][0]
+        open(fake_py, "w").close()
+        SU.write_kokoro_launcher()
+        kl = (SU_dir / ("Start Kokoro.bat" if os.name == "nt" else "Start Kokoro.sh")).read_text(encoding="utf-8")
+        real_get, real_mem, started = SU._get, G.memory, []
+        real_detached = SU._detached
+        SU._get, G.memory = (lambda url, timeout=2: (None, None)), (lambda: (0.9, 8.0))
+        SU._detached = lambda *a, **k: started.append(a)
+        try:
+            SU.start_kokoro(lambda s: None, wait=0)
+            refused = ""
+        except RuntimeError as e:
+            refused = str(e)
+        G.memory = lambda: (4.0, 8.0)
+        SU.start_kokoro(lambda s: None, wait=0)
+        SU._get, G.memory, SU._detached = real_get, real_mem, real_detached
+        cmd, env = SU.kokoro_command()
+        check(refused.startswith("Only 0.9 GB") and len(started) == 1 and started[0][0][1:4] == ["-m", "uvicorn", "api.src.main:app"]
+              and "127.0.0.1" in cmd and "install" not in " ".join(cmd) and env["OMP_NUM_THREADS"]
+              and "start kokoro" in kl and (os.name != "nt" or "if errorlevel 1 pause" in kl),
+              f"Kokoro starts from its own environment without reinstalling, on this computer only, and is refused "
+              f"when memory is short {refused[:60]!r}")
     finally:
         SU.services_dir = real_dir
     launcher = (SU_dir / ("Start Test.bat" if os.name == "nt" else "Start Test.sh")).read_bytes()

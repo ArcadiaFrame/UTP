@@ -24,7 +24,8 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
 - **Local services (6 Dec):** `utp.py setup` and Settings > Local services set up Kokoro (Docker or its own
   folder), Ollama with a model fitted to the memory, Open WebUI and Watchtower (`utp/core/setup.py`); the
   compose file has the same as profiles `llm`, `webui`, `autoupdate`. Nothing is installed until asked.
-  On the Surface (7 Dec): Kokoro runs from `~/.utp/services` (Start Kokoro after a restart); Ollama has
+  On the Surface (7 Dec): Kokoro runs from `~/.utp/services` (Start Kokoro after a restart: no reinstall, a memory check first,
+  1.4 GB; not enough room beside the local model with the Claude app open); Ollama has
   qwen3:1.7b only (the chat connection, about 25 s an answer; qwen3:4b was removed: it always thinks). Connections
   marked "Small model" get short prompts and no thinking step. Build stays on the 27B model at 192.168.1.143.
   The local model froze the Surface twice (7 Dec: 4 threads, 4096 context, 2.5 GB free with Steam, Discord and

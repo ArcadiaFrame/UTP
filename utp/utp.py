@@ -46,6 +46,7 @@ Local services (optional; each says what it downloads first, --dry to only see t
   python3 utp/utp.py setup kokoro [--docker|--native]   Kokoro-FastAPI on the CPU: read-aloud for every language
   python3 utp/utp.py setup ollama [--model qwen3:1.7b] [--install]   a small local model for the chat and tutor
   python3 utp/utp.py setup webui | watchtower  Open WebUI beside the UTP, and container updates (both need Docker)
+  python3 utp/utp.py start kokoro              start Kokoro set up without Docker (if there is memory for it)
 
 Language packs
   python3 utp/utp.py packs                     list language packs
@@ -420,6 +421,16 @@ def main(argv):
             return 1
         print(json.dumps(r))
         return 0
+    if a.cmd == "start":
+        from utp.core import setup as SU
+        if a.pack != "kokoro":
+            print("start what? kokoro (Ollama starts by itself)")
+            return 1
+        try:
+            return 0 if SU.start_kokoro(print) else 1
+        except Exception as e:
+            print(f"not started: {e}")
+            return 1
     if a.cmd == "shortcut":
         from utp.app import launch
         for line in launch.install_shortcuts():
