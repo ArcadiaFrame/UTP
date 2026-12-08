@@ -35,6 +35,7 @@ sys.path.insert(0, str(REPO))
 from utp.core import expand as X  # noqa: E402
 from utp.core import interlingua as I  # noqa: E402
 from utp.core import config as C  # noqa: E402
+from utp.core import guard  # noqa: E402
 from utp.core import learn, llm, models as M, newlang  # noqa: E402
 from utp.core.pack import Pack, available, languages_dir  # noqa: E402
 from utp.app import accounts as A  # noqa: E402
@@ -150,7 +151,7 @@ def ensure_pages(p):
                 for key, tool, template in (("lab", "build_lab.py", "lab.template.html"), ("course", "build_course.py", "course.template.html")):
                     f = p.learning(key)
                     if f and (cwd / "tools" / tool).exists() and _stale(f, max(words, _newest(cwd / "tools" / tool, cwd / "tools" / template))):
-                        subprocess.run([sys.executable, f"tools/{tool}"], cwd=cwd, capture_output=True)
+                        subprocess.run([sys.executable, f"tools/{tool}"], cwd=cwd, capture_output=True, **guard.NO_WINDOW)
             # every language's etymology Lab: from its words, laws, sources and decisions
             files = p.meta.get("files", {})
             own = [(p.root / p.meta["expand"]["cwd"]).resolve()] if "expand" in p.meta else []
@@ -1434,7 +1435,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._error(f"not a UTP command (one of: {', '.join(sorted(RUNNABLE))})")
         self._sse_start()
         proc = subprocess.Popen([sys.executable, str(REPO / "utp" / "utp.py"), *args], cwd=REPO, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1)
+                                stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1,
+                                **guard.NO_WINDOW)
         for line in proc.stdout:
             self._sse({"line": line.rstrip("\n")})
         self._sse({"done": True, "code": proc.wait()})

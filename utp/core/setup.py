@@ -27,6 +27,7 @@ import sys
 import urllib.request
 
 from . import config as C
+from . import guard
 
 KOKORO_IMAGE = "ghcr.io/remsky/kokoro-fastapi-cpu:latest"
 KOKORO_REPO = "https://github.com/remsky/Kokoro-FastAPI.git"
@@ -96,7 +97,7 @@ def docker_running():
     if time.time() - _DOCKER[0] < 20:
         return _DOCKER[1]
     try:
-        up = subprocess.run(["docker", "info"], capture_output=True, timeout=15).returncode == 0
+        up = subprocess.run(["docker", "info"], capture_output=True, timeout=15, **guard.NO_WINDOW).returncode == 0
     except Exception:
         up = False
     _DOCKER[:] = [time.time(), up]
@@ -133,7 +134,7 @@ def _run(cmd, log, cwd=None, check=True, env=None):
     """Run a command, passing each line of its output to log."""
     log("$ " + " ".join(cmd))
     p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                         encoding="utf-8", errors="replace", env=env)
+                         encoding="utf-8", errors="replace", env=env, **guard.NO_WINDOW)
     for line in p.stdout:
         line = line.rstrip()
         if line:
@@ -473,7 +474,7 @@ def calm_ollama(log, exe):
     ctypes.windll.user32.SendMessageTimeoutW(0xFFFF, 0x001A, 0, "Environment", 0x0002, 2000, None)
     log("Ollama settings: " + ", ".join(f"{k}={v}" for k, v in OLLAMA_CALM.items()))
     for image in ("ollama app.exe", "ollama.exe"):
-        subprocess.run(["taskkill", "/IM", image, "/F"], capture_output=True)
+        subprocess.run(["taskkill", "/IM", image, "/F"], capture_output=True, **guard.NO_WINDOW)
     import time
     time.sleep(2)
     tray = os.path.join(os.path.dirname(exe), "ollama app.exe")

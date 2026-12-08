@@ -164,7 +164,8 @@ def install_shortcuts():
                   f"$d=[Environment]::GetFolderPath('{'Desktop' if folder == 'Desktop' else 'Programs'}');"
                   "$l=$s.CreateShortcut((Join-Path $d 'UTP.lnk'));"
                   f"$l.TargetPath='{target}';$l.Arguments='\"{launcher}\"';$l.WorkingDirectory='{REPO}';$l.Save()")
-            r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True)
+            r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True,
+                               creationflags=0x08000000)
             out.append(f"made UTP shortcut ({folder})" if r.returncode == 0 else f"could not make a {folder} shortcut: {r.stderr[:200]}")
     else:
         out.append("No shortcut support for this system; double-click a Start UTP file in the repository instead.")

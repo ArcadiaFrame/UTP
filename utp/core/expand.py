@@ -22,6 +22,7 @@ import re
 import subprocess
 import sys
 
+from . import guard
 from . import interlingua as I
 from .llm import grammar_card, lookup, section
 from .pack import Pack
@@ -304,7 +305,7 @@ def rebuild(pack, log=print):
         cwd = (pack.root / cfg["cwd"]).resolve()
         for step in cfg["rebuild"]:
             res = subprocess.run([sys.executable, *step], cwd=cwd, capture_output=True, text=True,
-                                 encoding="utf-8", errors="replace")
+                                 encoding="utf-8", errors="replace", **guard.NO_WINDOW)
             tail = (res.stdout.strip().splitlines() or [""])[-1]
             log(f"{' '.join(step)}: {'ok' if res.returncode == 0 else 'FAILED'} {tail}")
             if res.returncode != 0:

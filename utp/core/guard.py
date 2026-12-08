@@ -25,6 +25,10 @@ import threading
 import urllib.parse
 import urllib.request
 
+# Windows: run a console program (powershell, python, taskkill) with no window of its own. Without it, each one
+# flashes a console window when the UTP runs from its shortcut (pythonw, which has no console to share).
+NO_WINDOW = {"creationflags": 0x08000000} if os.name == "nt" else {}
+
 LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 MARGIN_GB = 0.5        # left for Windows and the apps already open, beyond what the model takes (Watch below
                        # stops the model if memory runs short while it answers)
@@ -58,12 +62,23 @@ def memory():
         return None, None
 
 
+_CORES = []
+
+
 def physical_cores():
     """Physical processor cores (hyperthreads do little for a model, and leave the desktop room to breathe)."""
+    if _CORES:
+        return _CORES[0]
+    _CORES.append(_physical_cores())
+    return _CORES[0]
+
+
+def _physical_cores():
     try:
         if os.name == "nt":
             out = subprocess.run(["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_Processor | "
-                                  "Measure-Object NumberOfCores -Sum).Sum"], capture_output=True, text=True, timeout=20)
+                                  "Measure-Object NumberOfCores -Sum).Sum"], capture_output=True, text=True, timeout=20,
+                                 **NO_WINDOW)
             return max(1, int(out.stdout.strip()))
         if sys.platform == "darwin":
             return max(1, int(subprocess.run(["sysctl", "-n", "hw.physicalcpu"], capture_output=True, text=True).stdout))
