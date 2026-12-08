@@ -97,6 +97,33 @@ What to expect:
 - Stress is still an open design question. First-syllable stress is a placeholder.
 - The voice is `bm_george` by default. Try `am_onyx`, `bm_lewis` or a voice blend.
 
+## 3b. Listening: faster-whisper (optional)
+
+Kokoro speaks; Whisper listens. With both, the app's chat becomes a spoken lesson: the tutor's line has a 🔊
+button (Kokoro reads it in the language's own sounds), and **🎙 Say it back** records you, writes down what you
+said, and scores it against the line ("Close: 71% like *wan makha ekas* · *makha* heard as 'mocha'"). The 🎙
+button beside Send works in every mode: speak English to the translator, or speak the language to the assistant.
+
+Whisper knows about a hundred human languages, not constructed ones, so it writes Vulcan as English letters that
+sound alike ("Wan mocha eh kas"). The UTP then matches each word to the dictionary by its sound (*wan* child,
+*makha* drink, *ekas* water) and, when that is most of what was said, puts the dictionary's spelling in the
+message box. It also says which human language it heard, and can put another language into English.
+
+```
+python3 utp/utp.py setup whisper                                  # faster-whisper for this Python, and the base model
+python3 utp/utp.py listen --language vulcan --expect "wan makha ekas"   # Kokoro says it, Whisper hears it, scored
+python3 utp/utp.py listen recording.m4a --language vulcan               # what a recording says
+```
+
+- **Here:** faster-whisper on the CPU (int8, one thread per physical core). The model loads on the first
+  recording, only when there is memory for it, and leaves memory after two idle minutes. `base` (145 MB to
+  download, about 0.4 GB while listening) suits an 8 GB laptop; `small` suits 16 GB.
+- **Elsewhere:** Settings → Speech → Listening takes the address of any OpenAI-compatible transcription server
+  (`/v1/audio/transcriptions`), and the UTP server image has faster-whisper inside (docs/SERVER.md), so phones
+  and tablets that use the server at home can speak to it too.
+- **The microphone** works in the desktop window and in a browser on this computer. Another device's browser
+  allows it only over https, which the server's reverse proxy gives.
+
 ## Local services: set up Kokoro and a small model here
 
 `utp.py setup` (or **Settings → Local services** in the app) puts the optional programs on this computer for you.
@@ -106,6 +133,7 @@ Each one says what it downloads and where it goes before anything starts, and `-
 python3 utp/utp.py setup                                  # this computer's memory, Docker, what runs, the model that fits
 python3 utp/utp.py setup kokoro                           # Kokoro-FastAPI on the CPU: Docker if it runs, else its own folder
 python3 utp/utp.py setup kokoro --native                  # without Docker: git, uv, then ~/.utp/services/kokoro-fastapi
+python3 utp/utp.py setup whisper                          # listening: faster-whisper and its model (base for 8 GB)
 python3 utp/utp.py setup ollama --model qwen3:1.7b        # pull a model into Ollama and add it as the chat connection
 python3 utp/utp.py setup ollama --install                 # install Ollama itself first (winget on Windows, Homebrew on macOS)
 python3 utp/utp.py setup webui                            # Open WebUI on http://localhost:3000, using Ollama and Kokoro (Docker)

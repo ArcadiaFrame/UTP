@@ -378,6 +378,23 @@ def main():
           and sent[-1][3]["voice"] == "bm_george" and again == wav
           and len([c for c in CALLS if c[1] == "/dev/generate_from_phonemes"]) == len(sent),
           "speech: /api/say sends Vulcan's IPA reading to Kokoro with its voice; the second time comes from the cache")
+
+    # listening: a recording in, what it says out, matched to Vulcan's dictionary and scored against the tutor's line
+    from utp.core import hearing as H
+    got, real_tr = [], H.transcribe
+    H.transcribe = lambda audio, **kw: got.append((audio, kw)) or {"text": "Wan mocha eh kas.", "language": "en",
+                                                                    "probability": 0.9, "duration": 1.2}
+    try:
+        q = urllib.parse.urlencode({"language": "vulcan", "expected": "wan makha ekas"})
+        req = urllib.request.Request(f"{app}/api/listen?{q}", b"\x1aE\xdf\xa3webm-sound", {"Content-Type": "audio/webm;codecs=opus"})
+        with urllib.request.urlopen(req) as r:
+            heard = json.loads(r.read())
+    finally:
+        H.transcribe = real_tr
+    check(heard["said"] == "wan makha ekas" and heard["score"]["verdict"] == "right" and got[0][0] == b"\x1aE\xdf\xa3webm-sound"
+          and got[0][1]["ctype"].startswith("audio/webm") and got[0][1]["prompt"] == "wan makha ekas" and got[0][1]["language"] == "en",
+          f"listen: /api/listen takes the recording as its body, hears 'Wan mocha eh kas' as wan makha ekas and scores it "
+          f"{heard.get('score', {}).get('score')}")
     C.update({"speech": {"url": "http://127.0.0.1:9"}})
     try:
         say(f"/api/say?language=vulcan&text={urllib.parse.quote('T’nar ruhm')}")

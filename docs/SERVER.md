@@ -123,6 +123,17 @@ The volume is named after the folder that holds `docker-compose.yml`; `docker vo
 `UTP_KOKORO_URL=http://192.168.1.20:8880` in `.env` and remove the `kokoro` service. With an NVIDIA GPU, use the
 `kokoro-fastapi-gpu` image instead.
 
+## Listening (speech to text)
+
+The image includes faster-whisper, so everyone who uses the server can speak to it: the 🎙 button in the chat,
+and the tutor's "Say it back", which scores how close they came to the words (a language of the UTP is matched
+to its dictionary by sound, since Whisper knows only human languages). It runs inside the `utp` container on the
+CPU; the model (`UTP_WHISPER_MODEL`, `small` by default: 470 MB, 0.8 GB of memory while in use) is downloaded
+into the data volume on first use and leaves memory after two idle minutes. Browsers allow the microphone only
+over https (or on localhost), which the reverse proxy gives. To leave it out: `UTP_WHISPER=0` in `.env`, then
+`docker compose build`. To use a transcription server elsewhere: `UTP_WHISPER_URL` (any OpenAI-compatible
+`/v1/audio/transcriptions`).
+
 ## Optional services
 
 The compose file has three more services, each off until you name its profile:

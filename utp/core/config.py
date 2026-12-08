@@ -7,13 +7,15 @@
   roles         which connection does what: "chat" (the app's chat, Lab tutor, tutor.py) and
                 "build" (expand, sentences, topics, propose, curate)
   speech        Kokoro-FastAPI address and default voice
+  listen        speech to text: a transcription server's address (blank: faster-whisper in this program) and
+                the Whisper model (tiny, base, small, medium, large-v3-turbo)
   paths         where languages are kept, and extra folders to show in the app's file list
   app           port, and whether starting the app opens a browser or the desktop window
   desktop       the Python the desktop window should run (blank: find it), and the repository it works in
                 (blank: the one it was started from, or the copy inside an installed app)
 
 Environment variables still win, for scripts and tests: UTP_LLM_PROVIDER, UTP_LLM_URL, UTP_LLM_MODEL,
-UTP_LLM_KEY (or ANTHROPIC_API_KEY / OPENAI_API_KEY), UTP_KOKORO_URL, UTP_LANGUAGES.
+UTP_LLM_KEY (or ANTHROPIC_API_KEY / OPENAI_API_KEY), UTP_KOKORO_URL, UTP_WHISPER_URL, UTP_WHISPER_MODEL, UTP_LANGUAGES.
 """
 import copy
 import json
@@ -35,6 +37,7 @@ DEFAULTS = {
     "secrets": {},
     "roles": {"chat": "local", "build": "local"},
     "speech": {"url": "http://localhost:8880", "voice": ""},
+    "listen": {"url": "", "model": "base"},                    # blank url: faster-whisper in this program
     "paths": {"languages": "", "workspaces": []},
     "app": {"port": 8765, "open": "auto", "theme": "system",    # open: auto = the desktop window if installed, else the browser
             "layout": "auto", "year": 2371, "sounds": False,     # layout: auto, desktop, padd; year: for the stardate
@@ -134,7 +137,8 @@ def public(cfg=None):
     cfg["providers"], cfg["role_labels"], cfg["config_path"] = PROVIDERS, ROLES, str(path())
     cfg["languages_dir"] = str(languages_dir(cfg))
     cfg["env_overrides"] = sorted(k for k in ("UTP_SEARXNG", "UTP_LLM_PROVIDER", "UTP_LLM_URL", "UTP_LLM_MODEL", "UTP_LLM_KEY",
-                                              "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "UTP_KOKORO_URL", "UTP_LANGUAGES")
+                                              "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "UTP_KOKORO_URL", "UTP_WHISPER_URL",
+                                              "UTP_WHISPER_MODEL", "UTP_LANGUAGES")
                                   if os.environ.get(k))
     return cfg
 
@@ -198,7 +202,7 @@ def connection(cid=None, role="chat", cfg=None):
 def update(patch):
     """Change the plain settings: roles, speech, paths, app, desktop (connections have their own calls)."""
     cfg = load()
-    for section in ("roles", "speech", "paths", "app", "desktop", "library", "search"):
+    for section in ("roles", "speech", "listen", "paths", "app", "desktop", "library", "search"):
         if section in patch and isinstance(patch[section], dict):
             cfg[section] = _merge(cfg[section], patch[section])
     ws = cfg["paths"].get("workspaces", [])

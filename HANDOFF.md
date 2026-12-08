@@ -35,6 +35,9 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   the browser from the tray first. Live test (7 Dec): no freeze, 11 to 13 s an answer, 14 of 16 words real
   (but often the wrong word: "water pot" for child). So every answer now carries a dictionary check
   (unknown words, English left in, made-up compounds, wrong meanings, untranslated words).
+  Listening (8 Dec): faster-whisper is wired in (`utp/core/hearing.py`: the chat's 🎙, the tutor's 🔊 and
+  "Say it back", `utp.py listen`, `setup whisper`, and inside the server image). Whisper writes Vulcan as English
+  letters; the UTP matches them to the dictionary by sound and scores them against the tutor's line.
   To raise with Arcadia: the plural is *k'oo* in one place and *-nsu* in another.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there.

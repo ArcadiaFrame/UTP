@@ -105,6 +105,10 @@ input, select, textarea { background: var(--surface); border: 1px solid var(--li
 .log { font: 12.5px/1.45 var(--mono); background: var(--sunk); border-radius: 7px; padding: 10px 12px; white-space: pre-wrap; max-height: 280px; overflow: auto; }
 .composer { display: flex; gap: 8px; align-items: flex-end; padding: 10px max(18px, calc((100% - 780px) / 2)) 16px; border-top: 1px solid var(--line); }
 .composer textarea { flex: 1; resize: none; max-height: 220px; padding: 9px 12px; border-radius: 10px; }
+#mic { min-width: 42px; } #mic.recording { background: var(--bad); border-color: var(--bad); color: #fff; }
+.listen-note { padding: 0 max(18px, calc((100% - 780px) / 2)) 12px; font-size: 13px; color: var(--muted); }
+.listen-note b { color: var(--ink); } .listen-note .bad { color: var(--bad); } .listen-note .good { color: var(--good); }
+.say-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .say-bar button { font-size: 13px; }
 .cursor::after { content: "▍"; color: var(--accent); animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }

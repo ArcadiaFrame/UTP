@@ -337,6 +337,7 @@ class Handler(BaseHTTPRequestHandler):
         "/api/login": ("login", None), "/api/logout": ("logout", None), "/api/setup": ("first_admin", None),
         "/api/signup": ("signup", None),
         "/api/chat": ("chat", "user"), "/api/derive": ("derive", "user"), "/api/compound": ("compound", "user"),
+        "/api/listen": ("listen", "user"), "/api/listen/test": ("test_listen", "admin"),
         "/api/gloss": ("gloss", "user"), "/api/render": ("render", "user"),
         "/api/settings": ("set_settings", "user"),          # appearance for anyone (their own); the rest admin
         "/api/account": ("account", "user"), "/api/progress": ("set_progress", "user"),
@@ -361,6 +362,9 @@ class Handler(BaseHTTPRequestHandler):
         "/api/shortcut": ("shortcut", "off"),              # makes icons on the computer the server runs on
         "/api/services/setup": ("services_setup", "off"),  # downloads and starts one of them (asked for in Settings)
     }
+    RAW = {"/api/listen"}                                  # bodies that are a recording, not JSON
+    MAX_BODY = 256 * 2 ** 20                               # larger requests are refused unread
+    MAX_AUDIO = 25 * 2 ** 20                               # a recording: a few minutes of speech
 
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
@@ -395,10 +399,18 @@ class Handler(BaseHTTPRequestHandler):
         if not self.server_mode and not self._same_origin():
             return self._error("cross-site request refused", 403)
         try:
-            raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))   # read it all, even to refuse it
+            size = int(self.headers.get("Content-Length") or 0)
+            if size > self.MAX_BODY:
+                self.close_connection = True
+                return self._error("too large", 413)
+            raw = self.rfile.read(size)                    # read it all, even to refuse it
             if not self._gate("POST", u.path):
                 return
-            body = json.loads(raw or b"{}") if raw else {}
+            if u.path in self.RAW:                         # a recording: the body is the sound, the rest is the query
+                body = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+                body.update(audio=raw, type=self.headers.get("Content-Type") or "audio/webm")
+            else:
+                body = json.loads(raw or b"{}") if raw else {}
             route = self.POST.get(u.path)
             if not route:
                 return self._error("not found", 404)
@@ -730,6 +742,35 @@ class Handler(BaseHTTPRequestHandler):
         from utp.core.speech import Kokoro
         k = Kokoro(b.get("url") or None)
         self._json({"ok": k.available(), "url": k.url})
+
+    def listen(self, b):
+        """A recording (the request body) to text, through faster-whisper or the transcription server in Settings.
+        language: a language of the UTP, whose words are then matched to its dictionary; expected: what the person was
+        asked to say (scored); task translate: other languages into English."""
+        from utp.core import hearing as H
+        if len(b["audio"]) > self.MAX_AUDIO:
+            return self._error("the recording is too long (keep it under a few minutes)", 413)
+        pack = Pack(b["language"]) if b.get("language") else None
+        try:
+            r = H.listen(b["audio"], pack=pack, expected=(b.get("expected") or "").strip()[:400] or None,
+                         task="translate" if b.get("task") == "translate" else "transcribe", ctype=b.get("type"))
+        except H.HearingError as e:
+            return self._error(str(e), 502)
+        self._json(r)
+
+    def test_listen(self, b):
+        """Settings > Speech > Test listening: Kokoro says a sentence, Whisper hears it (both ends at once)."""
+        from utp.core import hearing as H
+        from utp.core.speech import Kokoro
+        try:
+            wav = Kokoro(timeout=30).say_text("The child drinks water from the mountain stream.", "af_heart")
+        except Exception as e:
+            return self._json({"ok": False, "problem": f"Kokoro did not answer, so there was nothing to hear: {e}"})
+        try:
+            r = H.transcribe(wav, language="en", ctype="audio/wav")
+        except H.HearingError as e:
+            return self._json({"ok": False, "problem": str(e)})
+        self._json({"ok": bool(r["text"]), "heard": r["text"], **H.settings()})
 
     # ---------- the workshop: sources, attested words, design, sound laws ----------
     def _src(self, lang):

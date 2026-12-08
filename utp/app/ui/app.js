@@ -263,8 +263,82 @@ async function sendChat(text) {
     });
   } catch (e) { box.innerHTML = `<p class="note">The model did not answer: ${esc(e.message)}. Check <b>Model</b> at the bottom left.</p>`; }
   box.classList.remove("cursor");
-  if (reply) S.history.push({role: "assistant", content: reply});
+  if (reply) { S.history.push({role: "assistant", content: reply}); addSayButtons(box, reply); }
 }
+
+/* ---------- hearing and speaking: Kokoro reads the answer's language lines, Whisper hears you ---------- */
+const LANG_LINE = /^[\s>*_-]*(?:TARGET|Sentence|Translation|Line)[\s*_]*:[\s*_]*(.+)$/gmi;
+const clean = s => s.split("|")[0].replace(/[*_`]/g, "").trim();
+let rec = null;
+function listenNote(html) { const n = $("#listen-note"); n.hidden = !html; n.innerHTML = html || ""; }
+function expectedLine() {                          // in the tutor: what it last asked you to say
+  if (S.mode !== "tutor" || !S.lang) return "";
+  const last = [...S.history].reverse().find(m => m.role === "assistant"); if (!last) return "";
+  const m = /^[\s>*_-]*TARGET[\s*_]*:[\s*_]*(.+)$/mi.exec(last.content); return m ? clean(m[1]) : "";
+}
+async function playSay(text) {
+  try {
+    const r = await fetch(`/api/say?language=${encodeURIComponent(S.lang)}&text=${encodeURIComponent(text)}`);
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || r.statusText); }
+    await new Audio(URL.createObjectURL(await r.blob())).play();
+  } catch (e) { listenNote(`<span class="bad">${esc(e.message)}</span>`); }
+}
+function addSayButtons(box, text) {
+  if (!S.lang) return;
+  const lines = [...text.matchAll(LANG_LINE)].map(m => clean(m[1])).filter(Boolean).slice(0, 4); if (!lines.length) return;
+  const bar = document.createElement("div"); bar.className = "say-bar";
+  bar.innerHTML = lines.map((l, i) => `<button type="button" class="ghost" data-say-line="${i}" title="Hear it (Kokoro)">🔊 ${esc(l)}</button>`).join("")
+    + (S.mode === "tutor" ? `<button type="button" class="ghost" data-say-back title="Say it, and hear how close you were">🎙 Say it back</button>` : "");
+  bar.onclick = e => {
+    const b = e.target.closest("[data-say-line]"); if (b) playSay(lines[+b.dataset.sayLine]);
+    if (e.target.closest("[data-say-back]")) $("#mic").click();
+  };
+  box.after(bar);
+}
+const langName = code => { try { return new Intl.DisplayNames(["en"], {type: "language"}).of(code); } catch (e) { return code; } };
+function showHeard(j, expected) {
+  if (!j.said) return listenNote("Nothing was heard. Try again, a little closer to the microphone.");
+  const t = $("#input"); t.value = (t.value ? t.value + " " : "") + j.said; autosize(); t.focus();
+  const lang = j.heard_as || (j.language ? langName(j.language) : "");
+  let html = `Heard${lang ? ` (${esc(lang)})` : ""}: <i>${esc(j.text)}</i>`;
+  const found = (j.matches || []).filter(m => m.word);
+  if (found.length) html += ` · ${found.map(m => `<b>${esc(m.word)}</b> ${esc(m.gloss)}`).join(", ")}`;
+  if (j.score) {
+    const s = j.score, pct = Math.round(s.score * 100), off = s.words.filter(w => w.score < 0.8);
+    html += `<br><span class="${s.verdict === "right" ? "good" : s.verdict === "again" ? "bad" : ""}">${s.verdict === "right" ? "✓ Well said" : s.verdict === "close" ? "Close" : "Not yet"}</span>: ${pct}% like <b>${esc(expected)}</b>`
+      + (off.length ? " · " + off.map(w => `<b>${esc(w.word)}</b> heard as “${esc(w.heard || "nothing")}”`).join(", ") : "")
+      + ` <button type="button" class="ghost" data-say-expected>🔊 Hear it</button>`;
+  }
+  listenNote(html);
+  $("#listen-note [data-say-expected]")?.addEventListener("click", () => playSay(expected));
+}
+$("#mic").onclick = async () => {
+  if (rec) { rec.stop(); return; }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
+    return listenNote(`<span class="bad">This page cannot use a microphone. Open the UTP on this computer, or over https.</span>`);
+  let mic;
+  try { mic = await navigator.mediaDevices.getUserMedia({audio: true}); }
+  catch (e) { return listenNote(`<span class="bad">No microphone: ${esc(e.message)}</span>`); }
+  const chunks = [], expected = expectedLine(), r = new MediaRecorder(mic);
+  rec = r;
+  r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  r.onstop = async () => {
+    mic.getTracks().forEach(t => t.stop()); clearTimeout(r.limit); rec = null;
+    $("#mic").classList.remove("recording"); $("#mic").textContent = "🎙";
+    const blob = new Blob(chunks, {type: r.mimeType || "audio/webm"});
+    listenNote("Listening…");
+    try {
+      const q = new URLSearchParams({language: S.lang || "", expected});
+      const res = await fetch(`/api/listen?${q}`, {method: "POST", headers: {"Content-Type": blob.type}, body: blob});
+      const j = await res.json().catch(() => ({error: res.statusText}));
+      if (!res.ok || j.error) throw new Error(j.error || res.statusText);
+      showHeard(j, expected);
+    } catch (e) { listenNote(`<span class="bad">${esc(e.message)}</span>`); }
+  };
+  r.start(); r.limit = setTimeout(() => r.state === "recording" && r.stop(), 60000);
+  $("#mic").classList.add("recording"); $("#mic").textContent = "■";
+  listenNote(expected ? `Say <b>${esc(expected)}</b>, then click ■.` : "Speak, then click ■.");
+};
 
 /* ---------- a shared server: your earlier conversations ---------- */
 async function loadHistory() {

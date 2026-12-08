@@ -7,6 +7,9 @@
   ollama      Ollama with a small multilingual model, for the chat and tutor. Optional: on 8 GB of memory a 2 to
               4 GB model runs on the CPU, slowly; the chat looks every word up in the dictionary first, so a small
               model translates far better here than it would alone.
+  whisper     faster-whisper: listening (speech to text) for the chat's microphone and the tutor's "Say it back".
+              Installed into this program's Python with pip; the model (base, 145 MB, for 8 GB machines) is
+              downloaded once into $UTP_HOME/whisper and loaded only while it is used.
   webui       Open WebUI, a chat app beside the UTP, wired to Ollama and to Kokoro for speech. Needs Docker.
   watchtower  keeps the Kokoro, Open WebUI and Ollama containers up to date. Needs Docker.
 
@@ -37,7 +40,7 @@ MODELS = [(0, "qwen3:1.7b", "about 1.4 GB; fast on a CPU, plain translation"),
                                    "step, so it answers sooner than qwen3:4b)"),
           (14, "qwen3:8b", "about 5 GB; for 16 GB of memory"),
           (30, "qwen3:14b", "about 9 GB; for 32 GB, or a GPU")]
-SERVICES = ("kokoro", "ollama", "webui", "watchtower")
+SERVICES = ("kokoro", "whisper", "ollama", "webui", "watchtower")
 
 
 def services_dir():
@@ -121,6 +124,7 @@ def status():
         "kokoro": {"url": kokoro, "up": k_code == 200, "installed_here": native.exists()},
         "ollama": {"url": OLLAMA_URL, "up": o_code == 200, "installed": bool(ollama_exe()), "models": models},
         "webui": {"url": WEBUI_URL, "up": w_code == 200},
+        "whisper": whisper_status(),
         "recommended_model": recommend_model(mem),
     }
 
@@ -321,6 +325,53 @@ def _write_launcher(title, cmd, cwd, path=None, env=None, hold=False):
         f.chmod(0o755)
 
 
+# ---------- Whisper (faster-whisper): listening ----------
+def whisper_model(model=None):
+    """model when it names a Whisper model, else the one that suits this computer's memory."""
+    from . import hearing as H
+    return model if model in H.MODELS else H.recommend(memory_gb())
+
+
+def whisper_status():
+    from . import hearing as H
+    s = H.settings()
+    d = H.models_dir()
+    return {"url": s["url"], "model": s["model"], "installed": H.installed(),
+            "downloaded": d.exists() and any(s["model"] in p.name for p in d.iterdir())}
+
+
+def plan_whisper(model=None):
+    from . import hearing as H
+    m = whisper_model(model)
+    mb, gb, suits = H.MODELS[m]
+    return {"how": "pip", "model": m,
+            "downloads": f"faster-whisper (with CTranslate2, PyAV and ONNX Runtime: about 150 MB) and the Whisper {m} "
+                         f"model (about {mb} MB, once; {gb} GB of memory while it listens; suits {suits})",
+            "where": f"this program's Python ({sys.executable}); the model in {H.models_dir()}"}
+
+
+def setup_whisper(log, model=None):
+    """Install faster-whisper for this program's Python, download the model, and set listening to use it."""
+    from . import hearing as H
+    p = plan_whisper(model)
+    m = p["model"]
+    log(f"Whisper: downloads {p['downloads']}; goes to {p['where']}.")
+    if not H.installed():
+        user = [] if sys.prefix != sys.base_prefix else ["--user"]          # a virtual environment takes no --user
+        _run([sys.executable, "-m", "pip", "install", *user, "faster-whisper"], log)
+    log(f"downloading the Whisper {m} model (once)")
+    root = str(H.models_dir())
+    _run([sys.executable, "-c", "import sys; from faster_whisper import WhisperModel; "
+          "WhisperModel(sys.argv[1], device='cpu', compute_type='int8', download_root=sys.argv[2]); print('model ready')",
+          m, root], log)
+    C.update({"listen": {"url": "", "model": m}})
+    up = H.installed()
+    log("listening is set to faster-whisper in this program" if up else
+        "installed, but this program does not see it yet: start the UTP again")
+    return {"service": "whisper", "up": up, "model": m,
+            "note": "" if up else "start the UTP again so it finds faster-whisper"}
+
+
 # ---------- Ollama ----------
 def ollama_exe():
     """Ollama's program: on the PATH, or where its Windows installer puts it (a terminal opened before the install
@@ -478,7 +529,7 @@ NO_DOCKER = ("Docker is not running here. Install Docker Desktop (https://www.do
 
 def plan(service, **kw):
     p = {"kokoro": lambda: plan_kokoro(kw.get("docker")), "ollama": lambda: plan_ollama(kw.get("model"), kw.get("install")),
-         "webui": plan_webui, "watchtower": plan_watchtower}[service]()
+         "webui": plan_webui, "watchtower": plan_watchtower, "whisper": lambda: plan_whisper(kw.get("model"))}[service]()
     if p["how"] == "docker" and not docker_running():
         p.update(how="missing", note=NO_DOCKER)
     return p
@@ -489,6 +540,8 @@ def run(service, log, **kw):
         raise ValueError(f"service must be one of {', '.join(SERVICES)}")
     if service == "kokoro":
         return setup_kokoro(log, kw.get("docker"))
+    if service == "whisper":
+        return setup_whisper(log, kw.get("model"))
     if service == "ollama":
         return setup_ollama(log, kw.get("model"), kw.get("install"))
     if not docker_running():
@@ -504,11 +557,15 @@ def text(s):
              f"Docker {'running' if s['docker'] else 'installed, not running' if s['tools']['docker'] else 'not installed'}",
              "",
              f"  kokoro      speech            {on(s['kokoro']['up'])} at {s['kokoro']['url']}",
+             f"  whisper     listening         " + (f"uses the server at {s['whisper']['url']}" if s['whisper']['url'] else
+                                                  f"ready here, model {s['whisper']['model']}" if s['whisper']['installed']
+                                                  else "not installed"),
              f"  ollama      local model       {on(s['ollama']['up'])}"
              + (f"; models: {', '.join(s['ollama']['models'])}" if s['ollama']['models'] else "")
              + ("" if s['ollama']['installed'] else " (not installed)"),
              f"  webui       Open WebUI        {on(s['webui']['up'])} at {s['webui']['url']}",
              "",
              f"For this computer's memory: {rec['model']} ({rec['note']}).",
-             "Set one up: utp.py setup kokoro [--docker|--native] | ollama [--model M] [--install] | webui | watchtower"]
+             "Set one up: utp.py setup kokoro [--docker|--native] | whisper [--model base] | ollama [--model M] [--install] "
+             "| webui | watchtower"]
     return "\n".join(lines)

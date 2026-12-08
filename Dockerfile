@@ -11,6 +11,11 @@ RUN apt-get update \
  && mkdir -p /data /repo \
  && chown utp:utp /data /repo
 
+# Listening (speech to text) for every device that uses the server: faster-whisper, about 150 MB; its model is
+# downloaded into /data/whisper on first use. Build with WITH_WHISPER=0 to leave it out.
+ARG WITH_WHISPER=1
+RUN if [ "$WITH_WHISPER" = "1" ]; then pip install --no-cache-dir faster-whisper; fi
+
 # The image carries a copy of the repository; docker-compose.yml mounts your checkout over it.
 COPY --chown=utp:utp . /repo
 WORKDIR /repo

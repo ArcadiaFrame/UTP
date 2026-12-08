@@ -75,10 +75,17 @@ async function renderSettings() {
         <label>Kokoro address <input id="sp-url" value="${esc(SET.speech.url)}"></label>
         <label>Voice (blank: each language's own) <input id="sp-voice" value="${esc(SET.speech.voice || "")}" placeholder="bm_george"></label></div>
         <div class="row"><button data-sp-test>Test</button><button class="primary" data-sp-save>Save</button><span class="result" id="sp-result"></span></div></div>
+      <div class="form"><b style="font-size:14px">Listening (speech to text)</b>
+        <span class="muted" style="font-size:12.5px">Whisper writes down what you say: the 🎙 button in the chat, and "Say it back" in the tutor, which scores how close you came to the words. A language of the UTP is matched to its dictionary by sound. Blank address: faster-whisper in this program (Local services below). Or the address of an OpenAI-compatible transcription server (Speaches, or a hosted one).</span>
+        <div class="grid2">
+        <label>Transcription server (blank: in this program) <input id="ls-url" value="${esc((SET.listen || {}).url || "")}" placeholder="http://192.168.1.143:8000"></label>
+        <label>Whisper model <select id="ls-wmodel">${["tiny", "base", "small", "medium", "large-v3-turbo"].map(m => `<option ${((SET.listen || {}).model || "base") === m ? "selected" : ""}>${m}</option>`).join("")}</select></label></div>
+        <div class="row"><button data-ls-test title="Kokoro says a sentence and Whisper writes it down">Test listening</button><button class="primary" data-ls-save>Save</button><span class="result" id="ls-wresult"></span></div></div>
     </section>
     <section ${SESSION ? "hidden" : ""}>
       <div><h2>Local services</h2><p class="lead">Optional programs that run on this computer: Kokoro reads words aloud
-      on the CPU (about 1 GB of memory); Ollama runs a small model for the chat and the Lab's tutor; Open WebUI is a chat
+      on the CPU (about 1.4 GB of memory); Whisper writes down what you say (faster-whisper, 0.4 GB with the base
+      model); Ollama runs a small model for the chat and the Lab's tutor; Open WebUI is a chat
       page beside the UTP; Watchtower keeps their Docker containers up to date. Each says what it downloads before you
       start it. Nothing is installed until you press its button. From a terminal: <span class="mono">utp.py setup</span>.</p></div>
       <div class="form" id="ls-body"><span class="muted">Looking at this computer…</span></div>
@@ -246,6 +253,18 @@ function bindSettings() {
     await api("/api/settings", {speech: {url: $("#sp-url").value.trim(), voice: $("#sp-voice").value.trim()}});
     say($("#sp-result"), true, "Saved.");
   };
+  v.querySelector("[data-ls-save]").onclick = async () => {
+    SET = {...SET, ...await api("/api/settings", {listen: {url: $("#ls-url").value.trim(), model: $("#ls-wmodel").value}})};
+    say($("#ls-wresult"), true, "Saved.");
+  };
+  v.querySelector("[data-ls-test]").onclick = async () => {
+    say($("#ls-wresult"), true, "Kokoro speaks, Whisper listens… (the first time loads the model)");
+    try {
+      await api("/api/settings", {listen: {url: $("#ls-url").value.trim(), model: $("#ls-wmodel").value}});
+      const r = await api("/api/listen/test", {});
+      say($("#ls-wresult"), r.ok, r.ok ? `Heard: “${r.heard}” (${r.url ? "at " + r.url : "faster-whisper here"}, ${r.model}).` : r.problem);
+    } catch (e) { say($("#ls-wresult"), false, e.message); }
+  };
 
   const checkPath = async (path, out) => {
     const r = await api("/api/paths/check", {path});
@@ -280,7 +299,7 @@ function bindSettings() {
 }
 
 /* ---------- Local services: Kokoro, Ollama, Open WebUI, Watchtower ---------- */
-const SERVICE_NAMES = {kokoro: "Kokoro (speech)", ollama: "Ollama (a local model)", webui: "Open WebUI", watchtower: "Watchtower (updates)"};
+const SERVICE_NAMES = {kokoro: "Kokoro (speech)", whisper: "Whisper (listening)", ollama: "Ollama (a local model)", webui: "Open WebUI", watchtower: "Watchtower (updates)"};
 async function loadServices(model) {
   const box = $("#ls-body"); if (!box) return;
   const install = $("#ls-install")?.checked, docker = $("#ls-docker")?.checked;
@@ -291,6 +310,7 @@ async function loadServices(model) {
   const m = s.machine, rec = s.recommended_model, state = {
     kokoro: s.kokoro.up ? `running at ${s.kokoro.url}` : s.kokoro.installed_here ? "set up here, not running (Start Kokoro)" : "not running",
     ollama: s.ollama.up ? `running${s.ollama.models.length ? ": " + s.ollama.models.join(", ") : ", no models yet"}` : s.ollama.installed ? "installed, not running" : "not installed",
+    whisper: s.whisper.url ? `uses the server at ${s.whisper.url}` : s.whisper.installed ? `ready here: ${s.whisper.model}${s.whisper.downloaded ? "" : " (downloads on first use)"}` : "not installed",
     webui: s.webui.up ? `running at ${s.webui.url}` : "not running",
     watchtower: s.docker ? "runs inside Docker" : "needs Docker",
   };
@@ -305,7 +325,7 @@ async function loadServices(model) {
     </div>
     ${Object.keys(SERVICE_NAMES).map(k => { const p = s.plans[k]; return `<div class="row" style="align-items:flex-start;gap:10px">
       <b style="min-width:190px">${SERVICE_NAMES[k]}</b>
-      <span style="flex:1"><span class="${/running/.test(state[k]) && !/not/.test(state[k]) ? "good" : "muted"}">${esc(state[k])}</span><br>
+      <span style="flex:1"><span class="${/running|ready|uses/.test(state[k]) && !/not/.test(state[k]) ? "good" : "muted"}">${esc(state[k])}</span><br>
         <span class="muted" style="font-size:12.5px">${p.how === "missing" ? esc(p.note) : `Downloads ${esc(p.downloads)}; ${esc(p.where)}.`}</span></span>
       <button data-ls-setup="${k}" ${p.how === "missing" ? "disabled" : ""}>Set up</button></div>`; }).join("")}
     <pre class="log" id="ls-log" hidden></pre><span class="result" id="ls-result"></span>`;
@@ -322,7 +342,7 @@ async function loadServices(model) {
         if (ev.line !== undefined) { log.textContent += ev.line + "\n"; log.scrollTop = log.scrollHeight; }
         if (ev.done) log.textContent += `\n${ev.up === false ? "Started, but not answering yet. " + (ev.note || "") : "Done."}\n`;
       });
-      if (service === "kokoro" || service === "ollama") SET = await api("/api/settings");
+      if (["kokoro", "ollama", "whisper"].includes(service)) SET = await api("/api/settings");
       await loadServices($("#ls-model")?.value.trim());
       $("#ls-log").hidden = false; $("#ls-log").textContent = log.textContent;
     } catch (e) { log.textContent += `\nStopped: ${e.message}\n`; box.querySelectorAll("[data-ls-setup]").forEach(x => x.disabled = false); }

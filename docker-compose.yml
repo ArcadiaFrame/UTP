@@ -9,7 +9,11 @@
 #   or all at once: COMPOSE_PROFILES=llm,webui,autoupdate in .env
 services:
   utp:
-    build: .
+    build:
+      context: .
+      args:
+        # listening (the chat's microphone, the tutor's "Say it back"): faster-whisper inside this image; 0 leaves it out
+        WITH_WHISPER: ${UTP_WHISPER:-1}
     image: utp:latest
     restart: unless-stopped
     # the checkout below must be writable by this user (linguists' work is saved there)
@@ -26,6 +30,10 @@ services:
       UTP_COOKIE_SECURE: ${UTP_COOKIE_SECURE:-1}
       # speech: the kokoro service below. Kokoro elsewhere? Set UTP_KOKORO_URL in .env (this wins over Settings)
       UTP_KOKORO_URL: ${UTP_KOKORO_URL:-http://kokoro:8880}
+      # listening: the Whisper model (base for 8 GB, small for 16 GB, large-v3-turbo with memory to spare), or the
+      # address of a transcription server elsewhere (then faster-whisper here is not used)
+      UTP_WHISPER_MODEL: ${UTP_WHISPER_MODEL:-small}
+      UTP_WHISPER_URL: ${UTP_WHISPER_URL:-}
     volumes:
       - utp-data:/data          # accounts (users.db), settings and model keys (config.json): back this up
       - ./:/repo                # the repository checkout: languages, dictionaries, batches

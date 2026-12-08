@@ -38,7 +38,11 @@ class Mock(http.server.BaseHTTPRequestHandler):
         self._send({"data": [{"id": "mock"}]} if self.path.endswith("/models") else {"voices": ["am_michael"]})
 
     def do_POST(self):
-        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        if self.path.endswith(("/transcriptions", "/translations")):   # a transcription server (Whisper, OpenAI-compatible)
+            CALLS.append(("POST", self.path, raw))
+            return self._send({"text": " Wan mocha eh kas.", "language": "english", "duration": 1.5})
+        body = json.loads(raw)
         CALLS.append(("POST", self.path, body))
         if self.path.endswith("/chat/completions"):
             system = body["messages"][0]["content"]
@@ -230,6 +234,41 @@ def main():
           and check_note(good).startswith("\n\n---\n✓") and check_note({"words": 0, "issues": []}) == "",
           f"answer check: endings, phrases and compounds pass; made-up compounds, unknown words, English left in, wrong "
           f"meanings and untranslated words are named {bad} {miss}")
+
+    # listening: a transcription server, and what was said matched to the dictionary by sound
+    from utp.core import hearing as H
+    os.environ["UTP_WHISPER_URL"] = base
+    heard = H.transcribe(b"RIFFfakeWAVE", ctype="audio/wav")
+    sent = [c for c in CALLS if c[1] == "/v1/audio/transcriptions"][-1][2]
+    said = H.listen(b"RIFFfakeWAVE", pack=Tiny, expected="wan makha ekas", ctype="audio/wav", rows=tiny)
+    english = H.match(Tiny, "the child drinks water", tiny)
+    check(heard["text"] == "Wan mocha eh kas." and heard["language"] == "en" and b'filename="speech.wav"' in sent
+          and b'name="response_format"' in sent and said["said"] == "wan makha ekas" and said["score"]["verdict"] == "right"
+          and [m["gloss"] for m in said["matches"]] == ["child", "drink", "water"]
+          and not any(m["word"] for m in english) and H.score("one marker", "wan makha ekas")["verdict"] == "again",
+          f"listen: a recording goes to the transcription server; 'Wan mocha eh kas' is heard as wan makha ekas and "
+          f"scored right, plain English stays English, a poor try is 'again' {said['said']!r} {said['score']['score']}")
+    del os.environ["UTP_WHISPER_URL"]
+    real_installed = H.installed
+    from utp.core import guard as G
+    real_mem = G.memory
+    try:
+        H.installed = lambda: False
+        try:
+            H.transcribe(b"x")
+            not_here = ""
+        except H.HearingError as e:
+            not_here = str(e)
+        H.installed, G.memory = (lambda: True), (lambda: (0.5, 8.0))
+        try:
+            H.transcribe(b"x")
+            no_room = ""
+        except H.HearingError as e:
+            no_room = str(e)
+    finally:
+        H.installed, G.memory = real_installed, real_mem
+    check("setup whisper" in not_here and no_room.startswith("Only 0.5 GB"),
+          "listen: with no faster-whisper here it says how to set it up; with too little memory the model is not loaded")
 
     from utp.core import guard as G, models as M, setup as SU
     real = (G.memory, G.need_gb, G.loaded, G.lower_priority)

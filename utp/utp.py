@@ -47,6 +47,9 @@ Local services (optional; each says what it downloads first, --dry to only see t
   python3 utp/utp.py setup ollama [--model qwen3:1.7b] [--install]   a small local model for the chat and tutor
   python3 utp/utp.py setup webui | watchtower  Open WebUI beside the UTP, and container updates (both need Docker)
   python3 utp/utp.py start kokoro              start Kokoro set up without Docker (if there is memory for it)
+  python3 utp/utp.py setup whisper [--model base]   faster-whisper: listening, for the chat's microphone and the tutor
+  python3 utp/utp.py listen FILE --language vulcan [--expect "wan makha ekas"]   what a recording says (and how close)
+  python3 utp/utp.py listen --language vulcan --expect "wan makha ekas"   Kokoro says it, Whisper hears it back
 
 Language packs
   python3 utp/utp.py packs                     list language packs
@@ -307,6 +310,42 @@ def cmd_apply(pack, a):
         print(f"{len(yes)} meanings added to {path.name}. Run: utp.py build {a.pack}")
 
 
+def cmd_listen(a):
+    """What a recording says (FILE), or with no file the whole loop: Kokoro says --expect, Whisper hears it back."""
+    from utp.core import hearing as H
+    pack = Pack(a.language) if a.language else None
+    if a.pack:
+        audio, kind = pathlib.Path(a.pack).read_bytes(), "audio/" + (pathlib.Path(a.pack).suffix.lstrip(".") or "wav")
+    elif a.expect and pack:
+        from utp.core.speech import Kokoro
+        try:
+            audio, ph, _ = Kokoro().say_word(pack, a.expect)
+        except Exception as e:
+            print(f"Kokoro did not answer: {e}")
+            return 1
+        kind = "audio/wav"
+        print(f"Kokoro said: {a.expect}  [{ph}]")
+    else:
+        print("listen FILE [--language L] [--expect TEXT], or --language L --expect TEXT for Kokoro to say it first")
+        return 2
+    try:
+        r = H.listen(audio, pack=pack, expected=a.expect, ctype=kind.replace("audio/m4a", "audio/mp4"))
+    except H.HearingError as e:
+        print(f"not heard: {e}")
+        return 1
+    print(f"Whisper heard ({r.get('language')}, {r['seconds']} s): {r['text']}")
+    if r.get("matches"):
+        print("  words: " + ", ".join(f"{m['heard']} = {m['word']} ({m['gloss']})" if m["word"] else f"{m['heard']} = ?"
+                                      for m in r["matches"]))
+    if r.get("heard_as"):
+        print(f"  in {r['heard_as']}: {r['said']}")
+    if r.get("score"):
+        s = r["score"]
+        print(f"  {s['verdict']}: {round(s['score'] * 100)}% like '{a.expect}'  "
+              + ", ".join(f"{w['word']}<-{w['heard'] or '?'} {round(w['score'] * 100)}%" for w in s["words"]))
+    return 0
+
+
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
@@ -327,6 +366,7 @@ def main(argv):
     ap.add_argument("--max", type=int)
     ap.add_argument("--shared", action="store_true")
     ap.add_argument("--accept", action="store_true")
+    ap.add_argument("--expect", help="listen: what the speaker was asked to say (scored)")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--ai", action="store_true")
@@ -421,6 +461,8 @@ def main(argv):
             return 1
         print(json.dumps(r))
         return 0
+    if a.cmd == "listen":
+        return cmd_listen(a)
     if a.cmd == "start":
         from utp.core import setup as SU
         if a.pack != "kokoro":
