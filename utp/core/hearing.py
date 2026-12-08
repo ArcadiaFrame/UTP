@@ -108,11 +108,33 @@ def _unload_when_idle():
                 return
 
 
+def _decode(audio):
+    """Any recording (webm, ogg, m4a, wav, mp3) as 16 kHz mono samples, the way Whisper takes them. Done here with
+    PyAV's plain API rather than faster-whisper's own reader, which breaks when PyAV changes (PyAV 19 dropped an
+    argument faster-whisper 1.2 passes)."""
+    import av
+    import numpy as np
+    resampler = av.audio.resampler.AudioResampler(format="s16", layout="mono", rate=16000)
+    parts = []
+    try:
+        with av.open(io.BytesIO(audio), mode="r") as c:
+            for frame in c.decode(audio=0):
+                frame.pts = None
+                parts += [f.to_ndarray().reshape(-1) for f in resampler.resample(frame)]
+            parts += [f.to_ndarray().reshape(-1) for f in resampler.resample(None)]
+    except av.error.FFmpegError as e:
+        raise HearingError(f"could not read the recording: {e}")
+    return (np.concatenate(parts) if parts else np.zeros(0, np.int16)).astype(np.float32) / 32768.0
+
+
 def _local(audio, model, language, prompt, task):
+    samples = _decode(audio)
+    if not len(samples):
+        raise HearingError("the recording has no sound in it")
     with _LOCK:                                   # one at a time: a second request waits rather than doubling memory
         m = _load(model)
         _LOADED["used"] = time.time()
-        segments, info = m.transcribe(io.BytesIO(audio), language=language, task=task, initial_prompt=prompt or None,
+        segments, info = m.transcribe(samples, language=language, task=task, initial_prompt=prompt or None,
                                       beam_size=1, vad_filter=True, condition_on_previous_text=False)
         text = " ".join(s.text.strip() for s in segments).strip()
         _LOADED["used"] = time.time()
@@ -244,8 +266,10 @@ def score(heard, expected):
         best = max(((_similar(k, sound_key(" ".join(toks[a:b]))), " ".join(toks[a:b]))
                     for a in range(len(toks)) for b in range(a + 1, min(len(toks), a + 3) + 1)), default=(0.0, ""))
         words.append({"word": w, "heard": best[1], "score": round(best[0], 2)})
-    s = max(whole, sum(w["score"] for w in words) / len(words)) if words else whole
-    return {"score": round(s, 2), "verdict": "right" if s >= 0.8 else "close" if s >= 0.6 else "again", "words": words}
+    s = sum(w["score"] for w in words) / len(words) if words else whole
+    worst = min((w["score"] for w in words), default=whole)
+    verdict = "right" if s >= 0.8 and worst >= 0.75 else "close" if s >= 0.6 else "again"   # every word must be there
+    return {"score": round(s, 2), "verdict": verdict, "words": words}
 
 
 def listen(audio, pack=None, expected=None, task="transcribe", ctype="audio/webm", rows=None):
@@ -255,17 +279,24 @@ def listen(audio, pack=None, expected=None, task="transcribe", ctype="audio/webm
     t0 = time.time()
     english = "en" if (expected and pack) else None     # their language in Latin letters, close to its sounds
     r = transcribe(audio, language=english, prompt=expected, task=task, ctype=ctype)
-    if pack and not english and r["text"] and not LATIN.search(r["text"]):
-        r = transcribe(audio, language="en", task=task, ctype=ctype)   # heard as another script: ask again in letters
-    out = {**r, "said": r["text"], "seconds": round(time.time() - t0, 1)}
+    out = {**r, "said": r["text"]}
     if pack and r["text"] and task != "translate":
+        rows = rows or pack.rows()
+        share = lambda m: sum(1 for x in m if x["word"]) / len(m) if m else 0.0
         m = match(pack, r["text"], rows, english=bool(expected))
-        found = [x for x in m if x["word"]]
-        share = len(found) / len(m) if m else 0.0
-        out.update(matches=m, in_language=round(share, 2))
-        if share >= 0.5 and (english or r["language"] != "en" or (r.get("probability") or 1) < 0.8 or share >= 0.75):
+        if not english and share(m) < 0.5 and (r["language"] != "en" or not LATIN.search(r["text"])
+                                               or (r.get("probability") or 1) < 0.6):
+            # not clearly English: perhaps the language itself, which Whisper took for German or wrote in another
+            # script. Heard again as English letters, the nearest it has to the language's sounds.
+            again = transcribe(audio, language="en", task=task, ctype=ctype)
+            m2 = match(pack, again["text"], rows, english=True)
+            if share(m2) > share(m):
+                m, out["text"] = m2, again["text"]
+        out.update(matches=m, in_language=round(share(m), 2))
+        if share(m) >= 0.5:
             out["said"] = " ".join(x["word"] or x["heard"] for x in m)
             out["heard_as"] = pack.meta.get("language", pack.name)
         if expected:
-            out["score"] = score(r["text"], expected)
+            out["score"] = score(out["text"], expected)
+    out["seconds"] = round(time.time() - t0, 1)
     return out

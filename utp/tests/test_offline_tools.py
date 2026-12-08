@@ -245,11 +245,13 @@ def main():
     check(heard["text"] == "Wan mocha eh kas." and heard["language"] == "en" and b'filename="speech.wav"' in sent
           and b'name="response_format"' in sent and said["said"] == "wan makha ekas" and said["score"]["verdict"] == "right"
           and [m["gloss"] for m in said["matches"]] == ["child", "drink", "water"]
-          and not any(m["word"] for m in english) and H.score("one marker", "wan makha ekas")["verdict"] == "again",
+          and not any(m["word"] for m in english) and H.score("one marker", "wan makha ekas")["verdict"] == "again"
+          and H.score("wan sisar ekas", "wan makha ekas")["verdict"] == "close",
           f"listen: a recording goes to the transcription server; 'Wan mocha eh kas' is heard as wan makha ekas and "
-          f"scored right, plain English stays English, a poor try is 'again' {said['said']!r} {said['score']['score']}")
+          f"scored right, plain English stays English, a poor try is 'again', one wrong word is only 'close' {said['said']!r} {said['score']['score']}")
     del os.environ["UTP_WHISPER_URL"]
-    real_installed = H.installed
+    real_installed, real_decode = H.installed, H._decode
+    H._decode = lambda audio: [0.0]                  # the checks before a model loads, not the sound itself
     from utp.core import guard as G
     real_mem = G.memory
     try:
@@ -266,7 +268,7 @@ def main():
         except H.HearingError as e:
             no_room = str(e)
     finally:
-        H.installed, G.memory = real_installed, real_mem
+        H.installed, G.memory, H._decode = real_installed, real_mem, real_decode
     check("setup whisper" in not_here and no_room.startswith("Only 0.5 GB"),
           "listen: with no faster-whisper here it says how to set it up; with too little memory the model is not loaded")
 
