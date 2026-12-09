@@ -7,11 +7,13 @@ every run (fixed seed), so models can be compared with each other and with the c
 
   python -m utp.eval.bench prompts out.json               every prompt, for a control run (answer them blind)
   python -m utp.eval.bench score answers.json NAME         score answers written by hand ({"id": "answer"})
-  python -m utp.eval.bench run CONNECTION [MODEL] [FAMILIES] [--think|--no-think]
+  python -m utp.eval.bench run CONNECTION [MODEL] [FAMILIES] [--think|--no-think|--think=low]
                                        ask a Settings connection (its id), optionally another model on the same
                                        server, some families only (a partial run is not saved), thinking on or off
   python -m utp.eval.bench embed CONNECTION EMBED_MODEL   reverse dictionary: does the meaning find the word?
   python -m utp.eval.bench baseline                       the same reverse dictionary by word overlap (no model)
+  python -m utp.eval.bench rescore                        add the forgiving score (Vulcan spellings mapped back
+                                                          to keys) to every saved result
   python -m utp.eval.bench report                         utp/eval/RESULTS.md from every result
 
 Task families (each scored 0 to 100):
@@ -370,11 +372,88 @@ def score_item(item, text, ctx):
     return 0.0, "unknown family"
 
 
+def _form_map(rows, only=None):
+    """Vulcan spelling -> key, for spellings that belong to one key only (among `only`, if given)."""
+    seen = {}
+    for r in rows:
+        if r["vulcan"] and (only is None or r["key"] in only):
+            seen.setdefault(_norm(r["vulcan"]), set()).add(r["key"])
+    return {f: next(iter(k)) for f, k in seen.items() if len(k) == 1}
+
+
+def _to_keys(parts, keys, forms):
+    """Rewrite parts written with spellings or bare keys ("t'hy'la+ve") into {key} pieces. Keys may hold hyphens,
+    so the longest run of pieces that names a key or a spelling wins."""
+    bits = re.split(r"([+-])", re.sub(r"[{}\s]", "", parts))
+    out, i = [], 0
+    while i < len(bits):
+        if bits[i] in ("+", "-", ""):
+            out.append(bits[i]); i += 1; continue
+        for j in range(len(bits) - 1, i - 1, -2):
+            span = "".join(bits[i:j + 1])
+            if "+" in bits[i:j + 1]:
+                continue
+            k = span if span in keys else forms.get(_norm(span))
+            if k:
+                out.append("{" + k + "}"); i = j + 1; break
+        else:
+            out.append("{" + bits[i] + "}"); i += 1
+    return "".join(out)
+
+
+def forgive(item, text, ctx):
+    """The same answer with Vulcan spellings mapped back to their keys: a model that writes {kaun} for {new} knows the
+    word but slipped on the format. Only build, reuse and batch answers change."""
+    if item["family"] == "reuse":
+        a = _answer(text).lower().replace("{", "").replace("}", "").split()
+        if len(a) >= 2 and a[0] == "reuse" and a[-1] not in ctx["keys"] and ctx["forms"].get(_norm(a[-1])):
+            return "ANSWER: reuse " + ctx["forms"][_norm(a[-1])]
+        return text
+    if item["family"] == "build":
+        allowed = set(item["offer"]) | ctx["ends"]
+        a = _answer(text).replace(" ", "")
+        if not re.search(r"\{[^}]+\}", a):
+            return text
+        return "ANSWER: " + _to_keys(a, allowed, _form_map(ctx["lex"], allowed))
+    if item["family"] == "batch":
+        ans = _json(text)
+        if not isinstance(ans, dict):
+            return text
+        for e in ans.get("entries", []):
+            if isinstance(e, dict) and isinstance(e.get("parts"), str) and e["parts"].strip():
+                e["parts"] = _to_keys(e["parts"], ctx["keys"], ctx["forms"])
+        return json.dumps(ans, ensure_ascii=False)
+    return text
+
+
+def rescore():
+    """Add the forgiving score (spellings mapped back to keys) to every saved model result."""
+    ctx, its = context(), {it["id"]: it for it in items()}
+    done = []
+    for path in sorted(OUT.glob("*.json")):
+        res = json.loads(path.read_text(encoding="utf-8"))
+        if res.get("kind") == "embedding" or not res.get("items"):
+            continue
+        fams = {}
+        for s in res["items"]:
+            it = its.get(s["id"])
+            sc = s["score"]
+            if it and it["family"] in ("build", "reuse", "batch"):
+                sc = max(sc, score_item(it, forgive(it, s.get("answer", ""), ctx), ctx)[0])
+            fams.setdefault(s["family"], []).append(sc)
+        table = {f: round(sum(v) / len(v), 1) for f, v in fams.items()}
+        res["forgiving"] = {"overall": round(sum(table.values()) / len(table), 1), "families": table}
+        path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        done.append((res["name"], res["overall"], res["forgiving"]["overall"]))
+    return done
+
+
 def context():
     from utp.core.pack import Pack
     pack = Pack("vulcan")
     rows = lexicon()
-    return {"pack": pack, "rows": pack.rows(), "ends": endings(rows)}
+    return {"pack": pack, "rows": pack.rows(), "ends": endings(rows), "lex": rows,
+            "keys": {r["key"] for r in rows}, "forms": _form_map(rows)}
 
 
 def summarize(name, scored, meta=None):
@@ -408,19 +487,24 @@ def score_answers(answers, name, meta=None):
 
 # ---------- running a model ----------
 BUDGET = {"short": 4096, "long": 16384}        # tokens per answer, thinking included
+THINK_BUDGET = {"short": 8192, "long": 16384}  # working through the sound laws takes a thinking model 3,000+ tokens
 CONTEXT = 24576                                # the batch prompts are about 10,000 tokens
 
 
 def _ollama(model, msgs, budget, think):
-    """Ollama's own chat endpoint: it caps thinking with the answer (num_predict) and takes a context size."""
+    """Ollama's own chat endpoint: it caps thinking with the answer (num_predict) and takes a context size.
+    Without thinking the answer is greedy (temperature 0). With thinking, greedy decoding loops (gemma4 re-checked
+    the same letters until it ran out of tokens on every item), and the model makers advise against it, so the
+    model's own sampling settings are kept, with a fixed seed."""
     import urllib.request
-    body = {"model": model.model, "messages": msgs, "stream": False,
-            "options": {"temperature": 0, "num_predict": budget, "num_ctx": CONTEXT}}
+    opts = {"num_predict": budget, "num_ctx": CONTEXT}
+    opts.update({"seed": SEED} if think else {"temperature": 0})
+    body = {"model": model.model, "messages": msgs, "stream": False, "options": opts}
     if think is not None:
         body["think"] = think
     base = re.sub(r"/v1/?$", "", model.url)
     req = urllib.request.Request(base + "/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=900) as r:
+    with urllib.request.urlopen(req, timeout=3600) as r:
         d = json.loads(r.read())
     m = d.get("message", {})
     return m.get("content", "") or "", {"tokens": d.get("eval_count", 0), "thinking_chars": len(m.get("thinking") or ""),
@@ -430,10 +514,12 @@ def _ollama(model, msgs, budget, think):
 
 def run(connection, model_name=None, only=None, think=None, log=print):
     """Ask every item of a connection's model (or another model on the same server) and score the answers.
-    think: None leaves the model's default, False asks Ollama to skip the thinking step, True asks for it."""
+    think: None leaves the model's default, False asks Ollama to skip the thinking step, True asks for it,
+    and "low", "medium" or "high" sets a reasoning level (gpt-oss cannot switch thinking off; "low" is its least)."""
     from utp.core.models import Model
     model = Model(connection=connection, model=model_name, role="build")
-    name = model.model + {None: "", True: " (thinking)", False: " (no thinking)"}[think]
+    labels = {None: "", True: " (thinking)", False: " (no thinking)"}
+    name = model.model + (labels[think] if think in labels else f" ({think} reasoning)")
     ctx = context()
     scored = []
     for item in items():
@@ -445,7 +531,7 @@ def run(connection, model_name=None, only=None, think=None, log=print):
         t0, info = time.time(), {}
         try:
             if model.provider == "ollama":
-                text, info = _ollama(model, msgs, BUDGET["long" if long else "short"], think)
+                text, info = _ollama(model, msgs, (THINK_BUDGET if think else BUDGET)["long" if long else "short"], think)
             else:
                 text = model.chat(msgs, temperature=0.0, max_tokens=BUDGET["long" if long else "short"])
         except Exception as e:                                  # a model that fails an item scores 0 on it
@@ -455,7 +541,8 @@ def run(connection, model_name=None, only=None, think=None, log=print):
         if info.get("hit_budget") and not text.strip():
             note = "ran out of tokens while thinking"
         scored.append({"id": item["id"], "family": item["family"], "score": round(s, 1), "note": note,
-                       "seconds": round(secs, 1), **info, "answer": text[:4000]})
+                       "seconds": round(secs, 1), **info,
+                       "answer": text if item["family"] in ("batch", "sentences") else text[:4000]})
         log(f"{item['id']:14} {s:5.1f}  {secs:5.1f}s  {info.get('tokens', '')} tok  {note[:70]}")
     result = summarize(name, scored, {"connection": connection, "provider": model.provider, "url": model.url,
                                       "think": think, "dictionary": len(lexicon())})
@@ -543,15 +630,23 @@ def baseline():
 # ---------- report ----------
 def report():
     res = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(OUT.glob("*.json"))]
-    llms = sorted([r for r in res if r.get("kind") != "embedding"], key=lambda r: -r["overall"])
+    def fair(r):
+        return r.get("forgiving", {}).get("overall", r["overall"])
+    llms = sorted([r for r in res if r.get("kind") != "embedding"], key=lambda r: -fair(r))
     embs = sorted([r for r in res if r.get("kind") == "embedding"], key=lambda r: -r["mrr"])
     lines = ["# Conlang bench results", "", "Written by `python -m utp.eval.bench report`. Method and the model shortlist: "
              "`docs/MODEL_EVAL.md`.", "", "## Language models", "",
-             "| Model | Overall | " + " | ".join(FAMILIES) + " | Time |", "|---|---|" + "---|" * len(FAMILIES) + "---|"]
+             "**Overall** forgives one slip: a Vulcan spelling written where the prompt asks for a dictionary key "
+             "(`{kaun}` for `{new}`), which `rescore` maps back. **Strict** is the score as answered. Family scores "
+             "are the forgiving ones.", "",
+             "| Model | Overall | Strict | " + " | ".join(FAMILIES) + " | Time |",
+             "|---|---|---|" + "---|" * len(FAMILIES) + "---|"]
     for r in llms:
         f = r["families"]
+        g = r.get("forgiving", {}).get("families", {})
         secs = sum(v.get("seconds", 0) for v in f.values())
-        lines.append(f"| {r['name']} | **{r['overall']}** | " + " | ".join(str(f.get(x, {}).get("score", "-")) for x in FAMILIES)
+        lines.append(f"| {r['name']} | **{fair(r)}** | {r['overall']} | "
+                     + " | ".join(str(g.get(x, f.get(x, {}).get("score", "-"))) for x in FAMILIES)
                      + f" | {'%d min' % round(secs / 60) if secs else '-'} |")
     lines += ["", "## Embedding models: the reverse dictionary", "",
               "A concept's definition (from the shared concept list) must find its Vulcan word among every gloss.", "",
@@ -578,7 +673,7 @@ def main(argv):
         res = score_answers(answers, argv[2], {"provider": "by hand"})
         print(save(res), res["overall"], {f: v["score"] for f, v in res["families"].items()})
     elif cmd == "run":
-        think = {"--think": True, "--no-think": False}
+        think = {"--think": True, "--no-think": False, "--think=low": "low", "--think=medium": "medium", "--think=high": "high"}
         flags = [x for x in argv if x in think]
         args = [x for x in argv[1:] if x not in think]
         run(args[0], args[1] if len(args) > 1 and args[1] != "-" else None, args[2].split(",") if len(args) > 2 else None,
@@ -587,6 +682,9 @@ def main(argv):
         embed(argv[1], argv[2])
     elif cmd == "baseline":
         print(baseline())
+    elif cmd == "rescore":
+        for name, strict, kind in rescore():
+            print(f"{name:45} {strict:5}  forgiving {kind}")
     elif cmd == "report":
         print(report())
     else:

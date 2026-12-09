@@ -634,5 +634,18 @@
    "answer": "{\"sentences\": [{\"en\": \"I buy food.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"1sg\"}, \"object\": {\"head\": \"food\", \"definite\": false}, \"verb\": \"buy\"}}, {\"en\": \"We are buying water.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"1pl\"}, \"object\": {\"head\": \"water\", \"definite\": false}, \"verb\": \"buy\", \"aspect\": \"ongoing\"}}, {\"en\": \"Did you buy the water pot?\", \"frame\": {\"type\": \"yes-no\", \"subject\": {\"pron\": \"2sg\"}, \"object\": {\"head\": \"water-pot\"}, \"verb\": \"buy\", \"tense\": \"past\"}}, {\"en\": \"What did you buy?\", \"frame\": {\"type\": \"wh\", \"subject\": {\"pron\": \"2sg\"}, \"wh\": {\"word\": \"what\", \"role\": \"object\"}, \"verb\": \"buy\", \"tense\": \"past\"}}, {\"en\": \"I will buy food.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"1sg\"}, \"object\": {\"head\": \"food\", \"definite\": false}, \"verb\": \"buy\", \"tense\": \"future\"}}]}"
   }
  ],
- "provider": "by hand"
+ "provider": "by hand",
+ "forgiving": {
+  "overall": 91.1,
+  "families": {
+   "sound": 100.0,
+   "shape": 100.0,
+   "build": 96.2,
+   "reuse": 83.3,
+   "translate": 96.2,
+   "read": 98.0,
+   "batch": 75.0,
+   "sentences": 80.0
+  }
+ }
 }
