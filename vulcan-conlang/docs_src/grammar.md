@@ -103,4 +103,4 @@ In Standard Vulcan, another person's emotion cannot be stated bare. *{ish-ve} {a
 
 ## 11. Romulan in brief
 
-Romulan inherits this grammar and reshapes it. Mode endings mark rank on every predicate: *-'nra* is said up to a superior, *-ha* down to an inferior. The copula *aihr-* "this is" appears, and nouns take *-ha* singular and *-nsu* plural. There are no evidentials; instead *hwil* marks "not to be repeated" and *khnai* "it is whispered." See `docs/dictionary-romulan.md` and the bible's Romulan tab.
+Romulan inherits this grammar and reshapes it. Mode endings mark rank on every predicate: *-'nra* is said up to a superior, *-ha* down to an inferior. The copula *aihr-* "this is" appears, and nouns keep the inherited plural *-nsu* and add a singular *-ha*. There are no evidentials; instead *hwil* marks "not to be repeated" and *khnai* "it is whispered." See `docs/dictionary-romulan.md` and the bible's Romulan tab.

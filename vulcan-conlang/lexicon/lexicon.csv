@@ -324,7 +324,7 @@ V0328,them-bi,mpi,bi,bi,mni,bi,"-bi (it, them: object attached to a verb)",suffi
 V0329,participle-ik,ik,ik,ik,ik,ik,"-ik (participle: -ed, having been)",suffix,grammar,aligned,Tribal,everyday,,,,,"The Romulan Way (seheik ""declared"")",aligned,,"Romulan -ann (Rihann-su ""the Declared""); frees ik from the batch 1 word for yes"
 V0330,declare,seha,seha,seha,riha,seha,declare,verb,speech,aligned,Tribal,everyday,,,,,The Romulan Way (seheik),aligned,,"Root of seheik ""declared"""
 V0331,yes,il,il,il,il,il,yes,interjection,function,core,Tribal,everyday,,,,,,generated,,Regenerated in batch 3: its batch 1 form ik is the canon participle suffix -ik
-V0332,plural,kʼoo,k'oo,k'oo,khoo,kʔuː,plural (noun suffix),suffix,grammar,core,Tribal,everyday,,,,,,generated,,
+V0332,plural,nsu,nsu,nsu,nsu,nsu,plural (noun suffix),suffix,grammar,anchor,Tribal,everyday,,,,nsu,"Diane Duane, Rihannsu novels (Rihannsu, Havrannsu); canon Vuhlkansu",reconstructed,,"Reconstructed back from Romulan -nsu, which both branches inherit; chosen 8 Dec 2026 over the generated -k'oo"
 V0333,ev-seen,ho,ho,ho,ho,ho,observed (evidential: I saw this directly),particle,grammar,core,Classical,everyday,,,,,,generated,,
 V0334,ev-inferred,aukh,aukh,aukh,aukh,aux,inferred (evidential: I conclude this by logic),particle,grammar,core,Unified,everyday,,,,,,generated,,
 V0335,ev-reported,kʼen,k'en,k'en,khen,kʔen,reported (evidential: I was told this),particle,grammar,core,Classical,everyday,,,,,,generated,,
@@ -1637,7 +1637,6 @@ V1644,r-up-q,R:up-q,,,'nrae,,upward question (asked of a superior),suffix,gramma
 V1645,r-even,R:even,,,hwe,,level mode (between equals of one House or one crew),suffix,grammar,design,Romulan,everyday,,,,hwe,design (fresh),designed,,Rare outside family and sworn crews
 V1646,r-activate,R:activate,,,hna'h,,activation imperative (Fire! Go! Now!),suffix,grammar,design,Romulan,everyday,,,,hna'h,"Diane Duane, Rihannsu novels",designed,,
 V1647,r-sing,R:sing,,,ha,,singular (noun ending),suffix,grammar,design,Romulan,everyday,,,,ha,"Diane Duane, Rihannsu novels",designed,,
-V1648,r-plur,R:plur,,,nsu,,plural (noun ending),suffix,grammar,design,Romulan,everyday,,,,nsu,"Diane Duane, Rihannsu novels",designed,,Replaces inherited -k'oo
 V1649,r-house-m,R:house-m,,,tr',,son of the House (male house prefix),prefix,kin,design,Romulan,everyday,,,,tr',"Diane Duane, Rihannsu novels",designed,,t' (inherited) marks the daughter
 V1650,r-house-f,R:house-f,,,t',,daughter of the House (female house prefix),prefix,kin,design,Romulan,everyday,,,,t',"Diane Duane, Rihannsu novels",designed,,Inherited Vulcan t' 'of'
 V1651,r-line,R:line,,,i-,,of the line of (lineage prefix in a full name),prefix,kin,design,Romulan,everyday,,,,i-,"Diane Duane, Rihannsu novels",designed,,

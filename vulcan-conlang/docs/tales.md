@@ -57,13 +57,13 @@ Sung to children at night. Canon (VOY "Innocence") gives the title, the subject 
 
 | | Vulcan | English |
 |---|---|---|
-| Verse 1 | *Ok'ut-pon Falor tok tenur-k'oo lenzhaluk t'Raal shal-un k'en.* | Long ago, it is told, Falor lived on the clouded shores of Raal. |
-| Verse 2 | *Falor tenur-k'oo lenzhaluk-wizh vilo-un.* *Khakik silukh, kihzhoo silukh.* *Falor sil-pil.* | Falor left the clouded shores. The path was long, the night was long. Falor walks on. |
-| Verse 3 | *Falor far-shefi-k'oo uhf-unak-wizh p'i-lish-un.* *Mazhiv sinish, ekas-var'e vral.* *Falor sil-pil.* | Falor crossed the barren Fire Plains. The sand was hot, the water-skin empty. Falor walks on. |
+| Verse 1 | *Ok'ut-pon Falor tok tenur-nsu lenzhaluk t'Raal shal-un k'en.* | Long ago, it is told, Falor lived on the clouded shores of Raal. |
+| Verse 2 | *Falor tenur-nsu lenzhaluk-wizh vilo-un.* *Khakik silukh, kihzhoo silukh.* *Falor sil-pil.* | Falor left the clouded shores. The path was long, the night was long. Falor walks on. |
+| Verse 3 | *Falor far-shefi-nsu uhf-unak-wizh p'i-lish-un.* *Mazhiv sinish, ekas-var'e vral.* *Falor sil-pil.* | Falor crossed the barren Fire Plains. The sand was hot, the water-skin empty. Falor walks on. |
 | Verse 4 | *Falor futhot-veh T'Para-wizh nizhikh-un.* *T'Para Falorfi sotteik sok-wizh vrek-un.* *Falor sil-pil.* | Falor met the sage T'Para. T'Para gave Falor her knowledge. Falor walks on. |
-| Verse 5 | *Falor kut-veh-k'oo t'Kirfi sarlah-un.* *Kut-veh-k'oo sotteik-wizh sar-un; suhk stariben-un.* *Falor sil-pil.* | Falor came to the silent monks of Kir. The monks kept their knowledge; they did not speak. Falor walks on. |
+| Verse 5 | *Falor kut-veh-nsu t'Kirfi sarlah-un.* *Kut-veh-nsu sotteik-wizh sar-un; suhk stariben-un.* *Falor sil-pil.* | Falor came to the silent monks of Kir. The monks kept their knowledge; they did not speak. Falor walks on. |
 | Night verse | *Kihzhoo sarlah-un.* *Pash, wan-kam.* *Falor va dungi sil.* | Night has come. Rest, little one. Falor will walk tomorrow. |
-| Verse 348 | *Falor tenur-k'oo lenzhalukfi kir-sarlah-un.* *Tenur-k'oo keit'k'ul; Falor suhk keit'k'ul.* *Falor wan-k'oofi sotteik sok-wizh vrek-un.* *Tafuth nawak.* | Falor returned to the clouded shores. The shores were the same; Falor was not. Falor gave his knowledge to the children. The journey ends. |
+| Verse 348 | *Falor tenur-nsu lenzhalukfi kir-sarlah-un.* *Tenur-nsu keit'k'ul; Falor suhk keit'k'ul.* *Falor wan-nsufi sotteik sok-wizh vrek-un.* *Tafuth nawak.* | Falor returned to the clouded shores. The shores were the same; Falor was not. Falor gave his knowledge to the children. The journey ends. |
 | Teller | *Took'wul nawak.* *Wakli tu liyan?* | The tale ends. What do you conclude? |
 | Child | *Sotteik tooveethik, sotteik yeevik t'ei li taluhk, aukh.* | Knowledge shared is more precious than knowledge gained. I conclude. |
 

@@ -134,7 +134,7 @@ A course in Federation Standard Vulcan for writers and learners. Each lesson giv
 
 **Practice.** (1) Who is he? (2) Do you want water? (3) He came. (I was told.) (4) How many ships?
 
-**Answers.** (1) *Thuh ish-veh?* (2) *Kuth tu ekas dawru?* (3) *Ish-veh sarlah-un k'en.* (4) *Ar-ok' shelek-k'oo?*
+**Answers.** (1) *Thuh ish-veh?* (2) *Kuth tu ekas dawru?* (3) *Ish-veh sarlah-un k'en.* (4) *Ar-ok' shelek-nsu?*
 
 ---
 
@@ -159,11 +159,11 @@ A course in Federation Standard Vulcan for writers and learners. Each lesson giv
 **Examples**
 
 - *Vran pelnuhl t'ei li sinish.* "The sun is hotter than the sister world."
-- *Shelek-k'oo yik-vak.* "Twenty ships." · *nit ahet*, "fastest."
+- *Shelek-nsu yik-vak.* "Twenty ships." · *nit ahet*, "fastest."
 
 **Practice.** (1) This is colder than that. (2) Eleven ships. (3) The slowest. (4) Thirty days.
 
-**Answers.** (1) *Nash ish t'ei li feiri.* (2) *Shelek-k'oo vak-vauk.* (3) *Nit yeikuf.* (4) *Tanakh-k'oo veet-vak.*
+**Answers.** (1) *Nash ish t'ei li feiri.* (2) *Shelek-nsu vak-vauk.* (3) *Nit yeikuf.* (4) *Tanakh-nsu veet-vak.*
 
 ---
 

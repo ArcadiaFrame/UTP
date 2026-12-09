@@ -27,7 +27,7 @@ p24,Questions,{where} {tu} {go}-{ongoing}?,Fa tu lish-pil?,Where are you going?,
 p25,Questions,{gishun}?,Gishun?,Why?,,v
 p26,Questions,{when} {dungi} {tu} {come}?,Tun dungi tu sarla?,When will you come?,,v
 p27,Questions,{who} {ish-ve}?,Thuh ish-ve?,Who is he?,,v
-p28,Questions,{how-many} {hour}-{plural}?,Ar-ok' varen-k'oo?,How many hours?,,v
+p28,Questions,{how-many} {hour}-{plural}?,Ar-ok' varen-nsu?,How many hours?,,v
 p29,Questions,{how} {work} {your}?,Ar hukhnu sau?,How goes your work?,"The Vulcan ""how are you"": ask after work or health, never feelings",v
 p30,Questions,{work} {my} {well}.,Hukhnu keru ta.,My work goes well.,,v
 p31,Requests,{kup} {tu} {nash-ve}-{object-wizh} {help}?,Kup tu nash-ve-wizh neru?,Can you help me?,The auxiliary moves to the front,v
@@ -64,10 +64,10 @@ p62,Scene: a meal,{yes}. {teacher} {lesson} {new}-{object-wizh} {teach}-{past-un
 p63,Scene: a meal,{what} {lesson}?,Wakli airek?,(Father) What lesson?,,v
 p64,Scene: a meal,{astronomy}. {sun} {big} {nome} {than} {more} {hot}.,Mik t'mune. Vran t'omyan nome t'ei li sinish.,(Son) Astronomy. The great sun is hotter than all.,Comparison with t'ei li,v
 p65,Scene: a meal,{fascinating}.,Tuskash.,(Father) Fascinating.,,v
-p66,Scene: a briefing,{what} {sensor}-{plural} {see}-{past-un}?,Wakli nalsowash-k'oo kosha-un?,(Captain) What did the sensors see?,On the bridge. Question word first,v
+p66,Scene: a briefing,{what} {sensor}-{plural} {see}-{past-un}?,Wakli nalsowash-nsu kosha-un?,(Captain) What did the sensors see?,On the bridge. Question word first,v
 p67,Scene: a briefing,{ship} {new} {here}{toward} {come}-{ongoing} {ev-seen}.,Shelek kaun tanfi sarla-pil ho.,(Science officer) A new ship is coming here. Observed.,ho: seen on her own instruments,v
 p68,Scene: a briefing,{question} {dangerous}?,Kuth boruk?,(Captain) Is it dangerous?,,v
-p69,Scene: a briefing,{perhaps}. {weapon}-{plural} {have} {ev-inferred}.,Vuhn. Uhvuht-k'oo paka aukh.,"(Science officer) Perhaps. It has weapons, I conclude.",aukh: inferred from the readings,v
+p69,Scene: a briefing,{perhaps}. {weapon}-{plural} {have} {ev-inferred}.,Vuhn. Uhvuht-nsu paka aukh.,"(Science officer) Perhaps. It has weapons, I conclude.",aukh: inferred from the readings,v
 p70,Scene: a briefing,{shield}-{object-wizh} {activate}.,Haushmik-wizh tekak-kar.,(Captain) Activate the shields.,,v
 p71,Scene: a briefing,{understood}. {when} {dungi} {arrive}?,Ush. Tun dungi t'afeik?,(Helm) Understood. When will it arrive?,,v
 p72,Scene: a briefing,{soon}.,Tash.,(Science officer) Soon.,,v

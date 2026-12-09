@@ -138,7 +138,7 @@ The martial schools kept the Houses' order after Surak, with the master at the h
 | *Kekru-vrakhuth-wizh nusafi suhk vrek.* | Do not give a heart-whisper to the wind. | Told to the wrong ear, it becomes rumor |
 | *Poth yik, koon vauk.* | Two hands, one bond. | Said at a bonding |
 | *Suk torrir, koon weellir.* | Far from home, near in the bond. | A farewell between bondmates |
-| *Tok kut-tooveethuth, pifo-k'oo-wizh suhk plur.* | In shared silence, no words are needed. | |
+| *Tok kut-tooveethuth, pifo-nsu-wizh suhk plur.* | In shared silence, no words are needed. | |
 | *Kekru leikik, kekru vauk-veh.* | A guarded heart is a lonely heart. | Said to one who will not lower their shields |
 
 The Phrasebook has nine scenes that use these words. From Batch 21: a heart-whisper, lost in the deep desert, the training hall, and a guest arrives. From Batch 22: a homecoming, in the night, mending a quarrel, the private name, and before a parting. The course's Conversation level teaches all nine.

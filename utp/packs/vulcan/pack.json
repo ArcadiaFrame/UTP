@@ -144,12 +144,12 @@
       }
     },
     "romulan": {
-      "about": "Romulan inherits the Vulcan grammar; it has no evidentials, marks rank on the predicate, and pluralizes with -nsu (grammar.md section 11).",
+      "about": "Romulan inherits the Vulcan grammar; it has no evidentials, marks rank on the predicate, and keeps the inherited plural -nsu (grammar.md section 11).",
       "inherits": "vulcan",
       "markers": {
         "evidence": {},
         "plural": {
-          "key": "r-plur",
+          "key": "plural",
           "attach": "suffix"
         }
       },

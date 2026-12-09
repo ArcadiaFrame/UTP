@@ -587,3 +587,11 @@ is built from older words; no new root; no earlier form or id changed; 0 errors,
   for "set, of the sun", exist for "there is", toward, remain, thing, sticky); and a new skip list, `NOT_VULCAN`, for six
   customs with no Vulcan counterpart (boomerang, outrigger, fish poison, circumcision, men's house, prostitute),
   each with its reason.
+
+## The plural (8 Dec 2026)
+
+**Replaced:** the plural ending *-k'oo*, a generated form, is now *-nsu*: *shelek-nsu* "ships", *varen-nsu* "hours".
+Romulan *-nsu* is attested (Duane: *Rihannsu*, *Havrannsu*), and canon *Vuhlkansu* ends the same way, so the
+ending is reconstructed back into Tribal Vulcan and both branches inherit it. The Romulan-only entry *r-plur*, which
+said Romulan had replaced an inherited *-k'oo*, is retired (5,224 entries). Every page that writes the plural through
+the dictionary changed with it; three phrasebook lines and their tests were updated by hand.

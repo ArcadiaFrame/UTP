@@ -44,7 +44,7 @@ What is canon: the Teachings of Surak, *kaiidth* "what is, is," Tuvok's meditati
 | *Otal tafil suhk-wul klek'.* | A full cup receives nothing. | Empty your assumptions to learn. |
 | *Takak-wizh gor: takak nusa puh.* | Name the storm: the storm is only wind. | Naming a feeling masters it. |
 | *Otal yathik ekas kire.* | A broken cup still holds water. | The imperfect still serves. |
-| *Kut khi pifo-k'oo pokok.* | The silence between words speaks. | The pause carries meaning. |
+| *Kut khi pifo-nsu pokok.* | The silence between words speaks. | The pause carries meaning. |
 | *Nek tanakh, shak vauk.* | Each day, one grain. | Improve a little, every day. |
 | *Gor srer, nahp srer.* | Correct names, correct thought. | Precision of speech is precision of mind. |
 
@@ -78,5 +78,5 @@ Under the High Command (*fusha-harikuth*), logic hardened into orthodoxy (*srer-
 ## Using this in fiction
 
 - **A meditation scene:** the master speaks in sayings and imperatives; the student names feelings with *kon*. See the Phrasebook scene "the meditation hall."
-- **A 2150s scene:** officials end statements with *lul*; ordinary people speak little and say *tuvri-k'oo p'eren-k'oo paka*, "the walls have ears." See "a checkpoint, 2150s."
+- **A 2150s scene:** officials end statements with *lul*; ordinary people speak little and say *tuvri-nsu p'eren-nsu paka*, "the walls have ears." See "a checkpoint, 2150s."
 - **The 23rd and 24th centuries:** the surveillance words are history. A Vulcan who uses *lul* sincerely sounds like a relic of the High Command.

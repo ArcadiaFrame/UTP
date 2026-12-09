@@ -8,7 +8,7 @@ Federation Standard Vulcan, with notes on the older layers and on Romulan. Every
 
 *Shelek tanfi sarlah-un ho.* "The ship came here. (I saw it.)"
 
-- **Noun phrases are head first:** noun, then adjective, then number, then possessor. *fukhin mooli keru*, "my old house" · *ketol-khano-k'oo vak-yik*, "twelve cousins."
+- **Noun phrases are head first:** noun, then adjective, then number, then possessor. *fukhin mooli keru*, "my old house" · *ketol-khano-nsu vak-yik*, "twelve cousins."
 - **"Of" phrases** take *t'*: *mik t'mune*, "inquiry of stars" (astronomy).
 - **Prepositions** come before their noun: *tok fukhin*, "in the house" · *t'uhk shelek*, "from the ship." Direction toward is the ending *-fi*: *fukhinfi*, "to the house."
 - **Subjects and objects drop** when context makes them clear. Canon *ki'sarlah*, "it has come," has no subject.
@@ -17,7 +17,7 @@ Federation Standard Vulcan, with notes on the older layers and on Romulan. Every
 
 | Ending | Meaning | Example |
 |---|---|---|
-| *-k'oo* | plural | *shelek-k'oo*, ships |
+| *-nsu* | plural | *shelek-nsu*, ships |
 | *-wizh* | object, on the last word of the object phrase | *fukhin keru-wizh*, my house (as object) |
 | *-fi* | toward, to | *fukhinfi*, to the house |
 | *-kam* | dear, little (canon) | *Saavik-kam*, little Saavik |
@@ -103,4 +103,4 @@ In Standard Vulcan, another person's emotion cannot be stated bare. *Ish-veh sik
 
 ## 11. Romulan in brief
 
-Romulan inherits this grammar and reshapes it. Mode endings mark rank on every predicate: *-'nra* is said up to a superior, *-ha* down to an inferior. The copula *aihr-* "this is" appears, and nouns take *-ha* singular and *-nsu* plural. There are no evidentials; instead *hwil* marks "not to be repeated" and *khnai* "it is whispered." See `docs/dictionary-romulan.md` and the bible's Romulan tab.
+Romulan inherits this grammar and reshapes it. Mode endings mark rank on every predicate: *-'nra* is said up to a superior, *-ha* down to an inferior. The copula *aihr-* "this is" appears, and nouns keep the inherited plural *-nsu* and add a singular *-ha*. There are no evidentials; instead *hwil* marks "not to be repeated" and *khnai* "it is whispered." See `docs/dictionary-romulan.md` and the bible's Romulan tab.

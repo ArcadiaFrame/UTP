@@ -61,7 +61,7 @@ The hyphen is part of the spelling, not decoration. One rule decides it, and the
 | Joined how | What | Examples |
 |---|---|---|
 | **Fused** (no hyphen) | word-building endings: *-uth* act, *-hol* quality, *-uk* having, *-ik* participle, *-fu* manner, *-puhl* place, *-sowash* instrument, *-ot* collective, *-sakh* ordinal, *-t'au* causative, *-kith* some-, *-pes* every-, *-fi* toward | *haumokpuhl*, *haumokuth*, *kthiauk*, *fest'au* |
-| **Hyphen** | bound words (*veh* one, *kam* little, *tor* make, *kau* joined, *-pi*, *-tith*); grammatical endings in a sentence (*-un*, *-pil*, *-wizh*, *-k'oo*, *-mush*, *-fum*); prefixes (*uhf-*, *kir-*, *pu-*, *tok-*); compound members | *vo-veh*, *sheka-kam*, *kir-sarlah*, *sarlah-un* |
+| **Hyphen** | bound words (*veh* one, *kam* little, *tor* make, *kau* joined, *-pi*, *-tith*); grammatical endings in a sentence (*-un*, *-pil*, *-wizh*, *-nsu*, *-mush*, *-fum*); prefixes (*uhf-*, *kir-*, *pu-*, *tok-*); compound members | *vo-veh*, *sheka-kam*, *kir-sarlah*, *sarlah-un* |
 | **Joined, apostrophe kept** | the completed-action prefix *ki'* | *ki'sarlah* |
 | **Space** | separate words, and the *mik t'*X fields of study, where *t'* is the old "of" | *mik t'wul*, *mik t'kash* |
 
@@ -92,7 +92,7 @@ A reader can therefore split any word: a hyphen marks a word boundary or a gramm
 
 ## 7. Numbers in writing
 
-- In prose, write numbers as words: *shelek-k'oo yik-vak*. The system is base ten and regular: ten-one is eleven, two-ten is twenty.
+- In prose, write numbers as words: *shelek-nsu yik-vak*. The system is base ten and regular: ten-one is eleven, two-ten is twenty.
 - In technical writing, use numerals.
 - The number follows the noun it counts.
 - The full number system is completed in the number batch (multiplicatives, distributives, collectives, decimals). That batch also decides whether a second, ritual count exists beside base ten.

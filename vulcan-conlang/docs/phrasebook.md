@@ -50,7 +50,7 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Ghishun? | Why? |  |
 | Tun dungi tu sarlah? | When will you come? |  |
 | Thuh ish-veh? | Who is he? |  |
-| Ar-ok' varen-k'oo? | How many hours? |  |
+| Ar-ok' varen-nsu? | How many hours? |  |
 | Ar hukhnu sau? | How goes your work? | The Vulcan "how are you": ask after work or health, never feelings |
 | Hukhnu keru ta. | My work goes well. |  |
 
@@ -112,10 +112,10 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 
 | Vulcan | English | Note |
 |---|---|---|
-| Wakli nalsowash-k'oo kosha-un? | (Captain) What did the sensors see? | On the bridge. Question word first |
+| Wakli nalsowash-nsu kosha-un? | (Captain) What did the sensors see? | On the bridge. Question word first |
 | Shelek kaun tanfi sarlah-pil ho. | (Science officer) A new ship is coming here. Observed. | ho: seen on her own instruments |
 | Kuth boruk? | (Captain) Is it dangerous? |  |
-| Vuhn. Uhvuht-k'oo paka aukh. | (Science officer) Perhaps. It has weapons, I conclude. | aukh: inferred from the readings |
+| Vuhn. Uhvuht-nsu paka aukh. | (Science officer) Perhaps. It has weapons, I conclude. | aukh: inferred from the readings |
 | Haushmik-wizh tekak-kar. | (Captain) Activate the shields. |  |
 | Ush. Tun dungi t'afeik? | (Helm) Understood. When will it arrive? |  |
 | Tash. | (Science officer) Soon. |  |
@@ -143,9 +143,9 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Vulcan | English | Note |
 |---|---|---|
 | Cheil zheenak-khano, ev. | (Child) Respected aunt, welcome. | cheil before a kin title: address up |
-| Ketol-khano-k'oo sau tanfi sarlah-pil ho. | (Aunt) Your cousins are coming here. I see them. | Cousins are clan-siblings: ketol-khano |
-| Ar-ok' ketol-khano-k'oo? | (Child) How many cousins? |  |
-| Vak-yik. Ezh-wan-k'oo yik voo. | (Aunt) Twelve. Two of them twins, too. | Numbers are regular: ten-two = twelve. Number after the noun |
+| Ketol-khano-nsu sau tanfi sarlah-pil ho. | (Aunt) Your cousins are coming here. I see them. | Cousins are clan-siblings: ketol-khano |
+| Ar-ok' ketol-khano-nsu? | (Child) How many cousins? |  |
+| Vak-yik. Ezh-wan-nsu yik voo. | (Aunt) Twelve. Two of them twins, too. | Numbers are regular: ten-two = twelve. Number after the noun |
 | Khano-wan sau wimish. | (Child) I am your nephew. | wim + -ish, as canon Saavik wimish |
 | Tul fukhinfi t'afeik-un k'en. | (Parent) Grandmother has reached the house, I am told. | k'en: reported |
 | Thu tul-wizh kashei. | (Parent) Let us greet Grandmother. |  |
@@ -158,14 +158,14 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Vulcan | English | Note |
 |---|---|---|
 | Ev. Wakli tu dawru? | (Merchant) Welcome. What do you want? | At a market stall |
-| Kor gespar-k'oo seesh. | (Customer) Six gespar, please. | Canon gespar, a fruit |
-| Gespar-k'oo seesh: Yik-vak isik. | (Merchant) Six gespar: twenty isik. | Canon isik, a coin |
+| Kor gespar-nsu seesh. | (Customer) Six gespar, please. | Canon gespar, a fruit |
+| Gespar-nsu seesh: Yik-vak isik. | (Merchant) Six gespar: twenty isik. | Canon isik, a coin |
 | Yik-vak? Gespar kitvuhl aukh. | (Customer) Twenty? Gespar must be rare, I conclude. |  |
 | Tei. Tuhlkokh ekas-wizh srur-un. | (Merchant) Indeed. The drought took the water. |  |
 | Vak-pook? | (Customer) Eighteen? | Ten-eight |
 | Vak-ke. Pifo zharat keru. | (Merchant) Nineteen. My last word. |  |
 | El. | (Customer) Agreed. |  |
-| Gespar-k'oo-wizh srashholsowash-fi likok. | (Merchant) Put the gespar on the scale. | scale: weight + instrument |
+| Gespar-nsu-wizh srashholsowash-fi likok. | (Merchant) Put the gespar on the scale. | scale: weight + instrument |
 | Chaya. | (Customer) Thank you. |  |
 
 ## Scene: the healer
@@ -178,7 +178,7 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Kor shoonen yeikuffu. | (Healer) Please breathe slowly. |  |
 | Vinik'sowash kekru-sukil-wizh veti-pil. | (Healer) The scanner is measuring your heartbeat. |  |
 | Kuth nakan-kuhvholuk? | (Officer) Is it contagious? | contagious: 'touch-sick' |
-| Sa. Kuhvhol-skak-k'oo kingek'. Tu pash-wizh plur. | (Healer) No. The symptoms are simple. You need rest. |  |
+| Sa. Kuhvhol-skak-nsu kingek'. Tu pash-wizh plur. | (Healer) No. The symptoms are simple. You need rest. |  |
 | Vo-wul-wizh makha. Va dungi kir-suhkhuk. | (Healer) Drink the remedy. Tomorrow you will recover. | recover: kir- 'again' + healthy |
 | Kisuhk lun aukh. Kor nash-veh usul? | (Healer) The pain is strong, I conclude. May this one touch you? | She asks leave before any touch |
 | Seekak. | (Officer) You have leave. |  |
@@ -190,16 +190,16 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Vulcan | English | Note |
 |---|---|---|
 | Takak-pon tash sarlah. Thu et vilo. | (Guide) The storm season comes soon. Let us leave today. | A desert crossing with a guide |
-| Ar-ok' tanakh-k'oo? | (Traveler) How many days? |  |
-| Veet. P'uk-k'oo-wizh p'i-lish, shuhl lokafi iv-lish. | (Guide) Three. We cross the dunes, then go down into the canyon. | cross: 'across-go'; descend: 'down-go' |
+| Ar-ok' tanakh-nsu? | (Traveler) How many days? |  |
+| Veet. P'uk-nsu-wizh p'i-lish, shuhl lokafi iv-lish. | (Guide) Three. We cross the dunes, then go down into the canyon. | cross: 'across-go'; descend: 'down-go' |
 | Ekas-wizh pimenukfu t'ilo. | (Guide) Use the water carefully. |  |
 | Tok khin-tenun kik skur-pil ho. | (Traveler) Dust is rising on the horizon. I see it. | horizon: 'sky-border' |
 | Nusa-kik-e'os. Suhk boruk. | (Guide) A dust devil. Not dangerous. | dust devil: 'wind-dust-turn' |
 | Pu vran-keneruth, ekh turolfi shul t'afeik. | (Guide) Before sunset we must reach the oasis. |  |
-| Tok takak-pon maulal-sisir-k'oo af sarlah. | (Guide) In the storm season, flash floods often come. | flash flood: 'rain-river' |
+| Tok takak-pon maulal-sisir-nsu af sarlah. | (Guide) In the storm season, flash floods often come. | flash flood: 'rain-river' |
 | Ekas ho! | (Traveler) I see water! |  |
 | Seli-ekas. | (Guide) A mirage. | mirage: 'false water' |
-| Turol weellir aukh. Khuhkvei-k'oo ok'. | (Guide) The oasis is near, I conclude. Many lizards. | aukh: inferred from the signs |
+| Turol weellir aukh. Khuhkvei-nsu ok'. | (Guide) The oasis is near, I conclude. Many lizards. | aukh: inferred from the signs |
 
 ## Scene: the trial
 
@@ -225,7 +225,7 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Ghishun kolinahr? | (Student) Then why Kolinahr? |  |
 | Kolinahr tuhn-wizh suhk susel. Lu-k'akhol sharshei. | (Teacher) Kolinahr does not destroy emotion. It teaches self-mastery. |  |
 | Sik tok nash-veh kon. | (Student) There is anger in me. Noted. |  |
-| Ukhiv. Kthia-veh-k'oo nal. Kthia-veh-k'oo tutenuk. | (Teacher) Good. Logicians feel. Logicians are restrained. |  |
+| Ukhiv. Kthia-veh-nsu nal. Kthia-veh-nsu tutenuk. | (Teacher) Good. Logicians feel. Logicians are restrained. |  |
 
 ## Scene: cadet slang
 
@@ -247,7 +247,7 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Seekak. | (Adept) You have leave. |  |
 | Tekak-khakik vauksakh. Suni-peltakh-wizh nal. | (Master) The field channel first. Feel the life-heat. | Grade 1: the field alone |
 | Suni-peltakh nal-pil. | (Adept) I feel the life-heat. |  |
-| Tir kash-toonlei-k'oo-wizh toonlei-kau-tor. | (Master) Now attune the mind-waves. | The wave channel |
+| Tir kash-toonlei-nsu-wizh toonlei-kau-tor. | (Master) Now attune the mind-waves. | The wave channel |
 | Tuhn-velnouth! Neri tok nash-veh. | (Adept) Bleed-over! There is fear in me. |  |
 | Tok-tuvri-wizh stuth. | (Master) Raise the inner wall. |  |
 | Neri keru tekh. Neri sau suhk. | (Master) The fear is mine; I know it by touch. It is not yours. | tekh: known through the meld itself |
@@ -285,10 +285,10 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Otal tafil suhk-wul klek'. | A full cup receives nothing. | Empty your assumptions to learn: kaun-kash, the new mind |
 | Takak-wizh gor: Takak nusa puh. | Name the storm: the storm is only wind. | Naming a feeling masters it; the logic of kon |
 | Otal yathik ekas kire. | A broken cup still holds water. | meethyut-hanyeirhol: the imperfect still serves |
-| Kut khi pifo-k'oo pokok. | The silence between words speaks. | kut-khi: the pause carries meaning |
+| Kut khi pifo-nsu pokok. | The silence between words speaks. | kut-khi: the pause carries meaning |
 | Nek tanakh, shak vauk. | Each day, one grain. | nek-tanakh-ukhiv-toruth: improve a little, every day |
 | Gor srer, nahp srer. | Correct names, correct thought. | gor-srer-tor: the root of Vulcan precision |
-| Tuvri-k'oo p'eren-k'oo paka. | The walls have ears. | 22nd century, under the High Command; said low |
+| Tuvri-nsu p'eren-nsu paka. | The walls have ears. | 22nd century, under the High Command; said low |
 
 ## Scene: the meditation hall
 
@@ -311,7 +311,7 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 | Kuth tu luhl-veh? | (Guard) Are you a melder? | In this era luhl-veh was a slur: melders were hunted |
 | Sa. Nash-veh kasa lul. | (Traveler) No. I am loyal. (This is the approved account.) |  |
 | Ish-veh shasei-hirlekuk. Banut-veinush-wizh kese. | (Guard, aside) That one is suspicious. Open a dossier. |  |
-| Tuvri-k'oo p'eren-k'oo paka. | (Traveler, later, to a friend) The walls have ears. | The saying of the surveillance years |
+| Tuvri-nsu p'eren-nsu paka. | (Traveler, later, to a friend) The walls have ears. | The saying of the surveillance years |
 | V'shar mov-pil. | (Friend) The V'Shar is listening. | Canon V'Shar, the security directorate |
 
 ## Scene: a heart-whisper
@@ -334,7 +334,7 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 
 | Vulcan | English | Note |
 |---|---|---|
-| Ekas-var'e-k'oo yik sakat. | (Guide) Two water-skins remain. | A desert crossing gone wrong |
+| Ekas-var'e-nsu yik sakat. | (Guide) Two water-skins remain. | A desert crossing gone wrong |
 | Kuth turol weellir? | (Traveler) Is the oasis near? |  |
 | Sa. Takak sarlah-pil aukh. | (Guide) No. A sandstorm is coming, I conclude. | Read from the wind, not seen: aukh |
 | Kor ekas-wizh veti-vrek. | (Guide) Ration the water. |  |
@@ -451,7 +451,7 @@ Generated from `corpus/phrasebook.csv`; every Vulcan line is a template, so it a
 |---|---|---|
 | Poth yik, koon vauk. | Two hands, one bond. | Said at a bonding |
 | Suk torrir, koon weellir. | Far from home, near in the bond. | A farewell between bondmates |
-| Tok kut-tooveethuth, pifo-k'oo-wizh suhk plur. | In shared silence, no words are needed. | kut-tooveeth |
+| Tok kut-tooveethuth, pifo-nsu-wizh suhk plur. | In shared silence, no words are needed. | kut-tooveeth |
 | Kekru leikik, kekru vauk-veh. | A guarded heart is a lonely heart. | Said to one who will not tikakh-iv |
 
 ## Telling a tale

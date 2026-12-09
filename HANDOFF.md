@@ -6,7 +6,7 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
 
 ## State (2 Dec 2026, tag `checkpoint-2026-12-02`)
 
-- **Vulcan:** 5,225 dictionary entries after batch 30 (8 Dec), 0 errors, 68 accepted warnings. Coverage: tier 1 322 of 323,
+- **Vulcan:** 5,224 dictionary entries after batch 30 and the plural change (8 Dec), 0 errors, 68 accepted warnings. Coverage: tier 1 322 of 323,
   tier 2 1,150 of 1,219 (closed: the other 69 are Earth-only), tier 3 1,720 of 2,558 with 382 to add
   (`vulcan-conlang/analysis/coverage.md`). Roots *feira* "boat" and
   *soomus* "sound" approved by Arcadia on 2 Dec. This repository is the only current copy. The claude.ai project's
@@ -41,7 +41,7 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   letters; the UTP matches them to the dictionary by sound and scores them against the tutor's line.
   Free speech (8 Dec): the language is detected first, so Spanish stays Spanish; Vulcan is transcribed with a short
   hint of the reply's words and matched by sound (0.68 to 0.84 of words right on the test recordings, 2 to 3.5 s each).
-  To raise with Arcadia: the plural is *k'oo* in one place and *-nsu* in another.
+  Plural decided (8 Dec): *-nsu* everywhere, reconstructed back from Romulan *Rihannsu* (the generated *-k'oo* is gone).
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there. The UTP's own commands start no console window
   (`guard.NO_WINDOW`, 8 Dec).

@@ -110,7 +110,6 @@ Every Vulcan entry also has an inherited Romulan form, shown in the Vulcan–Eng
 - **na** — *interjection* — no (Romulan; canon; Diane Duane, Rihannsu novels)
 - **'nra** — *suffix* — upward mode (verb or adjective ending: said to a superior) (Romulan; upward; designed; design (from Duane mnek'nra / mnekha / ssuej-d'ifv / hna'h))
 - **'nrae** — *suffix* — upward question (asked of a superior) (Romulan; upward; designed; design (fresh: -'nra + question -e))
-- **nsu** — *suffix* — plural (noun ending) (Romulan; designed; Diane Duane, Rihannsu novels)
 
 ## O
 

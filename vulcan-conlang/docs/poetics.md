@@ -35,7 +35,7 @@ An example, *The crossing* (design):
 | Deed | *Huk tanakh ketol suhk sokzha-un; suhk makha-un.* | Seven days the clan did not eat; did not drink. | 11 |
 | Image | *Ekas-var'e vral, khakik silukh.* | The water-skin empty, the path long. | 5 + 4 |
 | Refrain | *Ketol sil-pil.* | The clan walks on. | 4 |
-| Deed | *Kak ekas sok-wizh wan-k'oofi vrek-un.* | The elder gave her water to the children. | 10 |
+| Deed | *Kak ekas sok-wizh wan-nsufi vrek-un.* | The elder gave her water to the children. | 10 |
 | Image | *Kihzhoo feiri, mune ok' kutuk.* | The night cold, the stars many and silent. | 4 + 5 |
 | Refrain | *Ketol sil-pil.* | The clan walks on. | 4 |
 | Deed | *Tanakh pook ketol nisreis-wizh kazh-un.* | On the eighth day the clan found a well. | 10 |
@@ -65,7 +65,7 @@ Unified in origin, Standard in use: the formal speech of the Council and the Vul
 | Move | Word | Vulcan | English |
 |---|---|---|---|
 | Opening | *keseuth* | *He'i, koti-kuth vauk nash-veh lor.* | Council, I bring one question. |
-| Facts | *kikhoo* | *Nisreis-k'oo veet vral, ho.* | Three wells are empty: I have seen them. |
+| Facts | *kikhoo* | *Nisreis-nsu veet vral, ho.* | Three wells are empty: I have seen them. |
 | Proof | *sekil* | *Maulal suhk sarlah-un; ekas osh dungi, aukh.* | The rain has not come; there will be less water, I infer. |
 | Refutation | *fivunuth-yathuth* | *Ekas khrush, k'en.* *Sekil suhk.* | There is enough water, it is said. There is no proof. |
 | Conclusion | *liyan* | *Ekas tooveeth, hukhnuuth tooveeth, khakik silukh tooveeth, aukh.* | Share the water, share the work, share the long road: I conclude. |

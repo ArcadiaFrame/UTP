@@ -3214,7 +3214,7 @@ Generated from `lexicon/lexicon.csv` by `tools/export.py`; do not edit by hand. 
 - plunder — **kutli-srur** *verb* (Classical)
 - plunderer — **kutli-srur-veh** *noun* (Classical)
 - plunge, leap down — **iv-shenil** *verb* (Tribal)
-- plural (noun suffix) — **k'oo** *suffix* (Tribal)
+- plural (noun suffix) — **nsu** *suffix* (Tribal)
 - pocket — **talmil-shalash** *noun* (Classical)
 - poem — **kukon** *noun* (Classical)
 - poet — **kukon-veh** *noun* (Classical)

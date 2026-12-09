@@ -2,7 +2,7 @@
 
 This is the reference for every piece that builds or bends a Vulcan word: what it does, what it attaches to, how it joins and when it entered the language. `docs/word-building.md` explains *why* a meaning is a root or a built word; this file is the rulebook for *how*. The checker enforces the joining rule (E12) and flags unusual attachments for review (W3).
 
-Status: The dictionary has 5,225 entries: 212 canon words, 1,280 roots, 3659 words built from older ones, 72 designed words and 2 loan; 99 of the entries are Romulan only.
+Status: The dictionary has 5,224 entries: 213 canon words, 1,279 roots, 3659 words built from older ones, 71 designed words and 2 loan; 98 of the entries are Romulan only.
 
 ## 1. The shape of a Vulcan word
 
@@ -61,7 +61,7 @@ Endings stack in this order: participle or causative first, then quality or act:
 
 | Ending | On | Meaning |
 |---|---|---|
-| -k'oo | nouns | plural |
+| -nsu | nouns | plural |
 | -wizh | the last word of the object phrase | definite object |
 | -bi | verbs | it, them (object attached to the verb) |
 | -un | verbs | past |

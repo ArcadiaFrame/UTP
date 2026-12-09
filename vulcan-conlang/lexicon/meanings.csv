@@ -327,7 +327,7 @@ object-wizh,-wizh (object marker),suffix,grammar,aligned,wizh,,,,,everyday,Class
 them-bi,"-bi (it, them: object attached to a verb)",suffix,grammar,aligned,mpi,,,,,everyday,Classical,"Star Trek: TMP (hif-bi ""give them"")",,mp > b
 participle-ik,"-ik (participle: -ed, having been)",suffix,grammar,aligned,ik,,,,,everyday,Tribal,"The Romulan Way (seheik ""declared"")",,"Romulan -ann (Rihann-su ""the Declared""); frees ik from the batch 1 word for yes"
 declare,declare,verb,speech,aligned,seha,,,,,everyday,Tribal,The Romulan Way (seheik),,"Root of seheik ""declared"""
-plural,plural (noun suffix),suffix,grammar,core,,,,,,everyday,Tribal,,,
+plural,plural (noun suffix),suffix,grammar,anchor,nsu,,,,nsu,everyday,Tribal,"Diane Duane, Rihannsu novels (Rihannsu, Havrannsu); canon Vuhlkansu",,"Reconstructed back from Romulan -nsu, which both branches inherit; chosen 8 Dec 2026 over the generated -k'oo"
 ev-seen,observed (evidential: I saw this directly),particle,grammar,core,,,,,,everyday,Classical,,,
 ev-inferred,inferred (evidential: I conclude this by logic),particle,grammar,core,,,,,,everyday,Unified,,,
 ev-reported,reported (evidential: I was told this),particle,grammar,core,,,,,,everyday,Classical,,,
@@ -1637,7 +1637,6 @@ r-up-q,upward question (asked of a superior),suffix,grammar,design,R:up-q,,,,'nr
 r-even,level mode (between equals of one House or one crew),suffix,grammar,design,R:even,,,,hwe,everyday,Romulan,design (fresh),,Rare outside family and sworn crews
 r-activate,activation imperative (Fire! Go! Now!),suffix,grammar,design,R:activate,,,,hna'h,everyday,Romulan,"Diane Duane, Rihannsu novels",,
 r-sing,singular (noun ending),suffix,grammar,design,R:sing,,,,ha,everyday,Romulan,"Diane Duane, Rihannsu novels",,
-r-plur,plural (noun ending),suffix,grammar,design,R:plur,,,,nsu,everyday,Romulan,"Diane Duane, Rihannsu novels",,Replaces inherited -k'oo
 r-house-m,son of the House (male house prefix),prefix,kin,design,R:house-m,,,,tr',everyday,Romulan,"Diane Duane, Rihannsu novels",,t' (inherited) marks the daughter
 r-house-f,daughter of the House (female house prefix),prefix,kin,design,R:house-f,,,,t',everyday,Romulan,"Diane Duane, Rihannsu novels",,Inherited Vulcan t' 'of'
 r-line,of the line of (lineage prefix in a full name),prefix,kin,design,R:line,,,,i-,everyday,Romulan,"Diane Duane, Rihannsu novels",,
