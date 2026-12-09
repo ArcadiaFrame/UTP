@@ -1,0 +1,12 @@
+{
+ "name": "embed: nomic-embed-text:latest",
+ "date": "2026-12-08",
+ "kind": "embedding",
+ "queries": 120,
+ "candidates": 5126,
+ "recall@1": 17.5,
+ "recall@5": 52.5,
+ "mrr": 0.342,
+ "seconds": 53.1,
+ "connection": "local"
+}

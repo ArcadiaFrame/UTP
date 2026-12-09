@@ -1,0 +1,10 @@
+{
+ "name": "baseline: word overlap (no model)",
+ "date": "2026-12-08",
+ "kind": "embedding",
+ "queries": 120,
+ "candidates": 5126,
+ "recall@1": 8.3,
+ "recall@5": 11.7,
+ "mrr": 0.098
+}

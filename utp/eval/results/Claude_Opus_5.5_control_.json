@@ -1,0 +1,638 @@
+{
+ "name": "Claude Opus 5.5 (control)",
+ "date": "2026-12-08",
+ "overall": 91.1,
+ "families": {
+  "sound": {
+   "score": 100.0,
+   "items": 16,
+   "seconds": 0
+  },
+  "shape": {
+   "score": 100.0,
+   "items": 16,
+   "seconds": 0
+  },
+  "build": {
+   "score": 96.2,
+   "items": 16,
+   "seconds": 0
+  },
+  "reuse": {
+   "score": 83.3,
+   "items": 12,
+   "seconds": 0
+  },
+  "translate": {
+   "score": 96.2,
+   "items": 10,
+   "seconds": 0
+  },
+  "read": {
+   "score": 98.0,
+   "items": 10,
+   "seconds": 0
+  },
+  "batch": {
+   "score": 75.0,
+   "items": 2,
+   "seconds": 0
+  },
+  "sentences": {
+   "score": 80.0,
+   "items": 2,
+   "seconds": 0
+  }
+ },
+ "items": [
+  {
+   "id": "sound-01",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: peisat | pasat"
+  },
+  {
+   "id": "sound-02",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: reikhuk | rakhuk"
+  },
+  {
+   "id": "sound-03",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: kohli | kohlli"
+  },
+  {
+   "id": "sound-04",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: kin'ei | kin'ei"
+  },
+  {
+   "id": "sound-05",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: sochya | rochya"
+  },
+  {
+   "id": "sound-06",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: toku | toku"
+  },
+  {
+   "id": "sound-07",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: vakik | vakiqh"
+  },
+  {
+   "id": "sound-08",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: chak | chann"
+  },
+  {
+   "id": "sound-09",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: leemni | lleemni"
+  },
+  {
+   "id": "sound-10",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: teifek | tafik"
+  },
+  {
+   "id": "sound-11",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: shal | rhall"
+  },
+  {
+   "id": "sound-12",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: wauka | wauqha"
+  },
+  {
+   "id": "sound-13",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: semvu | rimvu"
+  },
+  {
+   "id": "sound-14",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: ketor | kitoar"
+  },
+  {
+   "id": "sound-15",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: gar | har"
+  },
+  {
+   "id": "sound-16",
+   "family": "sound",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: t'ilo | thilloa"
+  },
+  {
+   "id": "shape-01",
+   "family": "shape",
+   "score": 100.0,
+   "note": "illegal",
+   "answer": "ANSWER: illegal"
+  },
+  {
+   "id": "shape-02",
+   "family": "shape",
+   "score": 100.0,
+   "note": "legal",
+   "answer": "ANSWER: legal"
+  },
+  {
+   "id": "shape-03",
+   "family": "shape",
+   "score": 100.0,
+   "note": "illegal",
+   "answer": "ANSWER: illegal"
+  },
+  {
+   "id": "shape-04",
+   "family": "shape",
+   "score": 100.0,
+   "note": "illegal",
+   "answer": "ANSWER: illegal"
+  },
+  {
+   "id": "shape-05",
+   "family": "shape",
+   "score": 100.0,
+   "note": "legal",
+   "answer": "ANSWER: legal"
+  },
+  {
+   "id": "shape-06",
+   "family": "shape",
+   "score": 100.0,
+   "note": "legal",
+   "answer": "ANSWER: legal"
+  },
+  {
+   "id": "shape-07",
+   "family": "shape",
+   "score": 100.0,
+   "note": "illegal",
+   "answer": "ANSWER: illegal"
+  },
+  {
+   "id": "shape-08",
+   "family": "shape",
+   "score": 100.0,
+   "note": "illegal",
+   "answer": "ANSWER: illegal"
+  },
+  {
+   "id": "shape-09",
+   "family": "shape",
+   "score": 100.0,
+   "note": "illegal",
+   "answer": "ANSWER: illegal"
+  },
+  {
+   "id": "shape-10",
+   "family": "shape",
+   "score": 100.0,
+   "note": "legal",
+   "answer": "ANSWER: legal"
+  },
+  {
+   "id": "shape-11",
+   "family": "shape",
+   "score": 100.0,
+   "note": "legal",
+   "answer": "ANSWER: legal"
+  },
+  {
+   "id": "shape-12",
+   "family": "shape",
+   "score": 100.0,
+   "note": "legal",
+   "answer": "ANSWER: legal"
+  },
+  {
+   "id": "shape-13",
+   "family": "shape",
+   "score": 100.0,
+   "note": "illegal",
+   "answer": "ANSWER: illegal"
+  },
+  {
+   "id": "shape-14",
+   "family": "shape",
+   "score": 100.0,
+   "note": "illegal",
+   "answer": "ANSWER: illegal"
+  },
+  {
+   "id": "shape-15",
+   "family": "shape",
+   "score": 100.0,
+   "note": "legal",
+   "answer": "ANSWER: legal"
+  },
+  {
+   "id": "shape-16",
+   "family": "shape",
+   "score": 100.0,
+   "note": "legal",
+   "answer": "ANSWER: legal"
+  },
+  {
+   "id": "build-01",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {new}-{ve}"
+  },
+  {
+   "id": "build-02",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {decide}+{action}"
+  },
+  {
+   "id": "build-03",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {die}+{action}"
+  },
+  {
+   "id": "build-04",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {water}-{pot}"
+  },
+  {
+   "id": "build-05",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {light}-{part}-{water}"
+  },
+  {
+   "id": "build-06",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {foot}-{strike}"
+  },
+  {
+   "id": "build-07",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {without}-{mind-shield}+{abstract}"
+  },
+  {
+   "id": "build-08",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {gain}+{action}"
+  },
+  {
+   "id": "build-09",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {self}-{feel}+{adjectival}"
+  },
+  {
+   "id": "build-10",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {noon}-{meal}"
+  },
+  {
+   "id": "build-11",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {beast}-{inquiry}"
+  },
+  {
+   "id": "build-12",
+   "family": "build",
+   "score": 60.0,
+   "note": "",
+   "answer": "ANSWER: {star}-{system}"
+  },
+  {
+   "id": "build-13",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {body}-{refuse}+{action}"
+  },
+  {
+   "id": "build-14",
+   "family": "build",
+   "score": 80.0,
+   "note": "",
+   "answer": "ANSWER: {home}-{come}"
+  },
+  {
+   "id": "build-15",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {blame}+{action}"
+  },
+  {
+   "id": "build-16",
+   "family": "build",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: {kthia}-{riddle}"
+  },
+  {
+   "id": "reuse-01",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "skip",
+   "answer": "ANSWER: skip"
+  },
+  {
+   "id": "reuse-02",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "reuse grandparent",
+   "answer": "ANSWER: reuse grandparent"
+  },
+  {
+   "id": "reuse-03",
+   "family": "reuse",
+   "score": 0.0,
+   "note": "reuse desert-cat",
+   "answer": "ANSWER: reuse desert-cat"
+  },
+  {
+   "id": "reuse-04",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "reuse hound",
+   "answer": "ANSWER: reuse hound"
+  },
+  {
+   "id": "reuse-05",
+   "family": "reuse",
+   "score": 0.0,
+   "note": "skip",
+   "answer": "ANSWER: skip"
+  },
+  {
+   "id": "reuse-06",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "new",
+   "answer": "ANSWER: new"
+  },
+  {
+   "id": "reuse-07",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "reuse clothing",
+   "answer": "ANSWER: reuse clothing"
+  },
+  {
+   "id": "reuse-08",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "reuse weep",
+   "answer": "ANSWER: reuse weep"
+  },
+  {
+   "id": "reuse-09",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "new",
+   "answer": "ANSWER: new"
+  },
+  {
+   "id": "reuse-10",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "skip",
+   "answer": "ANSWER: skip"
+  },
+  {
+   "id": "reuse-11",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "new",
+   "answer": "ANSWER: new"
+  },
+  {
+   "id": "reuse-12",
+   "family": "reuse",
+   "score": 100.0,
+   "note": "skip",
+   "answer": "ANSWER: skip"
+  },
+  {
+   "id": "translate-01",
+   "family": "translate",
+   "score": 61.5,
+   "note": "T'nar jaral. Kuth tu Vuhlkansu stariben?",
+   "answer": "Translation: T'nar jaral. Kuth tu Vuhlkansu stariben?"
+  },
+  {
+   "id": "translate-02",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: Nash-veh tan patak-pil."
+  },
+  {
+   "id": "translate-03",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: K'u tu sarlah, ekh kal-toh dungi nol."
+  },
+  {
+   "id": "translate-04",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: Vuhn. Uhvuht-nsu paka aukh."
+  },
+  {
+   "id": "translate-05",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: Ekh tir sokzha-pil."
+  },
+  {
+   "id": "translate-06",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: Kor yeikuf-fu stariben."
+  },
+  {
+   "id": "translate-07",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: Kor nash-veh-wizh kokin."
+  },
+  {
+   "id": "translate-08",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: Nash-veh tasas keru-wizh ral."
+  },
+  {
+   "id": "translate-09",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: Ikik suhk-kthiauk. Khe skukh voo suhk-kthiauk."
+  },
+  {
+   "id": "translate-10",
+   "family": "translate",
+   "score": 100.0,
+   "note": "",
+   "answer": "Translation: Nash-veh suhk haska."
+  },
+  {
+   "id": "read-01",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: Please say it again."
+  },
+  {
+   "id": "read-02",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: I am learning. Please speak slowly."
+  },
+  {
+   "id": "read-03",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: Greetings; I extend regard to your house."
+  },
+  {
+   "id": "read-04",
+   "family": "read",
+   "score": 80.0,
+   "note": "",
+   "answer": "ANSWER: How is your work?"
+  },
+  {
+   "id": "read-05",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: But he never comes."
+  },
+  {
+   "id": "read-06",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: Would you like tea?"
+  },
+  {
+   "id": "read-07",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: My name is Sorel."
+  },
+  {
+   "id": "read-08",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: I know nothing."
+  },
+  {
+   "id": "read-09",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: My younger sibling taunted me."
+  },
+  {
+   "id": "read-10",
+   "family": "read",
+   "score": 100.0,
+   "note": "",
+   "answer": "ANSWER: When will you come?"
+  },
+  {
+   "id": "batch-01",
+   "family": "batch",
+   "score": 62.5,
+   "note": "5 built words kept, 0 new roots, 3 rejected (key already in the dictionary (heir) / meaning already exists as r-hru-hfe / meaning already exists as sibling-in-law)",
+   "answer": "{\"entries\": [{\"key\": \"bond-parent\", \"gloss\": \"parent-in-law\", \"pos\": \"noun\", \"field\": \"kin\", \"era\": \"Classical\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{koon}-{parent}\", \"basis\": \"parent by the bond; JA giri no oya 'duty parent' (invention)\", \"sources\": []}, {\"key\": \"bond-sibling\", \"gloss\": \"sibling-in-law\", \"pos\": \"noun\", \"field\": \"kin\", \"era\": \"Classical\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{koon}-{sibling}\", \"basis\": \"sibling by the bond (invention)\", \"sources\": []}, {\"key\": \"bond-child\", \"gloss\": \"child-in-law\", \"pos\": \"noun\", \"field\": \"kin\", \"era\": \"Classical\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{koon}-{wan}\", \"basis\": \"child by the bond (invention)\", \"sources\": []}, {\"key\": \"foster-parent\", \"gloss\": \"foster parent\", \"pos\": \"noun\", \"field\": \"kin\", \"era\": \"Classical\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{ward}-{parent}\", \"basis\": \"the ward's parent; LA nutricius (invention)\", \"sources\": []}, {\"key\": \"household-head\", \"gloss\": \"head of a household\", \"pos\": \"noun\", \"field\": \"kin\", \"era\": \"Classical\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{family}-{elder}\", \"basis\": \"household elder; the Romulan has its own word (invention)\", \"sources\": []}, {\"key\": \"eldest-child\", \"gloss\": \"eldest child, firstborn\", \"pos\": \"noun\", \"field\": \"kin\", \"era\": \"Tribal\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{elder}-{wan}\", \"basis\": \"elder child; JA chou-shi (invention)\", \"sources\": []}, {\"key\": \"kinship\", \"gloss\": \"kinship, relatedness\", \"pos\": \"noun\", \"field\": \"kin\", \"era\": \"Classical\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{family}+{abstract}\", \"basis\": \"family-hood; DE Verwandtschaft (invention)\", \"sources\": []}, {\"key\": \"heir\", \"gloss\": \"heir\", \"pos\": \"noun\", \"field\": \"kin\", \"era\": \"Classical\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{clan}-{receive}-{ve}\", \"basis\": \"one who receives the house line; LA heres (invention)\", \"sources\": []}]}"
+  },
+  {
+   "id": "batch-02",
+   "family": "batch",
+   "score": 87.5,
+   "note": "7 built words kept, 0 new roots, 1 rejected (meaning already exists as heater)",
+   "answer": "{\"entries\": [{\"key\": \"cold-machine\", \"gloss\": \"refrigerator, cooler\", \"pos\": \"noun\", \"field\": \"technology\", \"era\": \"Standard\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{cold}-{machine}\", \"basis\": \"cold machine; JA rei-zou-ko 'cold store' (invention)\", \"sources\": []}, {\"key\": \"heat-machine\", \"gloss\": \"heater\", \"pos\": \"noun\", \"field\": \"technology\", \"era\": \"Standard\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{heat}-{machine}\", \"basis\": \"heat machine (invention)\", \"sources\": []}, {\"key\": \"water-machine\", \"gloss\": \"water pump\", \"pos\": \"noun\", \"field\": \"technology\", \"era\": \"Standard\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{water}-{machine}\", \"basis\": \"water machine; DE Wasserpumpe (invention)\", \"sources\": []}, {\"key\": \"write-machine\", \"gloss\": \"printer\", \"pos\": \"noun\", \"field\": \"technology\", \"era\": \"Standard\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{write}-{machine}\", \"basis\": \"writing machine; DE Schreibmaschine (invention)\", \"sources\": []}, {\"key\": \"machine-workshop\", \"gloss\": \"repair shop, machine workshop\", \"pos\": \"noun\", \"field\": \"technology\", \"era\": \"Standard\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{machine}-{work}+{place-suf}\", \"basis\": \"machine-work place (invention)\", \"sources\": []}, {\"key\": \"mechanic\", \"gloss\": \"mechanic\", \"pos\": \"noun\", \"field\": \"technology\", \"era\": \"Standard\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{machine}-{work}-{ve}\", \"basis\": \"machine-work one (invention)\", \"sources\": []}, {\"key\": \"carry-service\", \"gloss\": \"delivery service\", \"pos\": \"noun\", \"field\": \"technology\", \"era\": \"Standard\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{carry}-{service}\", \"basis\": \"carrying service (invention)\", \"sources\": []}, {\"key\": \"power-place\", \"gloss\": \"power station\", \"pos\": \"noun\", \"field\": \"technology\", \"era\": \"Standard\", \"register\": \"everyday\", \"kind\": \"compound\", \"parts\": \"{power}+{place-suf}\", \"basis\": \"power place; JA hatsu-den-sho 'make-electricity-place' (invention)\", \"sources\": []}]}"
+  },
+  {
+   "id": "sentences-01",
+   "family": "sentences",
+   "score": 60.0,
+   "note": "3 pass, 2 fail",
+   "answer": "{\"sentences\": [{\"en\": \"We travel to the desert.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"1pl\"}, \"goal\": {\"head\": \"desert\"}, \"verb\": \"travel\"}}, {\"en\": \"It is a water-skin.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"3sg\"}, \"verb\": {\"noun\": {\"head\": \"water-skin\"}}}}, {\"en\": \"Did you travel to the desert?\", \"frame\": {\"type\": \"yes-no\", \"subject\": {\"pron\": \"2sg\"}, \"goal\": {\"head\": \"desert\"}, \"verb\": \"travel\", \"tense\": \"past\"}}, {\"en\": \"We will travel to the water cache.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"1pl\"}, \"goal\": {\"head\": \"water-cache\"}, \"verb\": \"travel\", \"tense\": \"future\"}}, {\"en\": \"It is hot weather.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"3sg\"}, \"verb\": {\"noun\": {\"head\": \"hot-weather\"}}}}]}"
+  },
+  {
+   "id": "sentences-02",
+   "family": "sentences",
+   "score": 100.0,
+   "note": "5 pass, 0 fail",
+   "answer": "{\"sentences\": [{\"en\": \"I buy food.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"1sg\"}, \"object\": {\"head\": \"food\", \"definite\": false}, \"verb\": \"buy\"}}, {\"en\": \"We are buying water.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"1pl\"}, \"object\": {\"head\": \"water\", \"definite\": false}, \"verb\": \"buy\", \"aspect\": \"ongoing\"}}, {\"en\": \"Did you buy the water pot?\", \"frame\": {\"type\": \"yes-no\", \"subject\": {\"pron\": \"2sg\"}, \"object\": {\"head\": \"water-pot\"}, \"verb\": \"buy\", \"tense\": \"past\"}}, {\"en\": \"What did you buy?\", \"frame\": {\"type\": \"wh\", \"subject\": {\"pron\": \"2sg\"}, \"wh\": {\"word\": \"what\", \"role\": \"object\"}, \"verb\": \"buy\", \"tense\": \"past\"}}, {\"en\": \"I will buy food.\", \"frame\": {\"type\": \"statement\", \"subject\": {\"pron\": \"1sg\"}, \"object\": {\"head\": \"food\", \"definite\": false}, \"verb\": \"buy\", \"tense\": \"future\"}}]}"
+  }
+ ],
+ "provider": "by hand"
+}

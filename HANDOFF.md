@@ -42,6 +42,7 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   Free speech (8 Dec): the language is detected first, so Spanish stays Spanish; Vulcan is transcribed with a short
   hint of the reply's words and matched by sound (0.68 to 0.84 of words right on the test recordings, 2 to 3.5 s each).
   Plural decided (8 Dec): *-nsu* everywhere, reconstructed back from Romulan *Rihannsu* (the generated *-k'oo* is gone).
+- **Model choice (8 Dec):** `utp/eval/bench.py` tests open models on 84 Vulcan items scored by the language's own tools; `docs/MODEL_EVAL.md` has the shortlist, the method and the findings; `utp/eval/RESULTS.md` the scores. The control (Claude Opus 5.5, answering blind) scores 91.1. For embeddings, qwen3-embedding:4b beats nomic-embed-text (recall@5 83 against 53). Next: the full sweep of the server's models, then setup's model list.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
   GitHub). Python 3.12 is installed per user there. The UTP's own commands start no console window
   (`guard.NO_WINDOW`, 8 Dec).
