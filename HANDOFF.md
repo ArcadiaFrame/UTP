@@ -6,8 +6,9 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
 
 ## State (2 Dec 2026, tag `checkpoint-2026-12-02`)
 
-- **Vulcan:** 4,958 dictionary entries after batch 29 and the swearing batch (6 Dec), 0 errors, 68 accepted warnings. Coverage: tier 1 322 of 323,
-  tier 2 1,121 of 1,219, tier 3 1,641 of 2,558 (`vulcan-conlang/analysis/coverage.md`). Roots *feira* "boat" and
+- **Vulcan:** 5,225 dictionary entries after batch 30 (8 Dec), 0 errors, 68 accepted warnings. Coverage: tier 1 322 of 323,
+  tier 2 1,150 of 1,219 (closed: the other 69 are Earth-only), tier 3 1,720 of 2,558 with 382 to add
+  (`vulcan-conlang/analysis/coverage.md`). Roots *feira* "boat" and
   *soomus* "sound" approved by Arcadia on 2 Dec. This repository is the only current copy. The claude.ai project's
   `vulcan-conlang/` folder stopped at batch 23 and must never be copied back over these files.
 - **Course:** 31 units: Foundations, Conversation (with "Keeping the herd" and "At the market" from batches 27 to
@@ -38,9 +39,12 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   Listening (8 Dec): faster-whisper is wired in (`utp/core/hearing.py`: the chat's 🎙, the tutor's 🔊 and
   "Say it back", `utp.py listen`, `setup whisper`, and inside the server image). Whisper writes Vulcan as English
   letters; the UTP matches them to the dictionary by sound and scores them against the tutor's line.
+  Free speech (8 Dec): the language is detected first, so Spanish stays Spanish; Vulcan is transcribed with a short
+  hint of the reply's words and matched by sound (0.68 to 0.84 of words right on the test recordings, 2 to 3.5 s each).
   To raise with Arcadia: the plural is *k'oo* in one place and *-nsu* in another.
 - **Windows:** runs on the Surface Pro 5 (UTF-8 fixes, UTP.exe from `desktop\Build UTP.bat`, File > Update from
-  GitHub). Python 3.12 is installed per user there.
+  GitHub). Python 3.12 is installed per user there. The UTP's own commands start no console window
+  (`guard.NO_WINDOW`, 8 Dec).
 - **Server mode:** in `main` (accounts, roles, CSRF, lockout, per-person progress and chats, Docker,
   `docs/SERVER.md`, `utp/tests/test_server_mode.py`). The Docker image has not been built yet (no Docker on the
   Surface).
@@ -66,7 +70,7 @@ of every session:** state, decisions, open items. Keep it to one page's worth of
   `lexicon/changelog.md`, `lexicon/check_report.md` and the status lines in both READMEs.
 - **Arcadia's preferences:** large batches pushed together, few new files. English is never the basis of a word:
   build from roots by derivation, cross-checked against Latin and Japanese, and flag calques. Story material from
-  his fiction (characters, plot) stays out of this public repository; anthropology, physiology and andrology
+  their fiction (characters, plot) stays out of this public repository; anthropology, physiology and andrology
   are fine.
 
 ## Decisions made in the claude.ai project
@@ -92,14 +96,14 @@ verses now in `docs_src/tales.md` miss these and must be rewritten around them, 
 Give each form a syllable count. The ritual count by sevens may set the sacred forms.
 
 **Open language items**
-- *pok'*: the dictionary's IPA drops the final glottal stop (/pok/ for /pokʔ/).
-- *t'sai-vel*: add it as the Classical, esoteric, almost mythological term for a liminal, hyper-sensory state like
-  Buddhist enlightenment, with time felt slowly; its standing is like *t'hy'la*. Also add a general built term
-  for the same state.
+- Done 2 Dec: *pok'* IPA fixed (/pokʔ/); *t'sai-vel* added with its general built term; Falor's Journey rewritten
+  around the canon anchors; `docs_src/poetics.md` written.
+- Confusable pairs (8 Dec): the 55 shortest pairs reviewed and kept, in `vulcan-conlang/relations.csv` (after/before
+  marked antonyms). **Five left for Arcadia:** *nu*/*pu*, *et*/*en*, *ke*/*te*, *ein*/*eiv*, *khe*/*eh*.
 - The Classical sweet-rite forms in `sources/public/vulcanoid-species-bible.md` §14a: proposed only. **Do not add
   them without Arcadia's approval.**
 - The Literary level still needs its units on Surak's Teachings; the Academy level needs planning.
-- Arcadia learns by reading the spelling and working out the sound. **Audio was started on 1 Dec at his request:**
+- Arcadia learns by reading the spelling and working out the sound. **Audio was started on 1 Dec at their request:**
   speaker buttons in Labs and courses, "Say it" on selected text, all through Kokoro from each language's IPA
   reading (`/api/say`, `utp/app/ui/speak.js`). Stress is still the first-syllable placeholder in `pack.json`.
 
@@ -110,8 +114,8 @@ the app's Status tab and `utp.py status <language>` show the current tier, the n
 **Mark a batch `done` in its pack.json in the same commit that lands it.** In short:
 
 - **Vulcan** (goal 12,000; `utp/packs/vulcan/pack.json`). Batches of about 400, course units every second batch.
-  - T1 Close the coverage list, to about 5,400: batch 30 (last tier-2 meanings; tier-3 space, time, colours, motion,
-    physical world, function words), batch 31 (tier-3 numbers, kinship, body, animals, actions, modern world).
+  - T1 Close the coverage list, to about 5,400: batch 30 (done 8 Dec, 267 entries: tier 2 closed; tier-3 space, time,
+    colours, motion, physical world, function words), batch 31 (tier-3 numbers, kinship, body, animals, actions, modern world).
   - T2 Body, mind and society, to 7,000: 32 anatomy and medicine; 33 touch, mind and katra; 34 law and the High
     Council; 35 the Academy, learning and logic.
   - T3 Sciences and crafts, to 8,600: 36 physics and astronomy; 37 mathematics and computation; 38 desert life;
@@ -156,10 +160,10 @@ the app's Status tab and `utp.py status <language>` show the current tier, the n
       `utp/tests/test_intake.py` on an invented language, Zharvek): canon mode for new languages (starts empty,
       case-significant, private `.gitignore`); word-list import cited to the library or doubtful; the sound inventory
       from the attested words, confirmed into the proto-language; adoption exactly as attested; Status's canon route
-      with everyday-meaning coverage and gaps. **Klingon** is next, by Arcadia from sources he owns: no Klingon
-      material is in the repository, and the language's folder stays private unless he decides otherwise.
+      with everyday-meaning coverage and gaps. **Klingon** is next, by Arcadia from sources they own: no Klingon
+      material is in the repository, and the language's folder stays private unless they decide otherwise.
    Keep it light for people and models: small batches, only the entries a prompt needs, one decision at a time.
-3. **Vocabulary to 12,000** (prompt below): batches 27 to 29 done (4,890 entries); the rest follows the Vulcan
+3. **Vocabulary to 12,000** (prompt below): batches 27 to 30 and the swearing batch done (5,225 entries); next is batch 31; the rest follows the Vulcan
    roadmap above.
 
 ### Vocabulary prompt
@@ -173,7 +177,7 @@ Work only in vulcan-conlang/ unless a step says otherwise. Follow HANDOFF.md.
    tier-1 meanings covered, 520 of 1,219 tier-2 and 430 of 2,558 tier-3.
 2. The open language items in HANDOFF.md: fix pok', add t'sai-vel and its general
    term, rewrite the Falor's Journey verses around the canon anchors, write
-   docs_src/poetics.md.
+   docs_src/poetics.md. (Done 2 Dec.)
 3. Batches 27 onward, about 400 entries each, in coverage order. Finish tier 1
    first. Then: Vulcan animals and plants; the body; kinship; house and food;
    clothing; the physical world; actions and tools; perception; emotions and
@@ -223,7 +227,7 @@ and test_app.py must still pass.
 ## Model connections (decided 1 Dec)
 
 - Nothing small enough to run a model on the Surface Pro 5. It reaches Arcadia's home model server over the home
-  network, or over his router's VPN when away. The Ollama URL takes the form `http://<server>:11434/v1`, with
+  network, or over their router's VPN when away. The Ollama URL takes the form `http://<server>:11434/v1`, with
   Ollama started with `OLLAMA_HOST=0.0.0.0` on the server.
 - **Never expose a raw Ollama endpoint to the internet:** it has no authentication. If remote access is ever
   needed without the VPN, put an authenticating layer in front, or use a chat platform's key-checked

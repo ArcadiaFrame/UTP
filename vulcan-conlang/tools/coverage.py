@@ -635,6 +635,52 @@ COVERED_BY = {
     "sack": ("sack", "built in batch 29"),
     "mute-person": ("mute", "built in batch 29"),
     "mad-person": ("mad", "built in batch 29"),
+    "cotton": ("plant-cloth", "built in batch 30: plant cloth covers linen and cotton"),
+    "linen": ("plant-cloth", "built in batch 30"),
+    "rape": ("forced-union", "built in batch 30"),
+    "president": ("council-head", "built in batch 30"),
+    "heaven": ("gods-world", "built in batch 30"),
+    "hell": ("fire-place-dead", "built in batch 30"),
+    "fathom": ("arm-span", "built in batch 30"),
+    "next-to": ("beside", "built in batch 30"),
+    "spleen": ("blood-organ", "built in batch 30"),
+    "goiter": ("throat-swelling", "built in batch 30"),
+    "stab-to-death": ("stab-kill", "built in batch 30"),
+    "there-is-or-there-are": ("exist", "umeit 'exist' says there is"),
+    "of-this-kind-such": ("this-kind", "built in batch 30"),
+    "of-that-kind-such": ("that-kind", "built in batch 30"),
+    "in-this-way": ("this-way", "built in batch 30"),
+    "in-that-way": ("that-way", "built in batch 30"),
+    "for": ("for-purpose", "built in batch 30"),
+    "see-a-doctor": ("see-doctor", "built in batch 30"),
+    "transit": ("pass-through-act", "nokh-lishuth 'passing through'"),
+    "budge-oneself": ("budge", "built in batch 30"),
+    "dash-of-vehicle": ("dash", "built in batch 30"),
+    "towards": ("toward", "fi 'toward'"),
+    "front-part": ("front-side", "built in batch 30"),
+    "thither-there-to": ("thither", "built in batch 30"),
+    "hither-here-to": ("hither", "built in batch 30"),
+    "whither-where-to": ("whither", "built in batch 30"),
+    "be-left": ("remain", "sakat 'remain, stay'"),
+    "hailing": ("hail-ice", "built in batch 30"),
+    "set-heavenly-bodies": ("descend", "iv-lish 'descend, go down'"),
+    "sticking": ("sticky", "spush-rorlikhuk 'sticky'"),
+    "snowing": ("snowing", "built in batch 30"),
+    "lime-material": ("lime", "built in batch 30"),
+    "item": ("thing", "wul 'thing, object'"),
+    "sulphur": ("fire-stone", "built in batch 30"),
+    "pass": ("time-pass", "built in batch 30"),
+    "year-after-next-year": ("year-after-next", "built in batch 30"),
+    "year-before-last-year": ("year-before-last", "built in batch 30"),
+    "three-days-from-now": ("three-days-on", "built in batch 30"),
+    "three-days-before-now": ("three-days-ago", "built in batch 30"),
+    "four-days-from-now": ("four-days-on", "built in batch 30"),
+    "four-days-before-now": ("four-days-ago", "built in batch 30"),
+    "at-that-time": ("that-time", "built in batch 30"),
+    "first-day-of-the-month": ("first-day", "built in batch 30"),
+    "second-day-of-the-month": ("second-day", "built in batch 30"),
+    "third-day-of-the-month": ("third-day", "built in batch 30"),
+    "tin-or-tinplate": ("tin", "built in batch 30"),
 }
 
 # Vulcans eat no meat (canon: Spock, Tuvok, T'Pol)
@@ -670,6 +716,16 @@ VULCAN_KIND = {
     "mushroom": "a fungus", "flax-or-linen": "a fibre plant", "cotton-wool": "a fibre plant", "hemp": "a fibre plant",
     "cabbage": "a leaf vegetable", "onion": "a bulb vegetable", "garlic": "a bulb vegetable",
     "wine": "a fermented drink", "beer": "a fermented grain drink", "coffee": "a hot bitter drink",
+}
+
+# Not Vulcan: no such Vulcan custom, belief or craft (concept -> why)
+NOT_VULCAN = {
+    "boomerang": "a hunting stick of Earth's grasslands; Vulcan hunters use the lirpa and the ahn-woon",
+    "outrigger": "an ocean canoe of Earth's islands",
+    "fish-poison": "a river-fishing practice of wet lands",
+    "circumcision": "no such Vulcan rite",
+    "men's-house": "Vulcan households are clan houses, not divided by sex",
+    "prostitute": "not a Vulcan institution; a loan word if a story needs one",
 }
 
 # Earth only: no native word (a Federation-era loan if a story needs one)
@@ -748,6 +804,8 @@ def audit():
             mark, note = "skip", "meat: Vulcans eat no meat (canon)"
         elif c["key"] in VULCAN_KIND:
             mark, note = "vulcan-kind", VULCAN_KIND[c["key"]]
+        elif c["key"] in NOT_VULCAN:
+            mark, note = "skip", "not Vulcan: " + NOT_VULCAN[c["key"]]
         elif c["key"] in EARTH_ONLY:
             mark, note = "skip", "Earth only"
         else:

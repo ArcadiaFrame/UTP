@@ -3040,3 +3040,270 @@ dung-speech,"coarse speech, swearing",noun,speech,Classical,everyday,{dung-speak
 insulter,insulter,noun,speech,Classical,everyday,{insult-v}-{ve},
 curse-word,"curse word, oath",noun,speech,Classical,everyday,{curse-n}-{word},
 cutting-word,"cutting word, a remark that wounds",noun,speech,Classical,everyday,{cut}+{participle-ik}-{word},
+tin,"tin, tinplate",noun,nature,Classical,everyday,{white}-{metal},"white metal: LA plumbum album 'white lead', the old name of tin"
+adze,adze,noun,making,Classical,everyday,{chop}+{instrument},chopping tool: the cross-bladed axe of the woodworker
+tumpline,"tumpline, head-strap for a load",noun,making,Tribal,everyday,{carry-head}-{line},head-carrying line: the strap a load hangs from across the brow
+felt,felt (pressed wool),noun,artifact,Classical,everyday,{press}-{wool},"pressed wool: felt is made by pressing, not weaving"
+poncho,"poncho, head-hole cloak",noun,artifact,Classical,everyday,{hole}-{cloak},hole cloak: a cloth with a hole for the head
+plant-cloth,"linen, cotton cloth, plant cloth",noun,artifact,Classical,everyday,{plant}-{cloth},"plant cloth, as against wool: woven from the fibre plant"
+forced-union,"rape, sexual assault",noun,law,Classical,formal,{force}-{intercourse-e},"forced joining: the law's plain term, built on the euphemism 'joined skin'"
+mattress,mattress,noun,artifact,Classical,everyday,{bed}-{mat},bed mat
+bicycle,bicycle,noun,motion,Standard,everyday,{two}-{wheel},"two-wheel: JA ji-tensha, FR bi-cyclette"
+motorcycle,motorcycle,noun,motion,Standard,everyday,{engine}-{bicycle},"engine bicycle: JA ootobai, LA motor"
+plastic,plastic,noun,making,Standard,everyday,{form}-{matter},shape-matter: GR plastikos 'mouldable'
+screw,screw,noun,making,Classical,everyday,{turn}-{pin},turning pin
+screwdriver,screwdriver,noun,making,Classical,everyday,{screw}+{instrument},screw tool
+council-head,"president, head of a council or state",noun,rank,Classical,formal,{council}-{head},head of the council: LA praeses 'one who sits before'
+train,train (of cars on a track),noun,motion,Standard,everyday,{ground-car}-{line},"car line: a line of cars, as a caravan is a line of beasts"
+bus,bus,noun,motion,Standard,everyday,{people-n}-{ground-car},people car: LA omnibus 'for all'
+bank,bank (for money),noun,making,Classical,everyday,{credit}+{place-suf},money place: JA gin-kou 'silver house'
+newspaper,newspaper,noun,speech,Standard,everyday,{news}-{paper},news paper: JA shin-bun
+faucet,"faucet, tap",noun,artifact,Standard,everyday,{water}-{open}+{instrument},water opener
+postcard,postcard,noun,speech,Standard,everyday,{send}-{card},sending card
+gods-world,"heaven, the world of the gods (old belief)",noun,ritual,Tribal,formal,{deity}-{world},"the gods' world; pre-Reform belief, as in the oath 'the gods' curse'"
+fire-place-dead,"hell, the place of fire (old belief)",noun,ritual,Classical,formal,{far}-{place},"place of fire, as in the curse 'go to hell'; a desert people's punishment is burning"
+arm-span,"fathom, an arm-span (measure)",noun,number,Tribal,everyday,{arm}-{measure-n},arm measure: the span of the outstretched arms
+beside,"beside, next to",particle,function,Classical,everyday,{near}-{side},near side
+blood-organ,spleen,noun,body,Standard,everyday,{plak}-{organ},the organ that keeps and cleans the blood
+throat-swelling,"goiter, throat swelling",noun,body,Classical,everyday,{throat}-{swell}+{action},throat swelling
+stab-kill,stab to death,verb,conflict,Classical,everyday,{stab}-{kill},stab and kill
+garden-house,"garden-house, summer house",noun,place,Classical,everyday,{garden}-{house},garden house
+this-kind,"of this kind, such (as this)",determiner,function,Classical,everyday,{nash}-{kind-n},this kind: JA kono you na
+that-kind,"of that kind, such (as that)",determiner,function,Classical,everyday,{ish}-{kind-n},that kind: JA sono you na
+this-way,"in this way, like this",adverb,function,Classical,everyday,{nash}-{way},this way: JA kou
+that-way,"in that way, like that",adverb,function,Classical,everyday,{ish}-{way},that way: JA sou
+for-purpose,"for, for the sake of, in order to have",particle,function,Classical,everyday,{purpose}+{adverbial},purposefully: JA tame ni 'for the sake'
+drumming,drumming,noun,speech,Classical,everyday,{drum}-{strike}+{action},drum-striking
+see-doctor,see a doctor,verb,body,Classical,everyday,{physician}-{see},see the physician
+lame-person,lame person,noun,body,Classical,everyday,{lame}-{ve},lame one
+vehicle,vehicle,noun,motion,Classical,everyday,{ride}+{instrument},"riding thing: LA vehiculum, from vehere 'carry, ride'"
+budge,"budge (oneself), shift one's body",verb,motion,Tribal,everyday,{self}-{push},push oneself
+dash,"dash, rush (of a vehicle or runner)",verb,motion,Tribal,everyday,{fast}-{go},go fast
+hitchhike,hitchhike,verb,motion,Standard,everyday,{ride}-{beg},beg a ride
+surf,"surf, ride the waves",verb,motion,Classical,everyday,{wave}-{ride},ride the wave
+strong-effect,"strong effect, potency",noun,perception,Classical,everyday,{strong}-{effect},strong effect
+light-green,light green,adjective,quality,Classical,everyday,{white}-{green},"white-green, as light blue is vit-zhokouk"
+dark-yellow,dark yellow,adjective,quality,Classical,everyday,{dark}-{yellow},"dark yellow, as dark green"
+beige,"beige, light brown",adjective,quality,Classical,everyday,{white}-{brown},"white-brown, pale sand"
+khaki,"khaki, dust-brown",adjective,quality,Classical,everyday,{dust}-{brown},dust-brown: Hindustani khaki 'dust-coloured'
+bright-yellow,bright yellow,adjective,quality,Classical,everyday,{bright}-{yellow},bright yellow
+lilac,"lilac, light purple",adjective,quality,Classical,everyday,{white}-{purple},"white-purple, as pink is white-red"
+magenta,"magenta, red-purple",adjective,quality,Classical,everyday,{red}-{purple},red-purple
+turquoise,"turquoise, green-blue",adjective,quality,Classical,everyday,{green}-{blue},"green-blue: rare and late, as blue is"
+instead,"instead, in place of",particle,function,Classical,everyday,{in}-{place},"in the place: LA in loco, EN in-stead"
+front-side,"front, front part",noun,place,Tribal,everyday,{front}-{side},front side
+backward,"backward, backwards",adverb,motion,Classical,everyday,{back}+{adverbial},back-ly
+forward,"forward, forwards",adverb,motion,Classical,everyday,{front}+{adverbial},front-ly
+thither,"thither, there (to), to that place",adverb,place,Classical,everyday,{there}+{toward},"there-to, as canon fi' 'toward' became an ending"
+hither,"hither, here (to), to this place",adverb,place,Classical,everyday,{here}+{toward},here-to
+whither,"whither, where to",adverb,place,Classical,everyday,{where}+{toward},where-to
+from-here,from here,adverb,place,Tribal,everyday,{here}-{from},here-from
+over-here,"over here, on this side",adverb,place,Tribal,everyday,{here}-{side},this side
+over-there,"over there, on that side",adverb,place,Tribal,everyday,{there}-{side},that side
+take-out,take out,verb,making,Tribal,everyday,{outside}-{take},"take out, as pull out is tol-seekauv"
+be-situated,"be situated, lie (in a place)",verb,place,Classical,everyday,{place}-{exist},exist in a place: JA ichi suru
+hail-ice,"hail (ice falling), hailing",noun,sky,Tribal,everyday,{ice}-{stone},ice stones
+inflated,"inflated, swollen",adjective,quality,Classical,everyday,{swell}+{participle-ik},swelled
+hinder,"hinder, hold back",verb,conflict,Classical,everyday,{stop-v}+{causative},make stop
+snowing,"snowing, snow falls",verb,sky,Tribal,everyday,{snow}-{fall},snow falls
+active,"active, at work, lively",adjective,quality,Classical,everyday,{work}+{adjectival},working
+lime,lime (burnt stone),noun,nature,Tribal,everyday,{burn}-{stone},burnt stone
+aluminium,aluminium,noun,nature,Standard,everyday,{light-w}-{metal},light metal: JA kei-kinzoku
+fire-stone,"sulphur, brimstone",noun,nature,Tribal,everyday,{far}-{stone},fire stone: EN brimstone 'burning stone'
+squeak,"squeak, a thin high sound",noun,perception,Tribal,everyday,{thin}-{sound},thin sound
+hot-weather,hot weather,noun,sky,Classical,everyday,{hot}-{weather},hot weather
+cold-weather,cold weather,noun,sky,Classical,everyday,{cold}-{weather},cold weather
+lawn,"lawn, grass garden",noun,place,Tribal,everyday,{grass}-{garden},grass garden
+this-year,this year,adverb,time,Classical,everyday,{nash}-{year},"this year, as last year is pu-ka'ke"
+time-pass,"pass (of time), elapse",verb,time,Tribal,everyday,{pon}-{flow},time flows
+year-after-next,year after next year,adverb,time,Classical,everyday,{after}-{next-year},"after next year, as the day after tomorrow is nu-va"
+year-before-last,year before last year,adverb,time,Classical,everyday,{before}-{last-year},before last year
+three-days-on,three days from now,adverb,time,Classical,everyday,{three}-{day}-{after},three days after
+three-days-ago,"three days before now, three days ago",adverb,time,Classical,everyday,{three}-{day}-{before},three days before
+four-days-on,four days from now,adverb,time,Classical,everyday,{four}-{day}-{after},four days after
+four-days-ago,"four days before now, four days ago",adverb,time,Classical,everyday,{four}-{day}-{before},four days before
+this-month,this month,adverb,time,Classical,everyday,{nash}-{month},this month
+that-time,"at that time, then (in the past or future)",adverb,time,Tribal,everyday,{ish}-{pon},that time
+first-day,first day of the month,noun,time,Classical,everyday,{first}-{day},first day: JA tsuitachi
+second-day,second day of the month,noun,time,Classical,everyday,{second-o}-{day},second day
+third-day,third day of the month,noun,time,Classical,everyday,{third-o}-{day},third day
+meteorite,"meteorite, star stone",noun,sky,Tribal,everyday,{star}-{stone},star stone: a shooting star that reached the ground
+constellation,"constellation, star figure",noun,sky,Tribal,everyday,{star}-{form},star figure
+zenith,"zenith, the top of the sky",noun,sky,Classical,everyday,{sky}-{top},sky top
+twilight,"twilight, half-light",noun,sky,Tribal,everyday,{half}-{light},half light: JA hakumei 'thin light'
+sister-light,the sister world's light (Vulcan's moonlight),noun,sky,Tribal,everyday,{sister-world}-{light},Vulcan has no moon (canon); the red sister world lights its nights
+universe,"universe, cosmos, all the worlds",noun,sky,Classical,formal,{nome}-{world},"all worlds: LA universum 'turned into one', JA uchuu"
+atmosphere,"atmosphere, the air around a world",noun,sky,Standard,everyday,{air}-{cover},air cover
+black-hole,black hole,noun,sky,Standard,everyday,{black}-{hole},"black hole: the Human name, the Vulcan pieces"
+light-year,light-year,noun,sky,Standard,everyday,{light}-{year},light year
+pole-end,"pole (of a world), axis end",noun,sky,Classical,everyday,{world}-{point},world point: where the axis meets the surface
+equator,"equator, the middle line of a world",noun,sky,Classical,everyday,{middle}-{line},middle line: LA aequator 'the equaliser'
+hemisphere,"hemisphere, half a world",noun,sky,Classical,everyday,{half}-{world},half world: GR hemi-sphairion
+sunspot,sunspot,noun,sky,Standard,everyday,{sun}-{spot},sun spot
+below,"below, on the lower side",adverb,place,Tribal,everyday,{down}-{side},down side
+among,"among, in the midst of",particle,function,Tribal,everyday,{in}-{group},in the group
+along,"along, lengthwise",adverb,place,Classical,everyday,{long}-{side},the long side: EN a-long
+beyond,"beyond, on the far side",adverb,place,Classical,everyday,{distant}-{side},far side
+inward,"inward, inwards",adverb,motion,Classical,everyday,{in}+{adverbial},in-ly
+outward,"outward, outwards",adverb,motion,Classical,everyday,{outside}+{adverbial},out-ly
+sideways,"sideways, sidelong",adverb,motion,Classical,everyday,{side}+{adverbial},side-ly
+interior,"interior, the inside part",noun,place,Tribal,everyday,{in}-{side},in side
+exterior,"exterior, the outside part",noun,place,Tribal,everyday,{outside}-{side},out side
+diagonal,"diagonal, corner line",noun,discipline,Classical,everyday,{corner}-{line},corner to corner line
+angle,angle (in geometry),noun,discipline,Classical,everyday,{corner}-{measure-n},corner measure: LA angulus 'corner'
+curve,"curve, bent line",noun,discipline,Tribal,everyday,{bend}-{line},bent line
+triangle,triangle,noun,discipline,Tribal,everyday,{three}-{corner},"three corners: LA tri-angulus, JA san-kaku"
+sphere,"sphere, globe",noun,discipline,Classical,everyday,{round}-{form},round form
+spiral,spiral,noun,discipline,Tribal,everyday,{turn}-{line},turning line
+duration,"duration, length of time",noun,time,Classical,everyday,{pon}-{length},time length
+recently,"recently, in the near past",adverb,time,Classical,everyday,{near}-{past},near past
+seldom,"seldom, rarely",adverb,time,Tribal,everyday,{few}-{pon},"few times, as thrice is veet-pon"
+weekly,"weekly, each week",adverb,time,Classical,everyday,{each}-{week},"each week, as daily is nek-tanakh"
+monthly,"monthly, each month",adverb,time,Classical,everyday,{each}-{month},each month
+since,"since, from that time",particle,time,Tribal,everyday,{from}-{pon},from the time
+during,"during, within the time of",particle,time,Tribal,everyday,{in}-{pon},in the time
+meanwhile,"meanwhile, in the meantime",adverb,time,Tribal,everyday,{ish}-{middle},that middle
+eternal,"eternal, everlasting",adjective,time,Classical,formal,{eternity}+{adjectival},of eternity
+all-time,"forever, for all time",adverb,time,Classical,formal,{nome}-{pon},all time
+punctual,"punctual, on time",adjective,time,Classical,everyday,{exact}-{pon}+{adjectival},exact-time-y: a Vulcan virtue
+deadline,"deadline, the last time allowed",noun,time,Standard,everyday,{end}-{pon},end time
+violet,"violet, blue-purple",adjective,quality,Classical,everyday,{blue}-{purple},blue-purple
+ochre,"ochre, earth-yellow",adjective,quality,Classical,everyday,{soil}-{yellow},earth yellow: GR okhros 'pale yellow' earth
+crimson,"crimson, dark red",adjective,quality,Classical,everyday,{dark}-{red},dark red
+scarlet,"scarlet, bright red",adjective,quality,Classical,everyday,{bright}-{red},bright red
+maroon,"maroon, brown-red",adjective,quality,Classical,everyday,{brown}-{red},brown red
+cream,"cream, pale yellow",adjective,quality,Classical,everyday,{white}-{yellow},white yellow
+emerald,"emerald, jade green, jewel green",adjective,quality,Classical,everyday,{jewel}-{green},jewel green
+navy,"navy, dark blue",adjective,quality,Classical,everyday,{dark}-{blue},dark blue
+indigo,"indigo, dark purple",adjective,quality,Classical,everyday,{dark}-{purple},dark purple
+azure,"azure, bright blue",adjective,quality,Classical,everyday,{bright}-{blue},"bright blue: rare on Vulcan, the colour of the deep dusk sky"
+pale,"pale, weak in colour",adjective,quality,Classical,everyday,{weak}-{color}+{adjectival},weak-coloured
+colourless,colourless,adjective,quality,Classical,everyday,{without}-{color}+{adjectival},without colour
+vivid,"vivid, strongly coloured",adjective,quality,Classical,everyday,{strong}-{color}+{adjectival},strong-coloured
+faded,faded,adjective,quality,Classical,everyday,{fade}+{participle-ik},faded
+opaque,opaque,adjective,quality,Classical,everyday,{without}-{transparent},not see-through
+striped,"striped, lined",adjective,quality,Tribal,everyday,{line}+{adjectival},line-y
+spotted,"spotted, dotted",adjective,quality,Classical,everyday,{spot}+{adjectival},spot-y
+pigment,"pigment, colouring matter",noun,making,Classical,everyday,{color}-{matter},colour matter
+leap,"leap, jump far",verb,motion,Classical,everyday,{distant}-{jump},far jump
+hop,"hop, small jump",verb,motion,Tribal,everyday,{small}-{jump},small jump
+drift,"drift, be carried along",verb,motion,Tribal,everyday,{float}-{go},float along
+glide,glide,verb,motion,Tribal,everyday,{float}-{fly},float-fly
+soar,"soar, fly high",verb,motion,Tribal,everyday,{high}-{fly},high flight
+plunge,"plunge, leap down",verb,motion,Tribal,everyday,{down}-{jump},down jump
+stroll,"stroll, walk slowly",verb,motion,Tribal,everyday,{slow}-{walk},slow walk
+march,march,verb,motion,Tribal,everyday,{war}-{walk},war walk
+stride,"stride, long step",verb,motion,Tribal,everyday,{long}-{step-v},long step
+stagger,"stagger, reel",verb,motion,Tribal,everyday,{shake}-{walk},shaking walk
+revolve,"revolve, go around",verb,motion,Tribal,everyday,{around}-{go},go around
+bounce,"bounce, rebound",verb,motion,Classical,everyday,{again}-{jump},jump again: LA re-salire
+vibrate,"vibrate, quiver",verb,motion,Tribal,everyday,{fast}-{tremble},fast trembling
+vibration,vibration,noun,motion,Classical,everyday,{vibrate}+{action},the act of vibrating
+leak,"leak, seep through a hole",verb,motion,Tribal,everyday,{hole}-{flow},hole flow
+gush,"gush, pour out strongly",verb,motion,Tribal,everyday,{strong}-{flow},strong flow
+sprinkle,sprinkle,verb,motion,Tribal,everyday,{small}-{pour},pour a little
+overtake,"overtake, pass (a slower one)",verb,motion,Classical,everyday,{fast}-{pass-by},pass by fast
+pause,"pause, a short stop",verb,motion,Classical,everyday,{small}-{stop-v},small stop
+linger,"linger, stay on",verb,motion,Tribal,everyday,{slow}-{remain},remain slowly
+migrate,"migrate, travel with the seasons",verb,motion,Classical,everyday,{pon}-{travel},season travel
+voyage,"voyage, sea journey",noun,motion,Classical,everyday,{sea}-{journey},sea journey
+steer,"steer, guide the way",verb,motion,Classical,everyday,{path}-{lead},lead the path
+crash,"crash, strike and fall",verb,motion,Tribal,everyday,{strike}-{fall},strike and fall
+collide,"collide, meet by striking",verb,motion,Classical,everyday,{strike}-{meet},strike-meet: LA col-lidere 'strike together'
+magma,"magma, deep lava",noun,desert,Tribal,everyday,{deep}-{lava},deep lava: the molten rock before it reaches the surface
+cavern,"cavern, great cave",noun,desert,Tribal,everyday,{big}-{cave},big cave
+mineral,mineral,noun,nature,Classical,everyday,{stone}-{matter},stone matter
+ore,ore,noun,nature,Classical,everyday,{metal}-{stone},metal stone
+quartz,"quartz, sand crystal",noun,nature,Tribal,everyday,{sand}-{crystal},sand crystal: quartz is the stuff of sand
+obsidian,"obsidian, fire-glass",noun,desert,Classical,everyday,{far}-{glass},fire glass: glass made by the volcano
+basalt,"basalt, lava stone",noun,desert,Tribal,everyday,{lava}-{stone},lava stone: the dark rock lava cools into
+marble,"marble, white stone",noun,nature,Tribal,everyday,{white}-{stone},white stone
+haze,"haze, thin mist",noun,sky,Tribal,everyday,{thin}-{mist},thin mist
+gale,"gale, strong wind",noun,sky,Tribal,everyday,{strong}-{wind},strong wind
+gust,"gust, short wind",noun,sky,Tribal,everyday,{short}-{wind},short wind
+flood,flood,noun,nature,Tribal,everyday,{water}-{cover},water cover
+humidity,"humidity, wetness of the air",noun,sky,Classical,everyday,{air}-{wet-ness},air wetness
+magnetism,"magnetism, magnet force",noun,discipline,Classical,everyday,{magnet}-{force},magnet force: JA ji-ryoku
+shadow,"shadow, a dark shape cast",noun,perception,Tribal,everyday,{dark}-{form},dark form (shade is the sheltered place; shadow is the shape)
+reflect,"reflect (light), shine back",verb,perception,Classical,everyday,{again}-{shine},shine again: LA re-flectere
+reflection,reflection (of light),noun,perception,Classical,everyday,{reflect}+{action},the act of reflecting
+gas,gas,noun,discipline,Standard,everyday,{air}-{matter},air matter: JA ki-tai 'air body'
+mixture,mixture,noun,making,Classical,everyday,{mix}-{matter},mixed matter
+dissolve,dissolve (in water),verb,making,Classical,everyday,{water}-{melt},water-melt: JA to-keru
+evaporate,"evaporate, become steam",verb,nature,Classical,everyday,{steam}-{become},become steam
+condense,"condense, become water",verb,nature,Classical,everyday,{water}-{become},become water
+decay,"decay, rot slowly",verb,nature,Classical,everyday,{slow}-{rot-v},slow rot
+brass,"brass, yellow copper",noun,nature,Classical,everyday,{yellow}-{copper},yellow copper
+quicksilver,"mercury, quicksilver",noun,nature,Classical,everyday,{flow}-{silver},"flowing silver: LA argentum vivum, GR hydrargyros 'water-silver'"
+unless,"unless, if not",conjunction,function,Tribal,everyday,{if}-{not},if not: LA nisi
+whichever,"whichever, any (one)",pronoun,function,Classical,everyday,{which}+{univ},"which-every, as thuhpes everyone"
+probably,"probably, likely",adverb,function,Unified,everyday,{probable}+{adverbial},probable-ly
+certainly,"certainly, surely",adverb,function,Classical,everyday,{certain}+{adverbial},certain-ly
+despite,"despite, regardless of",particle,function,Classical,everyday,{not}-{heed},not heeding
+except,"except, but for, leaving out",particle,function,Tribal,everyday,{take-out}+{participle-ik},taken out: LA ex-ceptus
+otherwise,"otherwise, in another way",adverb,function,Classical,everyday,{other}-{way},"other way, as this way is nash-motol"
+however,"however, but still",adverb,function,Classical,everyday,{but}-{still},but still
+wadi,"wadi, dry river bed",noun,desert,Tribal,everyday,{dry}-{river-bed},dry river bed: AR wadi; a desert people names the river by its absence
+gully,"gully, a channel cut by water",noun,desert,Tribal,everyday,{water}-{cut},water cut
+butte,"butte, small mesa",noun,desert,Tribal,everyday,{mesa}-{kam},little mesa
+scree,"scree, loose stones on a slope",noun,desert,Classical,everyday,{loose}-{stone},loose stone
+sinkhole,sinkhole,noun,desert,Tribal,everyday,{sink}-{hole},sink hole
+sand-sea,"sand sea, a great field of dunes",noun,desert,Tribal,everyday,{sand}-{sea},sand sea: AR 'erg'; the Forge's dune fields
+dust-storm,dust storm,noun,desert,Tribal,everyday,{dust}-{storm},dust storm (storm alone is the sandstorm)
+hot-spring,hot spring,noun,desert,Tribal,everyday,{hot}-{spring},hot spring
+fire-vent,"vent (of a volcano), fire hole",noun,desert,Tribal,everyday,{far}-{hole},fire hole
+cinder,"cinder, ash stone",noun,fire,Tribal,everyday,{ash}-{stone},ash stone
+pumice,"pumice, floating stone",noun,desert,Tribal,everyday,{float}-{stone},floating stone: pumice floats on water
+crust,crust (of a world),noun,discipline,Standard,everyday,{world}-{skin},world skin
+bedrock,bedrock,noun,desert,Tribal,everyday,{ground}-{bone},ground bone: the rock under the soil
+fossil,fossil,noun,discipline,Classical,everyday,{stone}-{bone},stone bone
+silt,"silt, river mud",noun,nature,Tribal,everyday,{river}-{mud},river mud
+sandstone,sandstone,noun,desert,Tribal,everyday,{sand}-{stone},sand stone
+slate,"slate, writing stone",noun,nature,Tribal,everyday,{write}-{stone},writing stone: the flat stone first written on
+flint,"flint, spark stone",noun,nature,Classical,everyday,{spark}-{stone},spark stone
+avalanche,"avalanche, snow-fall from a mountain",noun,nature,Classical,everyday,{snow}-{landslide},snow landslide
+erosion,"erosion, wearing away by wind and water",noun,desert,Classical,everyday,{wind}-{eat}+{action},wind-eating: the Forge's rocks are carved by wind
+downpour,"downpour, heavy rain",noun,sky,Tribal,everyday,{strong}-{rain},strong rain: the brief rains come all at once
+thunderclap,thunderclap,noun,sky,Classical,everyday,{thunder}-{strike},thunder strike
+rumble,"rumble, a deep sound",noun,perception,Tribal,everyday,{deep}-{sound},deep sound
+crackle,"crackle, the sound of fire",noun,perception,Tribal,everyday,{far}-{sound},fire sound
+thud,"thud, a heavy sound",noun,perception,Tribal,everyday,{heavy}-{sound},heavy sound
+buzz,"buzz, hum of insects",noun,perception,Tribal,everyday,{insect}-{sound},insect sound
+click,"click, a short sharp sound",noun,perception,Tribal,everyday,{short}-{sound},short sound
+clang,"clang, ring of metal",noun,perception,Classical,everyday,{metal}-{sound},metal sound
+creak,"creak, the sound of wood",noun,perception,Tribal,everyday,{wood}-{sound},wood sound
+boom,"boom, a great sound",noun,perception,Tribal,everyday,{big}-{sound},big sound
+brittle,"brittle, easily broken",adjective,quality,Classical,everyday,{break}+{adjectival},break-y
+elastic,"elastic, stretchy",adjective,quality,Classical,everyday,{stretch}+{adjectival},stretch-y
+lukewarm,"lukewarm, half-hot",adjective,quality,Tribal,everyday,{half}-{hot},half hot
+uneven,"uneven, not flat",adjective,quality,Classical,everyday,{without}-{flat},without flatness
+tangled,"tangled, knotted",adjective,quality,Classical,everyday,{knot}+{participle-ik},knotted
+eon,"eon, an age of ages",noun,time,Classical,formal,{long}-{era},long era
+interval,"interval, time between",noun,time,Classical,everyday,{between}-{pon},between time: LA inter-vallum
+cycle,"cycle, round of time",noun,time,Tribal,everyday,{round}-{pon},round time: GR kyklos 'circle'
+regular,"regular, by rule",adjective,quality,Classical,everyday,{order}+{adjectival},orderly: LA regularis 'by rule'
+irregular,"irregular, without order",adjective,quality,Classical,everyday,{without}-{regular},not regular
+tiptoe,"tiptoe, walk on the toes",verb,motion,Tribal,everyday,{toe}-{walk},toe walk
+sprint,"sprint, run fast",verb,motion,Tribal,everyday,{fast}-{run},fast run
+jog,"jog, run slowly",verb,motion,Tribal,everyday,{slow}-{run},slow run
+dodge,"dodge, jump aside",verb,motion,Tribal,everyday,{side}-{jump},side jump
+swerve,"swerve, turn aside",verb,motion,Tribal,everyday,{side}-{turn},side turn
+toss,"toss, throw lightly",verb,motion,Classical,everyday,{light-w}-{throw},light throw
+hurl,"hurl, fling, throw hard",verb,motion,Tribal,everyday,{strong}-{throw},strong throw
+hoist,"hoist, lift high",verb,motion,Tribal,everyday,{high}-{lift},lift high
+lower,"lower, put down",verb,motion,Tribal,everyday,{down}-{put},put down
+heave,"heave, lift something heavy",verb,motion,Tribal,everyday,{heavy}-{lift},heavy lift
+shove,"shove, push hard",verb,motion,Tribal,everyday,{strong}-{push},strong push
+nudge,"nudge, push gently",verb,motion,Tribal,everyday,{small}-{push},small push
+sneak,"sneak, move unseen",verb,motion,Tribal,everyday,{hide}-{walk},hidden walk
+slither,"slither, move like a serpent",verb,motion,Tribal,everyday,{serpent}-{go},serpent going
+trudge,"trudge, walk heavily",verb,motion,Tribal,everyday,{heavy}-{walk},heavy walk
+wade,"wade, walk through water",verb,motion,Tribal,everyday,{water}-{walk},water walk
+barely,"barely, hardly, scarcely",adverb,function,Classical,everyday,{almost}-{not},"almost not: LA vix, JA hotondo ... nai"
+whenever,"whenever, every time",adverb,function,Classical,everyday,{when}+{univ},"when-every, as fapes everywhere"
+somehow,"somehow, in some way",adverb,function,Classical,everyday,{how}+{indef},"how-some, as thuhkith someone"
+anyhow,"anyhow, in every way, by any means",adverb,function,Classical,everyday,{how}+{univ},how-every
+overcast,"overcast, cloud-covered",adjective,sky,Classical,everyday,{cloud}-{cover}+{participle-ik},cloud-covered
+cloudless,"cloudless, clear (sky)",adjective,sky,Classical,everyday,{without}-{cloud}+{adjectival},without cloud
+starless,starless,adjective,sky,Classical,everyday,{without}-{star}+{adjectival},without stars
+windless,"windless, still (air)",adjective,sky,Classical,everyday,{without}-{wind}+{adjectival},without wind

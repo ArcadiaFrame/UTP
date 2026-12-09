@@ -551,3 +551,39 @@ fused ending on a compound.
 - **Mild oaths and the words about swearing:** *mazhiv-tith* "sand!" in place of *shaffal-tith*, *peltakh-sheka* "heat
   and stone!"; speak coarsely, swearing, insulter, curse word, cutting word.
 - Not added (already there): show-off *suthnoo-veh*, one who boasts, one who shouts, oath-breaker, one who guesses.
+
+## Batch 30 (8 Dec 2026): 267 entries, 5,225 in all
+
+Tier 2 of the coverage list is closed: 1,150 of 1,219 covered, the other 69 Earth-only. Tier 3 rose from 1,641 to
+1,720 of 2,558, and its space, time, colour, motion, physical-world and function-word fields are now empty. Every word
+is built from older words; no new root; no earlier form or id changed; 0 errors, 68 accepted warnings as before.
+
+- **The last tier-2 meanings:** tin, adze, tumpline, felt, poncho, mattress, plastic, screw and screwdriver, bank,
+  newspaper, faucet, postcard; the vehicles (*lith'asowash* "riding tool", bicycle, motorcycle, train, bus); the
+  colours between the old ones (light green, beige, *kik-mazhivuk* "dust-brown" for khaki, lilac, magenta,
+  turquoise); *ikhfi* "thither", *tanfi* "hither", *fafi* "whither", *mofu* "forward"; this year, the year after
+  next, three and four days on and ago, the first to third days.
+- **The sky:** meteorite (*star stone*), constellation, zenith, twilight, the sister world's light (Vulcan has no
+  moon), universe, atmosphere, black hole, light-year, equator, hemisphere, sunspot; haze, gale, gust, downpour,
+  thunderclap, overcast, cloudless, starless, windless.
+- **Space and time:** below, among, along, beyond, inward, outward, sideways, interior, exterior; angle, curve,
+  triangle, sphere, spiral, diagonal; duration, recently, seldom, weekly, monthly, since, during, meanwhile, eternal,
+  for all time, punctual, deadline, eon, interval, cycle, regular and irregular.
+- **Colour:** violet, ochre, crimson, scarlet, maroon, cream, emerald, navy, indigo, azure, pale, colourless, vivid,
+  faded, opaque, striped, spotted, pigment.
+- **Motion and sound:** leap, hop, drift, glide, soar, plunge, stroll, march, stride, stagger, revolve, bounce,
+  vibrate, leak, gush, sprinkle, overtake, pause, linger, migrate, voyage, steer, crash, collide; tiptoe, sprint,
+  jog, dodge, swerve, toss, hurl, hoist, lower, heave, shove, nudge, sneak, slither, trudge, wade; rumble, crackle,
+  thud, buzz, click, clang, creak, boom.
+- **The desert and the physical world:** wadi (*dry river bed*), gully, butte, scree, sinkhole, sand sea, dust
+  storm, hot spring, volcanic vent, cinder, pumice, obsidian (*fire glass*), basalt (*lava stone*), magma, cavern,
+  bedrock, fossil, silt, sandstone, slate, flint, marble, quartz, ore, mineral, avalanche, erosion (*wind-eating*),
+  flood; gas, mixture, dissolve, evaporate, condense, decay, magnetism, shadow, reflection, brass, quicksilver;
+  brittle, elastic, lukewarm, uneven, tangled.
+- **Function words:** unless, whichever, probably, certainly, despite, except, otherwise, however, barely,
+  whenever, somehow, anyhow.
+- **tools/coverage.py:** 46 more mappings: most to this batch's words under another name (heaven to *gods' world*,
+  hell to *place of the dead's fire*, spleen to *blood organ*, sulphur to *fire stone*), six to older words (descend
+  for "set, of the sun", exist for "there is", toward, remain, thing, sticky); and a new skip list, `NOT_VULCAN`, for six
+  customs with no Vulcan counterpart (boomerang, outrigger, fish poison, circumcision, men's house, prostitute),
+  each with its reason.

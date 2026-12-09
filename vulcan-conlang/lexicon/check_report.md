@@ -1,6 +1,6 @@
 # Dictionary check
 
-4958 entries. 0 errors, 68 warnings or accepted exceptions.
+5225 entries. 0 errors, 68 warnings or accepted exceptions.
 
 Sound-law test cases: all pass.
 
